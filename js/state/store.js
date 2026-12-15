@@ -1,0 +1,133 @@
+// Estado de la aplicación en el navegador (D-020, propuesta): localStorage + exportar/importar JSON.
+// Los datos sensibles NO salen del dispositivo. Los datos de demostración se cargan desde data/demo/.
+import { plantillaRequisitos, crearExpediente, validarEmpresa } from '../domain/expediente.js';
+
+const KEY = 'pasaporte-exportador-ia:v1';
+const listeners = new Set();
+let state = null;
+
+/** Completa campos derivados del archivo de demostración (p. ej., plantilla de requisitos). */
+export function normalizarDemo(demo) {
+  const copia = structuredClone(demo);
+  for (const e of copia.expedientes) {
+    if (!e.requisitos) e.requisitos = plantillaRequisitos(e.mercado.codigo);
+  }
+  return {
+    version: 1,
+    modo: 'demostracion',
+    empresaActivaId: copia.empresas[0]?.id ?? null,
+    empresas: copia.empresas,
+    expedientes: copia.expedientes,
+    cargado: new Date().toISOString(),
+  };
+}
+
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    // Almacenamiento lleno o bloqueado (modo privado): la app sigue funcionando en memoria.
+  }
+  for (const fn of listeners) fn(state);
+}
+
+export async function cargar({ forzarDemo = false } = {}) {
+  if (!forzarDemo) {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.version === 1 && Array.isArray(parsed.empresas)) {
+          state = parsed;
+          return state;
+        }
+      }
+    } catch {
+      /* datos corruptos: se recarga la demo */
+    }
+  }
+  const res = await fetch(new URL('../../data/demo/selva-viva.json', import.meta.url));
+  if (!res.ok) throw new Error('No se pudo cargar el caso de demostración');
+  state = normalizarDemo(await res.json());
+  persist();
+  return state;
+}
+
+export const obtener = () => state;
+export const suscribir = (fn) => (listeners.add(fn), () => listeners.delete(fn));
+
+export const empresaActiva = () => state.empresas.find((e) => e.id === state.empresaActivaId) || state.empresas[0] || null;
+export const expedientesDe = (empresaId) => state.expedientes.filter((x) => x.empresaId === empresaId);
+export const expediente = (id) => state.expedientes.find((x) => x.id === id) || null;
+
+export function activarEmpresa(id) {
+  if (!state.empresas.some((e) => e.id === id)) throw new Error('Empresa no encontrada');
+  state.empresaActivaId = id;
+  persist();
+}
+
+/** Crea o actualiza una empresa ingresada por el usuario. Devuelve { ok, errores, empresa }. */
+export function guardarEmpresa(datos) {
+  const errores = validarEmpresa(datos);
+  if (errores.length) return { ok: false, errores };
+  const id = datos.id || 'emp-' + Date.now().toString(36);
+  const empresa = {
+    id,
+    razonSocial: datos.razonSocial.trim(),
+    ruc: datos.ruc ? String(datos.ruc).trim() : null,
+    region: (datos.region || '').trim() || null,
+    ciudad: (datos.ciudad || '').trim() || null,
+    descripcion: (datos.descripcion || '').trim() || null,
+    origenDatos: 'Ingresado por el usuario',
+    productos: datos.productos.map((p, i) => ({
+      id: p.id || `prod-${i + 1}`,
+      nombreComercial: p.nombreComercial.trim(),
+      nombreCientifico: (p.nombreCientifico || '').trim() || null,
+      origenDatos: 'Ingresado por el usuario',
+    })),
+    mercados: [...datos.mercados],
+    caso: null,
+  };
+  const i = state.empresas.findIndex((e) => e.id === id);
+  if (i >= 0) state.empresas[i] = { ...state.empresas[i], ...empresa, caso: state.empresas[i].caso };
+  else state.empresas.push(empresa);
+  state.empresaActivaId = id;
+  persist();
+  return { ok: true, errores: [], empresa };
+}
+
+export function nuevoExpediente({ empresaId, productoId, mercadoCodigo }) {
+  const empresa = state.empresas.find((e) => e.id === empresaId);
+  if (!empresa) throw new Error('Empresa no encontrada');
+  const producto = empresa.productos.find((p) => p.id === productoId);
+  if (!producto) throw new Error('Producto no encontrado');
+  const exp = crearExpediente({
+    empresaId,
+    razonSocial: empresa.razonSocial,
+    producto,
+    mercadoCodigo,
+    existentes: state.expedientes.map((x) => x.id),
+  });
+  state.expedientes.push(exp);
+  persist();
+  return exp;
+}
+
+export function exportarJSON() {
+  return JSON.stringify({ ...state, exportado: new Date().toISOString(), aviso: 'Exportación local de Pasaporte Exportador IA. Puede contener datos de tu empresa: compártela con cuidado.' }, null, 2);
+}
+
+export function importarJSON(texto) {
+  const data = JSON.parse(texto);
+  if (data?.version !== 1 || !Array.isArray(data.empresas) || !Array.isArray(data.expedientes)) {
+    throw new Error('El archivo no es una exportación válida de Pasaporte Exportador IA (versión 1).');
+  }
+  delete data.exportado;
+  delete data.aviso;
+  state = data;
+  persist();
+}
+
+export async function restablecerDemo() {
+  return cargar({ forzarDemo: true });
+}

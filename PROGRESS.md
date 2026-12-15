@@ -122,7 +122,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 ### Sesión 2026-12-15 (7) — Claude Code
 - Etapa: 5 (blockchain y QR).
 - Hecho: `chain.js`, verificación y cadena local, vista Blockchain y QR, `verificar.html`, configuración pública; pruebas E2E reales contra cadena Hardhat local; DEF-06…DEF-08 corregidos.
-- Commits: `7566faf`, `484520d` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
+- Commits: `7566faf`, `484520d`, `78880a0`; PR https://github.com/angelapalma2303/nexathon/pull/7 **fusionado** (`186bd5e`) y verificado en Pages. DEF-09 corregido después, en un PR de corrección.
 
 ### Sesión 2026-12-15 (6) — Claude Code
 - Etapa: 4 (auditoría documental).

@@ -1,4 +1,13 @@
 {
   "iaWorkerUrl": null,
-  "nota": "URL pública del intermediario de IA (Cloudflare Worker), p. ej. https://pasaporte-exportador-ia.<cuenta>.workers.dev. No es un secreto. Mientras sea null, la app usa el modo demostrativo (extracción local por reglas, rotulada)."
+  "red": "sepolia",
+  "contratos": {
+    "sepolia": null,
+    "baseSepolia": null
+  },
+  "nota": "Valores PÚBLICOS (no secretos). iaWorkerUrl: URL del intermediario de IA (PV-04). red: testnet activa ('sepolia' o 'baseSepolia'). contratos: dirección de EvidenceRegistry en cada red tras desplegarlo (PV-05, contracts/README.md). Mientras sean null, la app usa el modo demostrativo y la evidencia local rotulada. bloquesDespliegue: número de bloque del despliegue (acota la búsqueda de transacciones en RPC públicos).",
+  "bloquesDespliegue": {
+    "sepolia": null,
+    "baseSepolia": null
+  }
 }

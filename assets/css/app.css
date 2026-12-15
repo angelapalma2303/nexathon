@@ -54,6 +54,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; color: var(--muted); text-transform: u
 .nav__item--sec { margin-top: auto; color: var(--muted); font-weight: 500; }
 .icon { display: inline-flex; width: 20px; height: 20px; flex: none; }
 .icon svg { width: 100%; height: 100%; }
+.vista { display: contents; }
 .contenido { padding: 22px clamp(14px, 3vw, 32px) 40px; display: grid; gap: 18px; align-content: start; max-width: 1280px; width: 100%; outline: none; }
 .pie { padding: 18px clamp(14px, 3vw, 32px); color: var(--muted); font-size: 12px; border-top: 1px solid var(--borde); background: var(--superficie); }
 
@@ -213,6 +214,24 @@ input:not([type=checkbox]), select { font: inherit; font-weight: 400; padding: 9
 .extraccion { border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
 .extraccion summary { cursor: pointer; }
 .comparacion { border-left: 4px solid var(--esmeralda); }
+
+/* Etapa 5: blockchain, verificación y vista pública */
+.nivel { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+.nivel--hash { color: #1d4f7a; background: #e8f1fa; border-color: #c3d8ec; }
+.nivel--local, .nivel--cadena { color: #5b4a12; background: #fbf5e2; border-color: #e9dbae; }
+.nivel--pendiente { color: #874a0e; background: #fff4e0; border-color: #f0d2ad; }
+.nivel--confirmada { color: #0b5c45; background: #e3f6f1; border-color: #a6dccb; }
+.verif { border: 1px solid var(--borde); border-left: 5px solid var(--neutro); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.verif--ok { border-left-color: var(--ok); } .verif--medio { border-left-color: var(--medio); } .verif--critico { border-left-color: var(--critico); }
+.verif__cab { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.verif__res { font-size: 17px; font-weight: 800; margin: 6px 0; }
+.verif--ok .verif__res { color: var(--ok); } .verif--critico .verif__res { color: var(--critico); } .verif--medio .verif__res { color: var(--tierra); }
+.eventos { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; }
+.eventos--sin { list-style: none; padding-left: 0; }
+.eventos--sin li { padding-left: 10px; border-left: 3px solid var(--borde); }
+.publica .contenido { margin: 0 auto; max-width: 900px; }
+.publica .btn input[type=file] { display: none; }
+.btn input[type=file] { display: none; }
 
 /* Responsive */
 @media (max-width: 960px) {

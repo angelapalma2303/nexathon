@@ -25,7 +25,16 @@ Contrato aprobado en D-009/D-011 para registrar **huellas SHA-256, versiones y e
    - `docHash` = `0xbe6eb02cd08296a3c2a633f2bc52ad3012c08c3ce855bae5fe6e2ba99d5533dc` (SHA-256 de `demo/pdf/poc/factura-ficticia.pdf`, ver `data/poc-manifest.json`).
    - `prevHash` = `0x000…000` (32 bytes en cero), `version` = 1, `docType` = 1, `eventType` = 1.
 
-Después de esto, el agente conecta la app al contrato para leerlo por RPC público sin wallet (PV-06) y prepara la vista QR (PV-07).
+10. **Conectar la app (sin agente):** editar `data/config.json` (valores públicos):
+    ```json
+    "red": "sepolia",
+    "contratos": { "sepolia": "0x<dirección del contrato>" },
+    "bloquesDespliegue": { "sepolia": <número de bloque del despliegue> }
+    ```
+    Tras publicar en `main`, la sección **Blockchain y QR** lee el contrato por RPC público y permite registrar con MetaMask (solo direcciones autorizadas); `verificar.html` (QR) muestra las evidencias desde cualquier celular.
+11. **Antes del pitch:** registrar con anticipación las evidencias del escenario A y B (para que estén **confirmadas**) y publicar la etiqueta pública; probar el QR con datos móviles (PV-07).
+
+Prueba local sin fondos (solo agentes): `npx hardhat node` y `node tools/deploy-local.mjs` despliegan el contrato en una cadena local; la prueba E2E usa la red `hardhat` de `js/core/networks.js` (no se usa en la demo pública).
 
 ## Tablas de códigos
 | `docType` | Documento |

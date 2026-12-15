@@ -196,3 +196,54 @@ export function registrarAuditoria(expedienteId, { etiqueta, documentos, hallazg
   persist();
   return x;
 }
+
+// Cola que serializa las escrituras en la cadena local: cada entrada se calcula sobre la cadena ACTUAL
+// (evita entradas con el mismo índice si el usuario pulsa dos veces seguidas).
+let colaLocal = Promise.resolve();
+
+/** Calcula y agrega una entrada a la cadena de hashes LOCAL (respaldo; no es blockchain). */
+export function registrarEvidenciaLocal(expedienteId, datos) {
+  const tarea = colaLocal.then(async () => {
+    const x = expediente(expedienteId);
+    if (!x) throw new Error('Expediente no encontrado');
+    if (datos.docHash && (x.registroLocal || []).some((e) => e.docHash === String(datos.docHash).toLowerCase().replace(/^0x/, ''))) return null; // ya registrada
+    const { nuevaEntradaLocal } = await import('../domain/verificacion.js');
+    const entrada = await nuevaEntradaLocal(x.registroLocal || [], datos);
+    agregarEntradaLocal(expedienteId, entrada);
+    return entrada;
+  });
+  colaLocal = tarea.catch(() => {});
+  return tarea;
+}
+
+function agregarEntradaLocal(expedienteId, entrada) {
+  const x = expediente(expedienteId);
+  if (!x) throw new Error('Expediente no encontrado');
+  x.registroLocal = [...(x.registroLocal || []), entrada];
+  x.historial.push({ fecha: entrada.fecha, accion: 'Evidencia local registrada', detalle: `Cadena de hashes local, entrada ${entrada.indice}${entrada.docHash ? ` · huella ${entrada.docHash.slice(0, 12)}…` : ''}.` });
+  persist();
+}
+
+/** Registra (o actualiza) una transacción blockchain real asociada al expediente. */
+export function registrarTransaccion(expedienteId, t) {
+  const x = expediente(expedienteId);
+  if (!x) throw new Error('Expediente no encontrado');
+  x.blockchain ||= [];
+  const i = x.blockchain.findIndex((b) => b.tx === t.tx);
+  if (i >= 0) x.blockchain[i] = { ...x.blockchain[i], ...t };
+  else {
+    x.blockchain.push(t);
+    x.historial.push({ fecha: new Date().toISOString(), accion: `Transacción ${t.tipo === 'evento' ? 'de evento' : 'de evidencia'} enviada a ${t.redNombre}`, detalle: `tx ${t.tx.slice(0, 14)}…` });
+  }
+  persist();
+}
+
+/** Registra un evento de trazabilidad declarado (logístico o documental). */
+export function registrarEventoTrazabilidad(expedienteId, { evento, nombre, tipo = 'declarado', nota = null, tx = null }) {
+  const x = expediente(expedienteId);
+  if (!x) throw new Error('Expediente no encontrado');
+  const fecha = new Date().toISOString();
+  x.trazabilidad.push({ evento, nombre, fecha, tipo, nota, tx });
+  x.historial.push({ fecha, accion: `Evento registrado: ${nombre}`, detalle: tipo === 'respaldado' ? 'Respaldado por evidencia en blockchain.' : 'Evento declarado (sin verificación física).' });
+  persist();
+}

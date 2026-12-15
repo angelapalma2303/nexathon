@@ -27,7 +27,8 @@ Responde siete preguntas: ¿dónde exportar?, ¿cómo competir?, ¿qué requisit
 | 2 — Interfaz y expediente | ✅ Base completada: aplicación sin login, panel ejecutivo, pasaporte técnico, perfil de empresa y datos locales |
 | 3 — Inteligencia comercial y regulación | ✅ Mercados (UN Comtrade 2019–2025), clasificación arancelaria por reglas, requisitos y TLC con fuentes oficiales, benchmarking por países; empresas de referencia pendientes |
 | 4 — Auditoría documental | ✅ Carga de PDF, extracción (IA real cuando se configure el intermediario; modo demostrativo rotulado), motor de reglas, hallazgos con evidencia, versiones y comparación escenario A vs. B |
-| 5–8 | Por iniciar |
+| 5 — Blockchain y QR | ✅ Registro y verificación contra el contrato (probado en cadena local), evidencia local rotulada, trazabilidad, QR y vista pública `verificar.html`; ⏳ falta desplegar el contrato en Sepolia (PV-05) |
+| 6–8 | Por iniciar |
 
 La URL publicada abre directamente la aplicación, **sin inicio de sesión** (DH-13), con el caso Selva Viva Agroexport precargado. Los módulos de mercados, auditoría, blockchain y finanzas se incorporan en las etapas 3–7.
 

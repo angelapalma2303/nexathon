@@ -107,7 +107,8 @@ export async function render(root, id) {
       h('section', { class: 'card' },
         h('h2', {}, icon('cadena'), 'Referencias blockchain y verificación'),
         x.blockchain?.length ? h('ul', { class: 'lista' }, x.blockchain.map((b) => h('li', {}, b.estado, ' · ', b.red, ' · ', h('a', { href: b.explorador, target: '_blank', rel: 'noopener' }, 'Ver en explorador'))))
-          : vacio('Sin evidencias registradas en blockchain.', 'El contrato EvidenceRegistry está listo y probado; se registrarán evidencias cuando se despliegue en la testnet (PV-05). El código QR de verificación pública se genera a partir de esos registros (etapa 5).')),
+          : vacio('Sin evidencias registradas en blockchain.', `${(x.registroLocal || []).length} evidencia(s) local(es). El registro en testnet se habilita al desplegar el contrato (PV-05).`),
+        h('p', { class: 'small' }, h('a', { href: `#/trazabilidad?exp=${encodeURIComponent(x.id)}` }, 'Registrar, verificar y generar QR →'))),
     ),
 
     h('section', { class: 'card' },

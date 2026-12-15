@@ -27,5 +27,16 @@ export const NETWORKS = {
   },
 };
 
-export const explorerTx = (net, tx) => `${NETWORKS[net].explorer}/tx/${tx}`;
-export const explorerAddress = (net, addr) => `${NETWORKS[net].explorer}/address/${addr}`;
+// Red LOCAL solo para pruebas automáticas (Hardhat). No se usa en la demo pública.
+NETWORKS.hardhat = {
+  key: 'hardhat',
+  name: 'Red local de pruebas (Hardhat)',
+  chainId: 31337,
+  explorer: null,
+  rpcs: ['http://127.0.0.1:8545'],
+  contract: null,
+  local: true,
+};
+
+export const explorerTx = (net, tx) => (NETWORKS[net]?.explorer ? `${NETWORKS[net].explorer}/tx/${tx}` : null);
+export const explorerAddress = (net, addr) => (NETWORKS[net]?.explorer ? `${NETWORKS[net].explorer}/address/${addr}` : null);

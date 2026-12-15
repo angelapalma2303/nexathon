@@ -11,10 +11,12 @@ const campo = {
   additionalProperties: false,
 };
 
+// Mismos campos que la extracción local por reglas (js/domain/extraccion.js).
 export const CAMPOS = [
-  'numeroDocumento', 'fechaEmision', 'vigenciaHasta', 'exportador', 'importador',
-  'producto', 'codigoArancelario', 'lote', 'pesoNeto', 'pesoBruto', 'cantidad',
-  'unidades', 'paisOrigen', 'paisDestino', 'incoterm',
+  'numeroDocumento', 'fechaEmision', 'fechaEmbarque', 'vigenciaHasta', 'referenciaFactura',
+  'exportador', 'importador', 'producto', 'codigoArancelario', 'lote', 'cantidad',
+  'pesoNeto', 'pesoBruto', 'paisOrigen', 'paisDestino', 'incoterm',
+  'analisisRealizados', 'resultadoAnalisis',
 ];
 
 export const EXTRACTION_SCHEMA = {

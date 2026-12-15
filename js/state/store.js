@@ -1,6 +1,7 @@
 // Estado de la aplicación en el navegador (D-020, propuesta): localStorage + exportar/importar JSON.
 // Los datos sensibles NO salen del dispositivo. Los datos de demostración se cargan desde data/demo/.
 import { plantillaRequisitos, crearExpediente, validarEmpresa } from '../domain/expediente.js';
+import { estadosDesdeAuditoria } from '../domain/auditoria.js';
 
 const KEY = 'pasaporte-exportador-ia:v1';
 const listeners = new Set();
@@ -152,6 +153,46 @@ export function aplicarClasificacion(expedienteId, { nacional10, hs6, destino, r
   x.version += 1;
   x.actualizado = fecha;
   x.historial.push({ fecha, accion: `Clasificación candidata registrada: ${nacional10}`, detalle: `Versión ${x.version}. Antes: ${x.clasificacion.declarada || 'sin clasificación'}.` });
+  persist();
+  return x;
+}
+
+/**
+ * Registra una auditoría documental en el expediente (M7): documentos con versiones (sin sobrescribir:
+ * la versión anterior queda como no vigente), hallazgos, estados de requisitos y eventos de trazabilidad.
+ */
+export function registrarAuditoria(expedienteId, { etiqueta, documentos, hallazgos, resumen, origenExtraccion }) {
+  const x = expediente(expedienteId);
+  if (!x) throw new Error('Expediente no encontrado');
+  const fecha = new Date().toISOString();
+  x.documentos ||= [];
+  let nuevasVersiones = 0;
+  for (const d of documentos) {
+    const vigente = x.documentos.filter((o) => o.tipo === d.tipo && o.vigente).at(-1);
+    if (vigente && vigente.sha256 === d.sha256) continue; // mismo archivo: sin nueva versión
+    if (vigente) { vigente.vigente = false; nuevasVersiones++; }
+    x.documentos.push({ tipo: d.tipo, archivo: d.archivo, sha256: d.sha256, version: vigente ? vigente.version + 1 : 1, prevSha256: vigente ? vigente.sha256 : null, vigente: true, registrado: fecha, origenExtraccion: d.origenExtraccion, campos: d.campos });
+  }
+  x.hallazgos = hallazgos.map((h) => ({ ...h, auditoria: fecha }));
+  const est = estadosDesdeAuditoria({ documentos, hallazgos });
+  for (const r of x.requisitos) {
+    if (!(r.id in est)) continue;
+    r.estado = est[r.id];
+    r.origen = 'Auditoría documental';
+    r.nota = r.estado === 'acreditado' ? 'Documento presente y consistente con los demás documentos (auditoría por reglas).'
+      : r.estado === 'verificacion_especializada' ? 'Sin inconsistencias documentales; el cumplimiento regulatorio requiere verificación especializada.'
+      : r.estado === 'pendiente' ? 'Documento o evidencia faltante según la auditoría.' : 'Inconsistencias detectadas: ver hallazgos de la auditoría.';
+  }
+  const anterior = (x.auditorias || []).at(-1) || null;
+  x.auditorias = [...(x.auditorias || []), { fecha, etiqueta, resumen, origenExtraccion, hallazgos: hallazgos.map((h) => ({ campo: h.campo, documento: h.documento, gravedad: h.gravedad, tipo: h.tipo })) }];
+  const ev = (evento, nombre) => { if (!x.trazabilidad.some((t) => t.evento === evento && t.fecha === fecha)) x.trazabilidad.push({ evento, nombre, fecha, tipo: 'respaldado', detalle: etiqueta }); };
+  ev(5, 'Registro documental');
+  ev(6, 'Auditoría');
+  if (resumen.inconsistencias > 0) ev(7, 'Detección de inconsistencias');
+  if (nuevasVersiones > 0) ev(8, 'Registro de versiones corregidas');
+  x.version += 1;
+  x.actualizado = fecha;
+  x.historial.push({ fecha, accion: `Auditoría documental: ${etiqueta}`, detalle: `${documentos.length} documento(s), ${resumen.criticos} crítico(s), ${resumen.altos} alto(s), ${resumen.medios} medio(s)${nuevasVersiones ? `, ${nuevasVersiones} versión(es) corregida(s)` : ''}. Versión ${x.version}.${anterior ? ` Antes: ${anterior.resumen.criticos} crítico(s).` : ''}` });
   persist();
   return x;
 }

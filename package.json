@@ -7,7 +7,8 @@
     "test": "node --test \"tests/unit/**/*.test.js\"",
     "compile:contracts": "node tools/compile-contracts.mjs",
     "test:contracts": "node tools/compile-contracts.mjs && hardhat test",
-    "gen:poc": "node tools/generate-poc-pdfs.mjs"
+    "gen:poc": "node tools/generate-poc-pdfs.mjs",
+    "gen:docs": "node tools/generate-demo-docs.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {

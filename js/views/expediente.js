@@ -100,9 +100,10 @@ export async function render(root, id) {
     h('div', { class: 'grid-2' },
       h('section', { class: 'card' },
         h('h2', {}, icon('doc'), 'Documentación y auditoría'),
-        x.documentos?.length ? h('ul', { class: 'lista' }, x.documentos.map((doc) => h('li', {}, TIPOS_DOCUMENTO[doc.tipo]?.nombre || doc.tipo, ' · v', String(doc.version), ' · ', h('span', { class: 'mono small' }, doc.sha256?.slice(0, 12) + '…'))))
-          : vacio('Sin documentos cargados.', 'La carga de PDF, la extracción con IA y la auditoría por reglas se habilitan en la etapa 4.'),
-        x.hallazgos?.length ? h('p', {}, `${x.hallazgos.length} hallazgo(s) registrados.`) : null),
+        x.documentos?.length ? h('ul', { class: 'lista' }, x.documentos.map((doc) => h('li', {}, TIPOS_DOCUMENTO[doc.tipo]?.nombre || doc.tipo, ' · v', String(doc.version), doc.vigente ? ' (vigente)' : ' (reemplazada)', ' · ', h('span', { class: 'mono small', title: doc.sha256 }, doc.sha256?.slice(0, 12) + '…'))))
+          : vacio('Sin documentos registrados.', 'Carga y audita los documentos en la sección Auditoría documental.'),
+        x.hallazgos?.length ? h('p', {}, `${x.hallazgos.length} hallazgo(s) abiertos en la última auditoría (${x.hallazgos.filter((z) => z.gravedad === 'critica').length} crítico(s)).`) : (x.auditorias?.length ? h('p', { class: 'ok-msg' }, 'Última auditoría sin hallazgos dentro del alcance evaluado.') : null),
+        h('p', { class: 'small' }, h('a', { href: '#/auditoria' }, 'Ir a Auditoría documental →'))),
       h('section', { class: 'card' },
         h('h2', {}, icon('cadena'), 'Referencias blockchain y verificación'),
         x.blockchain?.length ? h('ul', { class: 'lista' }, x.blockchain.map((b) => h('li', {}, b.estado, ' · ', b.red, ' · ', h('a', { href: b.explorador, target: '_blank', rel: 'noopener' }, 'Ver en explorador'))))

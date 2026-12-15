@@ -1,0 +1,206 @@
+{
+  "aviso": "Documentos FICTICIOS de demostración (D-022). Hashes SHA-256 calculados al generarlos; \"campos\" es la referencia para pruebas automáticas, no la salida de la IA.",
+  "generado": "2026-12-15",
+  "expediente": "PEI-2026-SV-0001",
+  "escenarios": {
+    "A": {
+      "titulo": "Escenario A — operación con errores",
+      "ruta": "demo/pdf/escenario-a/",
+      "documentos": [
+        {
+          "tipo": "factura_comercial",
+          "archivo": "factura-FF-0001.pdf",
+          "sha256": "c56d0455c929534283893f00b4913b49bb9076149aa3ff3980197a4ab048d23b",
+          "version": 1,
+          "prevSha256": null,
+          "campos": {
+            "N.º de documento": "FF-0001",
+            "Fecha de emisión": "2026-12-10",
+            "Fecha de embarque": "2026-12-12",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Subpartida arancelaria": "0810.90.90.00",
+            "Lote": "SV-CC-2026-014",
+            "Cantidad": "120 cajas de 10 kg",
+            "Peso neto": "1 200,00 kg",
+            "Peso bruto": "1 290,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur",
+            "Incoterm": "FCA Lima",
+            "Valor total": "USD 6 600,00 (valor ficticio)"
+          }
+        },
+        {
+          "tipo": "packing_list",
+          "archivo": "packing-list-PL-0001.pdf",
+          "sha256": "e9ecd3d6b8abe5674c14c653711dcd2f29aebbe142f2caf5169a5a3e5a1d33d3",
+          "version": 1,
+          "prevSha256": null,
+          "campos": {
+            "N.º de documento": "PL-0001",
+            "Referencia factura": "FF-0001",
+            "Fecha de emisión": "2026-12-10",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Subpartida arancelaria": "0810.90.90.00",
+            "Lote": "SV-CC-2026-041",
+            "Cantidad": "120 cajas de 10 kg",
+            "Peso neto": "1 260,00 kg",
+            "Peso bruto": "1 350,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur"
+          }
+        },
+        {
+          "tipo": "certificado_sanitario",
+          "archivo": "certificado-fitosanitario-CF-0001.pdf",
+          "sha256": "7320dbe45c122e9e641ef8346ed2f2df8e728bf6da07cfd32e347b7f4bec0cc2",
+          "version": 1,
+          "prevSha256": null,
+          "campos": {
+            "N.º de documento": "CF-0001",
+            "Fecha de emisión": "2026-11-02",
+            "Válido hasta": "2026-12-02",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Camu camu fresco",
+            "Lote": "SV-CC-2026-014",
+            "Peso neto": "1 200,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur"
+          }
+        },
+        {
+          "tipo": "informe_laboratorio",
+          "archivo": "informe-laboratorio-LAB-0001.pdf",
+          "sha256": "531e807830c46f420d9fc56943bfb5de203740001a222ec73b7d67e9313fa28a",
+          "version": 1,
+          "prevSha256": null,
+          "campos": {
+            "N.º de documento": "LAB-0001",
+            "Fecha de emisión": "2026-11-20",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Lote": "SV-CC-2026-014",
+            "Análisis realizados": "Microbiológico (recuento de aerobios, mohos y levaduras)",
+            "Resultado": "Conforme a los límites microbiológicos del cliente (valores ficticios)"
+          }
+        }
+      ]
+    },
+    "B": {
+      "titulo": "Escenario B — expediente subsanado",
+      "ruta": "demo/pdf/escenario-b/",
+      "documentos": [
+        {
+          "tipo": "factura_comercial",
+          "archivo": "factura-FF-0001-v2.pdf",
+          "sha256": "0e7b9d2b3e71e5057e3860779d40132c389c2081cdc505a2fd98a5f74166bde5",
+          "version": 2,
+          "prevSha256": "c56d0455c929534283893f00b4913b49bb9076149aa3ff3980197a4ab048d23b",
+          "campos": {
+            "N.º de documento": "FF-0001",
+            "Versión": "2 (corrige subpartida)",
+            "Fecha de emisión": "2026-12-14",
+            "Fecha de embarque": "2026-12-18",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Subpartida arancelaria": "0811.90.92.00",
+            "Lote": "SV-CC-2026-014",
+            "Cantidad": "120 cajas de 10 kg",
+            "Peso neto": "1 200,00 kg",
+            "Peso bruto": "1 290,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur",
+            "Incoterm": "FCA Lima",
+            "Valor total": "USD 6 600,00 (valor ficticio)"
+          }
+        },
+        {
+          "tipo": "packing_list",
+          "archivo": "packing-list-PL-0001-v2.pdf",
+          "sha256": "37bf2989ad3666328b6f8a44fcd7299f5f383b8ab23d01a3ad1104a11ebecfa1",
+          "version": 2,
+          "prevSha256": "e9ecd3d6b8abe5674c14c653711dcd2f29aebbe142f2caf5169a5a3e5a1d33d3",
+          "campos": {
+            "N.º de documento": "PL-0001",
+            "Versión": "2 (corrige lote, pesos y subpartida)",
+            "Referencia factura": "FF-0001",
+            "Fecha de emisión": "2026-12-14",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Subpartida arancelaria": "0811.90.92.00",
+            "Lote": "SV-CC-2026-014",
+            "Cantidad": "120 cajas de 10 kg",
+            "Peso neto": "1 200,00 kg",
+            "Peso bruto": "1 290,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur"
+          }
+        },
+        {
+          "tipo": "certificado_sanitario",
+          "archivo": "certificado-fitosanitario-CF-0002.pdf",
+          "sha256": "1d6f60c690aa3db5759c370f4c43e3dd34a1b350547510dde12a43812fa888af",
+          "version": 2,
+          "prevSha256": "7320dbe45c122e9e641ef8346ed2f2df8e728bf6da07cfd32e347b7f4bec0cc2",
+          "campos": {
+            "N.º de documento": "CF-0002",
+            "Reemplaza a": "CF-0001",
+            "Fecha de emisión": "2026-12-14",
+            "Válido hasta": "2027-01-13",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Lote": "SV-CC-2026-014",
+            "Peso neto": "1 200,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur"
+          }
+        },
+        {
+          "tipo": "informe_laboratorio",
+          "archivo": "informe-laboratorio-LAB-0002.pdf",
+          "sha256": "75109e08d15e67f4af2d21914a993e4e0fd7522ffda870e07f21df4168e5201b",
+          "version": 2,
+          "prevSha256": "531e807830c46f420d9fc56943bfb5de203740001a222ec73b7d67e9313fa28a",
+          "campos": {
+            "N.º de documento": "LAB-0002",
+            "Fecha de emisión": "2026-12-11",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Lote": "SV-CC-2026-014",
+            "Análisis realizados": "Microbiológico; análisis multirresiduo de plaguicidas",
+            "Resultado": "Residuos de plaguicidas: no detectados por encima del límite de cuantificación del método (valores ficticios). Comparar con el LMR de destino por sustancia activa."
+          }
+        },
+        {
+          "tipo": "prueba_origen",
+          "archivo": "certificado-origen-CO-0001.pdf",
+          "sha256": "e26b59f913d541c66825467335c385720695229f5e120bfc90f4835f1d2bad47",
+          "version": 1,
+          "prevSha256": null,
+          "campos": {
+            "N.º de documento": "CO-0001",
+            "Referencia factura": "FF-0001",
+            "Fecha de emisión": "2026-12-14",
+            "Válido hasta": "2027-12-14",
+            "Exportador": "Selva Viva Agroexport S.R.L. (empresa ficticia del caso ADEX)",
+            "Importador": "Importador ficticio de demostración — Seúl, Corea del Sur",
+            "Producto": "Pulpa congelada de camu camu (Myrciaria dubia)",
+            "Subpartida arancelaria": "0811.90.92.00",
+            "Lote": "SV-CC-2026-014",
+            "Peso neto": "1 200,00 kg",
+            "País de origen": "Perú",
+            "País de destino": "Corea del Sur",
+            "Firmado por": "Exportador (art. 4.1 del ALC Perú–Corea) — firma ficticia"
+          }
+        }
+      ]
+    }
+  }
+}

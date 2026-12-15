@@ -10,7 +10,7 @@ const MODULOS = [
   ['Benchmarking competitivo', 'Disponible (etapa 3; empresas pendientes)', true],
   ['Clasificación arancelaria', 'Disponible (etapa 3)', true],
   ['Requisitos de acceso y TLC', 'Disponible (etapa 3)', true],
-  ['Auditoría documental con IA', 'Etapa 4', false],
+  ['Auditoría documental con IA', 'Disponible (etapa 4; IA real al desplegar PV-04)', true],
   ['Blockchain y verificación QR', 'Etapa 5', false],
   ['Trazabilidad', 'Etapa 5', false],
   ['Simulador financiero', 'Etapa 6', false],
@@ -107,7 +107,7 @@ export function render(root) {
       h('section', { class: 'card' },
         h('h2', {}, icon('doc'), 'Documentos pendientes'),
         principal ? h('ul', { class: 'lista' }, documentosPendientes(principal).map((d) => h('li', {}, d.nombre, ' ', h('span', { class: 'muted small' }, `(${ESTADOS[d.estado].etiqueta.toLowerCase()})`)))) : null,
-        h('p', { class: 'muted small' }, 'La carga y auditoría de PDF se habilita en la etapa 4.')),
+        h('p', { class: 'small' }, h('a', { href: '#/auditoria' }, 'Cargar y auditar documentos →'))),
     ),
 
     empresa.caso ? h('section', { class: 'card card--caso' },

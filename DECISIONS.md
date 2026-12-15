@@ -200,6 +200,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-023 — Vista pública QR
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** `verificar.html?id=…&red=…` lee la cadena por RPC público; solo datos no confidenciales; instantánea rotulada como respaldo. Detalle en `ARCHITECTURE.md` §8.
+- **Nota (2026-12-15):** implementado. Sin contrato, en lugar de una instantánea de blockchain (que no existe aún) se ofrecen las huellas publicadas en el repositorio, rotuladas como "respaldo; no es blockchain". La dirección del contrato se configura en `data/config.json`.
 
 ### D-024 — Secretos y despliegue del Worker
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.

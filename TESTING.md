@@ -77,6 +77,20 @@ Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 | Regresión etapas 2–3, 375 px y consola | ✅ | Sin cambios de comportamiento; sin desborde; sin errores |
 | Verificación en GitHub Pages (PR #6, `main` @ `7c82edf`) | ✅ | "Pruebas" y "pages build and deployment" en `success`; mismos resultados E2E (A: 6/2/1/2; B: 0; 9 subsanadas) contra el sitio publicado; revisión de textos y regresión OK |
 
+### Etapa 5 (2026-12-15, Claude Code) — blockchain, verificación, trazabilidad y QR
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Pruebas unitarias (`tests/unit/verificacion.test.js`) | ✅ 3/3 (49/49 en total) | 4 resultados de verificación; normalización de hashes; cadena de hashes local íntegra y detección de una entrada manipulada |
+| E2E contra **cadena EVM local (Hardhat)** con el contrato compilado desplegado y una wallet de prueba EIP-1193 | ✅ | 9 evidencias (A v1 + B v2 + certificado de origen) registradas por versión y **confirmadas** (bloques 2–10); el contrato aceptó la cadena de versiones (`prevHash`) |
+| Verificación con transacción | ✅ | Factura v2 → "Coincide con la versión vigente" (bloque 5, 6 confirmaciones); factura v1 → "Versión anterior (reemplazada)" (bloque 4); copia alterada → "No coincide" |
+| Evento logístico y etiqueta pública en la red | ✅ | Evento 10 "Salida de origen" confirmado; etiqueta "Pulpa congelada de camu camu · Origen: Perú · Lote SV-CC-2026-014" |
+| Vista pública desde "otro dispositivo" (contexto nuevo, 390 px, sin wallet ni datos locales) | ✅ | `localStorage` vacío; lee de la red 9 evidencias (5 vigentes) y 1 evento; alterada → no coincide; original v2 → coincide; sin desborde |
+| Modo sin contrato (configuración publicada hoy) | ✅ | "Contrato aún no desplegado (PV-05)"; botones de testnet deshabilitados con motivo; verificación solo local rotulada; vista pública indica "Sin registro verificable en blockchain" y ofrece "Huellas publicadas en el repositorio (respaldo; no es blockchain)" |
+| Regresión etapas 2–4, revisión de textos, consola | ✅ | Sin errores |
+
+Defectos encontrados y corregidos: DEF-06, DEF-07, DEF-08 (abajo).
+**Pendiente con la red pública:** PV-05/PV-06 (despliegue y registro en Sepolia por un integrante) y PV-07 (QR con celular real).
+
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
 | ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |
@@ -117,6 +131,9 @@ Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
 | DEF-03 | Al guardar otra empresa la vista no se redibujaba (misma URL) y el expediente se creaba para la empresa anterior | Resuelto: la vista Empresa se redibuja tras guardar |
 | DEF-04 | Desborde horizontal de la barra superior a 375 px | Resuelto: la marca se abrevia en pantallas pequeñas |
 | DEF-05 | Secciones opcionales nulas se mostraban como el texto "null" (append nativo del DOM) | Resuelto: el contenedor de vistas filtra nulos (`js/app.js`) |
+| DEF-06 | La app principal no cargaba la librería QR (la vista fallaba) | Resuelto: `vendor/qrcode/qrcode.js` en `index.html` |
+| DEF-07 | Renderizados asíncronos superpuestos duplicaban el contenido | Resuelto: cada renderizado usa su contenedor y solo se muestra el más reciente |
+| DEF-08 | Dos clics rápidos generaban entradas locales con el mismo índice (cadena local no íntegra) | Resuelto: escrituras locales serializadas sobre la cadena actual (`registrarEvidenciaLocal`) |
 
 ## 5. Limitaciones del entorno de los agentes
 - La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".

@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **5 — Blockchain y QR (en curso)**; 4 completada (auditoría documental con modo demostrativo). Siguiente: etapa 5 (blockchain y QR; depende de PV-05) (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
+| Etapa actual | **5 completada en código** (probada en cadena local); falta desplegar el contrato en Sepolia (PV-05, humano). Siguiente: etapa 6 (simulador financiero) (auditoría documental con modo demostrativo). Siguiente: etapa 5 (blockchain y QR; depende de PV-05) (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — **aplicación sin login** publicada (PR #4, `6a05bb0`). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| Etapa 5: blockchain (lectura/escritura del contrato), registro local, verificación, trazabilidad, QR y `verificar.html` | Claude Code | `claude/sweet-hypatia-urrd2w` | `js/core/chain.js`, `js/core/config.js`, `js/core/networks.js`, `js/domain/verificacion.js`, `js/views/trazabilidad.js`, `verificar.html`, `js/verificar.js`, `data/config.json`, `js/state/store.js`, `tools/`, `tests/`, docs |
+| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
 
 ## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
 - **Hash SHA-256 real** en el navegador (`js/core/hash.js`).
@@ -29,6 +29,11 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 - **PDF ficticios** reproducibles y manifiesto de hashes (`demo/pdf/poc/`, `data/poc-manifest.json`).
 - **CI de pruebas** (`.github/workflows/pruebas.yml`) y publicación sin Jekyll (`.nojekyll`).
 - El login provisional fue retirado en la etapa 2 (sigue en el historial, commit `085b1c4`).
+
+## Funcionalidades implementadas (etapa 5)
+- **Blockchain y QR** (`#/trazabilidad`): registro por versión de las huellas en la testnet con MetaMask (solo direcciones autorizadas) y como evidencia local (cadena de hashes local con detección de alteraciones); verificación con los 4 resultados y datos de la transacción (tx, red, contrato, bloque, confirmaciones, explorador); eventos logísticos declarados (local o en la red); etiqueta pública; QR.
+- **`verificar.html`**: vista pública de solo lectura para compradores, sin wallet ni `localStorage`, que consulta la red; sin contrato muestra "Sin registro verificable" y un respaldo rotulado.
+- **Configuración pública** en `data/config.json`: `red`, `contratos`, `bloquesDespliegue`, `iaWorkerUrl`.
 
 ## Funcionalidades implementadas (etapa 4)
 - **Auditoría documental** (`#/auditoria`): carga de PDF por tipo o escenarios ficticios A/B; huella SHA-256; texto con pdf.js; extracción con IA real (si `data/config.json` → `iaWorkerUrl`) o **modo demostrativo** rotulado (extracción local por reglas con evidencia).
@@ -90,7 +95,9 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 5. ✅ Etapa 2 (base) completada en paralelo.
 6. ✅ Etapa 3 completada (ver arriba).
 7. ✅ Etapa 4 completada.
-9. **Siguiente tarea del agente: etapa 5 — blockchain y QR.** Requiere PV-05 (despliegue del contrato por un integrante, `contracts/README.md`). Mientras tanto se puede preparar: módulo `js/core/chain.js` (lectura con ethers vía RPC público, escritura con MetaMask), registro local (evidencia local + cadena de hashes local, rotulados), vista de registro/verificación con los 4 resultados, `verificar.html` (vista pública QR sin `localStorage`) y snapshot rotulado como respaldo.
+9. ✅ Etapa 5 completada en código.
+11. **PV-05/PV-06 (humano, prioritario para la demo):** desplegar `EvidenceRegistry` en Sepolia (`contracts/README.md` pasos 1–9) y poner dirección y bloque en `data/config.json` (paso 10); luego registrar con anticipación las evidencias A y B y la etiqueta pública (paso 11).
+12. **Siguiente tarea del agente: etapa 6 — simulador financiero (M11)** en `js/domain/finanzas.js` con pruebas: ingresos/costos, Incoterm y reparto exportador/importador, aranceles general y preferencial (datos de `data/regulatorio/acuerdos.json`), riesgos de retención y frío, 3 escenarios, sensibilidad y Corea vs. Alemania; etiquetas oficial/usuario/simulado.
 10. **PV-04 (humano):** al desplegar el Worker, poner su URL en `data/config.json` → `iaWorkerUrl`; la auditoría pasará a usar IA real automáticamente.
 8. **Etapa 3b (pendiente):** benchmarking de empresas reales con información pública verificable (registrar cada una en `SOURCES.md`).
 
@@ -111,6 +118,11 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Hecho: diagnóstico; archivos de continuidad iniciales; propuestas D-005…D-019.
 - Commits: `b9b753c`, `19ab349`; PR https://github.com/angelapalma2303/nexathon/pull/1 fusionado (`17295df`); `5cd538d`.
 - Verificación: Actions `success`; Pages HTTP 200 (login y páginas de documentación).
+
+### Sesión 2026-12-15 (7) — Claude Code
+- Etapa: 5 (blockchain y QR).
+- Hecho: `chain.js`, verificación y cadena local, vista Blockchain y QR, `verificar.html`, configuración pública; pruebas E2E reales contra cadena Hardhat local; DEF-06…DEF-08 corregidos.
+- Commits: `7566faf`, `484520d` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
 
 ### Sesión 2026-12-15 (6) — Claude Code
 - Etapa: 4 (auditoría documental).

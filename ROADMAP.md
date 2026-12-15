@@ -1,131 +1,143 @@
-# ROADMAP — Plan de desarrollo por etapas
+# ROADMAP — Pasaporte Exportador IA
 
-> Plan **propuesto** (etapa 0). El alcance y la arquitectura quedan sujetos a la aprobación del equipo (`DECISIONS.md`: D-006 a D-019).
-> Duración disponible de la hackathon: **pendiente de confirmar por el equipo** (afecta los cortes de alcance).
+> Alcance funcional **aprobado** (DH-01…DH-15, `PROJECT_BRIEF.md` §B.3). Arquitectura y tecnologías **propuestas** (`ARCHITECTURE.md`, D-006…D-029).
+> Duración y hora de entrega de la hackathon: **pendiente de confirmar** por el equipo.
 
----
+## 1. Principios de ejecución
 
-## 1. Principios de planificación
+1. **Validar primero lo que puede fallar** (testnet, IA vía intermediario, PDF, QR en otro dispositivo) antes de construir pantallas.
+2. **Esqueleto navegable temprano**: `main` siempre demostrable con datos de demo rotulados.
+3. **Expediente como eje**: cada módulo lee y escribe el mismo expediente.
+4. **Prioridad del reto:** auditoría documental, mercados, clasificación, requisitos/TLC y verificación blockchain van primero; el resto se integra sin eliminarse en silencio.
+5. **Cada funcionalidad**: entradas, procesamiento, resultados, manejo de errores y pruebas (`TESTING.md`).
 
-1. **Esqueleto navegable primero:** tener cuanto antes en Pages el recorrido completo de la demo (aunque sea con datos precargados) y luego profundizar cada módulo. Así `main` siempre es demostrable.
-2. **Rúbrica manda:** IA con valor real (25 %) y prototipo funcional (25 %) pesan más; Web3 es el diferenciador, pero debe servir al cumplimiento aduanero.
-3. **Una historia, no ocho módulos aislados:** el expediente de exportación de camu camu hacia Corea/Alemania atraviesa todos los módulos.
-4. **Respaldo para todo lo externo:** IA, testnet y fuentes de datos con alternativa precargada y rotulada.
-5. **Demo de 3 minutos:** cada funcionalidad debe aportar a ese guion o se recorta.
+## 2. Etapas
 
-## 2. Secuencia de etapas propuesta (ajustada)
+Leyenda de estado: ✅ completada · ⏳ en curso · ⬜ pendiente · ⛔ bloqueada.
 
-Se propone adelantar un **esqueleto navegable** (antes etapa 2) e intercalar la prueba técnica de Web3, que es el mayor riesgo, para validarla temprano.
-
-| Etapa | Contenido | Resultado verificable | Depende de |
+| Etapa | Nombre | Estado | Depende de |
 |---|---|---|---|
-| **0** ✅ | Protocolo de colaboración, diagnóstico, propuestas | Archivos de continuidad en GitHub | — |
-| **1** | Aprobación de decisiones (D-006…D-019), flujo de usuario, guion de demo, estructura de carpetas | `DECISIONS.md` con estados actualizados; mapa de pantallas en `ROADMAP.md` | Equipo humano |
-| **2** | Interfaz base: estructura de la app, navegación, diseño visual, dashboard con datos del escenario, flujo guiado de demo | App navegable publicada en Pages, sin botones muertos | D-006, D-015, D-016 |
-| **2b** | *Prueba técnica Web3 temprana* (en paralelo): desplegar contrato mínimo en testnet o crear esquema EAS; registrar y leer un hash desde la página | Hash de transacción visible en el explorador | D-009, D-010, D-011 |
-| **3** | Inteligencia de mercados y benchmarking: dataset curado con fuentes; comparación Corea vs. Alemania; competidores (países); FODA rotulado como hipótesis | Gráficos y tablas con etiqueta de fuente | D-013, D-017 |
-| **4** | Pasaporte técnico, clasificación arancelaria asistida, requisitos regulatorios, LMR, TLC y preferencias | Expediente digital completo del caso | Investigación de fuentes oficiales |
-| **5** | Auditoría documental: formularios/carga de documentos, motor de reglas de consistencia, integración de IA vía intermediario, corrección guiada | Detección y corrección de las inconsistencias del escenario | D-007, D-008 |
-| **6** | Web3 completo: identidad del expediente, versiones, eventos, verificación por ID/QR, vista para compradores, demostración de alteración | Registro y verificación en testnet + respaldo local | Etapa 2b |
-| **7** | Integración, pruebas (escritorio/móvil, sin conexión), correcciones, diagnóstico preembarque e impacto económico | Checklist de aceptación completo en Pages | Etapas 2–6 |
-| **8** | Demo y pitch: guion de 3 min, datos de demo, modo respaldo, preguntas frecuentes del jurado | Ensayo cronometrado documentado | Etapa 7 |
+| 0 | Inicialización y continuidad | ✅ (2026-12-15) | — |
+| 1 | Validación técnica temprana (pruebas de viabilidad) | ⬜ | Aprobación de arquitectura; credenciales externas |
+| 2 | Interfaz y expediente exportador | ⬜ | D-006, D-026, D-029 |
+| 3 | Inteligencia comercial y regulación | ⬜ | D-013, investigación de fuentes |
+| 4 | Auditoría documental | ⬜ | Etapa 1 (IA, PDF), D-022 |
+| 5 | Blockchain y Web3 | ⬜ | Etapa 1 (testnet, QR) |
+| 6 | Simulación financiera | ⬜ | Etapa 2 (expediente) |
+| 7 | Integración y publicación | ⬜ | Etapas 2–6 |
+| 8 | Preparación de la sustentación | ⬜ | Etapa 7 |
 
-## 3. Alcance del MVP propuesto (D-014, pendiente de aprobación)
+> Las etapas 3–6 pueden avanzar en paralelo (un agente por etapa, archivos distintos; registrar en `PROGRESS.md` → Tareas en curso).
 
-### Debe (núcleo de la demo)
-| Funcionalidad | Módulo | Rúbrica |
+### Etapa 0 — Inicialización y continuidad ✅
+- Diagnóstico del repositorio y publicación; archivos de continuidad; 15 decisiones aprobadas registradas; arquitectura, evaluación de IA y testnets; costos y credenciales; pruebas de viabilidad y criterios de aceptación definidos.
+- **Aceptación:** documentos en `main`, Pages y Actions verificados.
+
+### Etapa 1 — Validación técnica temprana
+Objetivo: detectar problemas de infraestructura antes de construir módulos. Cada prueba deja evidencia en `TESTING.md` (§2, PV-01…PV-09).
+
+| Tarea | Responsable | Criterio de aceptación |
 |---|---|---|
-| Flujo guiado de demo "paso a paso" sobre el expediente de camu camu | A/E | Prototipo, Pitch |
-| Comparación Corea del Sur vs. Alemania con datos curados y fuente visible, más recomendación explicada | B | Pertinencia, IA |
-| Clasificación arancelaria sugerida (fresca 08.10 → congelada 0811.90 candidata), con justificación, niveles HS / nacional / destino y aviso de validación | D | Pertinencia, IA |
-| Pasaporte técnico del expediente: requisitos, LMR, TLC, preferencias, documentos exigibles y semáforo de cumplimiento | E | Pertinencia |
-| Auditoría documental: factura, packing list y certificados con inconsistencias sembradas; reglas deterministas + explicación por IA; corrección | F | IA, Prototipo |
-| Hash SHA-256 de documentos, registro en testnet, verificación, prueba de alteración e historial cronológico; respaldo local rotulado | G | Innovación, Prototipo |
-| Diagnóstico preembarque con estimación de pérdidas evitables (supuestos explícitos) | H | Viabilidad e impacto |
-| Etiquetas de origen de datos y niveles de evidencia Web3 | Transversal | Pertinencia |
+| PV-01 Pages con `.nojekyll` y página de prueba de módulos ES | Agente | Página sirve módulos y JSON; Actions en verde |
+| PV-02 Lectura de PDF con pdf.js (texto y escaneado) | Agente | Extrae texto de PDF digital; detecta PDF sin texto |
+| PV-03 Hash SHA-256 en navegador | Agente | Coincide con `sha256sum` del mismo archivo |
+| PV-04 Intermediario de IA | Humano (cuenta y secreto) + Agente (código) | Extracción JSON válida de un PDF ficticio vía Worker; CORS limitado; clave invisible en el navegador |
+| PV-05 Testnet: *faucet* y despliegue | Humano (wallet, fondos, Remix) + Agente (contrato y pruebas) | Contrato desplegado y verificado en el explorador |
+| PV-06 Registro y consulta de evidencia | Humano firma + Agente | Transacción confirmada; lectura por RPC público sin wallet |
+| PV-07 QR desde otro dispositivo | Humano (celular) + Agente | Celular con datos móviles abre la vista y verifica un PDF |
+| PV-08 Modo demostrativo sin red | Agente | Con red desactivada, la app funciona y rotula los respaldos |
+| PV-09 CORS de RPC públicos y conmutación | Agente | Al menos dos RPC responden desde Pages |
 
-### Debería
-- IA que extrae campos de texto o PDF cargado por el usuario (no solo datos sembrados).
-- Página pública de verificación con código QR para el comprador.
-- Benchmarking: países competidores por valor/volumen y valor unitario, FODA y estrategia de ingreso (hipótesis rotuladas).
-- Segundo producto (aguaje) con datos básicos.
+### Etapa 2 — Interfaz y expediente exportador
+- Identidad visual (paleta accesible, tipografía, componentes) — D-029.
+- Estructura de la app, navegación lateral, enrutamiento; **reemplazo del login** por la app (DH-13, al aprobarse D-006).
+- Modelo de expediente (D-026), almacenamiento (D-020), caso Selva Viva precargado, formulario de otra empresa.
+- M1 Dashboard con datos del expediente; M5 vista del pasaporte técnico.
+- **Aceptación:** app navegable en Pages, sin botones muertos, responsive, datos rotulados.
 
-### Podría
-- Identidad verificable de varios participantes (exportador, laboratorio, agente de aduanas) mediante firmas de wallets distintas o atestaciones.
-- OCR de imágenes de documentos.
-- Exportar el pasaporte técnico a PDF.
-- Modo claro/oscuro.
+### Etapa 3 — Inteligencia comercial y regulación
+- `SOURCES.md` y `data/*.json` con estadísticas reales (fuente, enlace, periodo, unidad, categoría HS, fecha de consulta, limitaciones).
+- M2 mercados (gráficos, recomendación en 3 dimensiones con pesos — D-027).
+- M3 benchmarking (países y empresas reales verificables; FODA; segmentos; IA).
+- M4 clasificación arancelaria (entrada de características, sugerencia IA + reglas, HS/nacional/destino, error del caso, incertidumbre).
+- M6 requisitos y TLC (checklist dinámico de 5 estados; LMR por sustancia; Novel Food; reglas de origen; verificación del 0 %).
+- **Aceptación:** cada dato con fuente; "No disponible" donde falte; ninguna afirmación regulatoria sin referencia.
 
-### No hará (fuera de alcance)
-- Autenticación real de usuarios, pagos, mainnet, tokens o criptomonedas.
-- Emisión de certificados oficiales o garantía de despacho aduanero.
-- Almacenar documentos completos en blockchain o IPFS público.
-- Integraciones oficiales con VUCE/SUNAT (solo enlaces y referencias).
+### Etapa 4 — Auditoría documental
+- PDF ficticios por script (D-022): escenario A, escenario B, copia alterada.
+- Carga PDF → hash → pdf.js → IA (esquema) → validación → normalización → reglas → hallazgos.
+- Visualización de inconsistencias (documento, campo, valor, referencia, evidencia, gravedad, consecuencia, acción).
+- Comparación A vs. B; separación entre inconsistencias subsanadas y requisitos pendientes.
+- **Aceptación:** detecta todas las inconsistencias sembradas del escenario A; B sin inconsistencias documentales; escaneados → advertencia.
 
-## 4. Propuesta de arquitectura (resumen; detalle en `DECISIONS.md`)
+### Etapa 5 — Blockchain y Web3
+- Contrato `EvidenceRegistry` con pruebas; despliegue y verificación.
+- Registro de evidencias y versiones (`prevHash`), eventos logísticos (M9), identidad del registrador.
+- Verificación: 4 resultados posibles, con tx, red, contrato, bloque, confirmación y enlace.
+- `verificar.html` + QR (M10); respaldo local y snapshot rotulados.
+- **Aceptación:** original = coincide; alterado = no coincide; versión anterior identificada; verificación desde celular.
 
-```
-Navegador (GitHub Pages, estático)                 Servicios externos (opcionales, con respaldo)
-┌──────────────────────────────────────────┐
-│ index.html + módulos JS (SPA por hash)   │──HTTPS──▶ Intermediario serverless (D-007)
-│  · Dashboard / Mercados / Expediente     │            · /ia   → proveedor de IA (D-008)
-│  · Clasificación / Auditoría / Trazab.   │            · /firmar → relayer testnet (D-011, opc.)
-│ data/*.json  (datos curados + escenario) │
-│ Motor de reglas (JS determinista)        │──RPC────▶ Testnet pública (D-010): contrato
-│ Web Crypto SHA-256 + historial local     │            ExpedienteRegistry o EAS (D-009)
-│ vendor/ (gráficos, ethers, QR, pdf.js)   │──enlace─▶ Explorador de bloques (verificación pública)
-└──────────────────────────────────────────┘
-Respaldo sin conexión: respuestas de IA precargadas + registro local (Nivel 1), rotulados.
-```
+### Etapa 6 — Simulación financiera
+- M11: costos, condiciones (Incoterm, aranceles, reparto), riesgos, resultados, 3 escenarios, sensibilidad, Corea vs. Alemania.
+- **Aceptación:** pruebas unitarias con casos calculados a mano; sin duplicidad de gastos; etiquetas de origen.
 
-**Costo estimado para la mipyme (a validar):** hosting estático gratuito; intermediario en capa gratuita; IA por consumo (centavos de USD por expediente, según proveedor); testnet gratis. En producción real, una red pública con comisiones bajas (L2) o una red permisionada tendría costos a evaluar.
+### Etapa 7 — Integración y publicación
+- M12 diagnóstico preembarque e informe imprimible; integración de todos los módulos en el expediente.
+- Pruebas de integración, seguridad (secretos, CORS, escritura), responsive, sin red; verificación desde otro dispositivo.
+- **Aceptación:** checklist §3 completo en Pages.
 
-## 5. Criterios de aceptación por módulo (borrador)
+### Etapa 8 — Preparación de la sustentación
+- Evidencia **preconfirmada** en testnet; ensayo cronometrado (3 min); 5 diapositivas; respuestas al jurado; plan de contingencia (`DEMO.md`).
 
-- **General:** carga en < 3 s en Pages; sin errores de consola; usable a 375 px; todos los botones hacen algo; cada dato con etiqueta de origen.
-- **B Mercados:** al menos 5 indicadores por mercado con fuente y fecha; se indica si el dato es de categoría HS o de producto; recomendación con razones visibles.
-- **D Clasificación:** muestra la subpartida errónea del escenario y la sugerida, con justificación por reglas generales de interpretación y nota de validación especializada.
-- **E Pasaporte:** todos los campos del componente E del brief; semáforo de cumplimiento coherente con la auditoría.
-- **F Auditoría:** detecta al menos las inconsistencias sembradas del escenario (peso, lote, producto/código, fecha, origen/destino); la corrección cambia el estado a "consistente".
-- **G Web3:** registrar un documento → ver hash de transacción y enlace al explorador → verificar el mismo archivo = coincide → modificar 1 carácter = no coincide → historial cronológico visible; sin conexión, el Nivel 1 funciona y se rotula.
-- **H Diagnóstico:** lista de alertas por severidad, acciones correctivas y monto de pérdida evitable con supuestos explícitos.
+## 3. Criterios de aceptación finales (del equipo)
 
-## 6. Guion preliminar de demo (3 min)
+| # | Criterio | Módulo | Etapa |
+|---|---|---|---|
+| 1 | Acceso público desde GitHub Pages | — | 1–2 |
+| 2 | Selección de empresa, producto y mercado | M1 | 2 |
+| 3 | Comparación Corea del Sur vs. Alemania | M2 | 3 |
+| 4 | Estadísticas comerciales con fuentes | M2 | 3 |
+| 5 | Benchmarking con referentes reales | M3 | 3 |
+| 6 | Clasificación arancelaria candidata | M4 | 3 |
+| 7 | Requisitos de acceso y preferencias comerciales | M6 | 3 |
+| 8 | Carga real de PDF | M7 | 4 |
+| 9 | Extracción documental con IA real | M7 | 4 |
+| 10 | Inconsistencias por reglas | M7 | 4 |
+| 11 | Expediente con errores vs. subsanado | M7 | 4 |
+| 12 | Cálculo financiero reproducible | M11 | 6 |
+| 13 | Generación real de hashes | M8 | 1, 5 |
+| 14 | Registro de evidencia en testnet | M8 | 1, 5 |
+| 15 | Consulta de transacción confirmada | M8 | 5 |
+| 16 | Verificación de evidencia original | M8 | 5 |
+| 17 | Detección de copia modificada | M8 | 5 |
+| 18 | Registro de nuevas versiones | M8 | 5 |
+| 19 | Trazabilidad documental y logística básica | M9 | 5 |
+| 20 | QR funcional | M10 | 5 |
+| 21 | Verificación pública desde otro dispositivo | M10 | 5 |
+| 22 | Modo demostrativo alternativo | Todos | 1–7 |
+| 23 | Diagnóstico preembarque | M12 | 7 |
 
-| Tiempo | Paso |
-|---|---|
-| 0:00–0:25 | Problema: envío retenido de Selva Viva (escenario ficticio) y costo del error |
-| 0:25–0:55 | Elegir camu camu → comparación Corea vs. Alemania → recomendación con IA |
-| 0:55–1:20 | Clasificación corregida + requisitos, LMR y preferencia del TLC en el pasaporte técnico |
-| 1:20–1:55 | Auditoría: la IA y las reglas detectan inconsistencias → corregir |
-| 1:55–2:30 | Registrar evidencia en testnet → verificar → alterar 1 dato → la huella no coincide → trazabilidad/QR |
-| 2:30–3:00 | Diagnóstico preembarque: pérdida evitable estimada; viabilidad y escalabilidad para mipymes |
+Si una funcionalidad no puede completarse, se registra en `PROGRESS.md` el impedimento, el alcance real y la alternativa.
 
-## 7. Riesgos
+## 4. Riesgos
 
 | # | Riesgo | Tipo | Prob. | Impacto | Mitigación |
 |---|---|---|---|---|---|
-| R1 | *Faucet* de testnet sin fondos o con requisitos (saldo en mainnet, captcha) | Técnico | Media | Alto | Probar el primer día (etapa 2b); dos redes candidatas; respaldo Nivel 1 |
-| R2 | RPC público lento o con límite durante la demo | Técnico | Media | Alto | RPC de respaldo; transacción pre-registrada para verificar; video de respaldo |
-| R3 | Exposición de clave API o de wallet | Seguridad | Baja | Crítico | D-004; intermediario; revisión de diffs; wallet de testnet exclusiva |
-| R4 | Costo o abuso del endpoint de IA | Económico | Baja | Medio | Límite de tasa, tope de gasto, CORS restringido |
-| R5 | Alucinaciones de IA en datos regulatorios | Calidad | Media | Alto | Reglas deterministas para cálculos; IA solo explica; fuentes citadas; aviso de validación |
-| R6 | Datos de mercado no disponibles a nivel de producto (solo categoría HS) | Datos | Alta | Medio | Mostrar explícitamente el nivel del dato; no extrapolar sin rotular |
-| R7 | Estatus regulatorio (p. ej., Novel Food UE) cambia la recomendación de mercado | Dominio | Media | Alto | Investigar en etapa 4 antes de fijar la recomendación |
-| R8 | Conectividad en el lugar del evento | Operativo | Media | Alto | Modo respaldo sin conexión, datos precargados, video corto |
-| R9 | La compilación Jekyll rompe la publicación (Liquid, carpetas con `_`) | Técnico | Media | Medio | D-016 (`.nojekyll`); verificar Actions tras cada push |
-| R10 | Conflictos entre agentes trabajando en paralelo | Proceso | Media | Medio | Protocolo de `AGENTS.md`; ramas + PR; sin force push |
-| R11 | Alcance excesivo para el tiempo disponible | Proceso | Alta | Alto | Prioridades de §3; esqueleto navegable temprano |
-| R12 | Jurado sin wallet o con navegador restringido | Operativo | Alta | Medio | Verificación de solo lectura sin wallet; demo en equipo propio |
-| R13 | Percepción de "blockchain decorativa" | Pitch | Media | Medio | Ligarla al problema real: inconsistencias documentales y confianza del comprador; niveles rotulados |
+| R1 | *Faucet* sin fondos o con requisitos | Técnico | Media | Alto | PV-05 el primer día; dos redes candidatas; respaldo local |
+| R2 | RPC lento o caído en la demo | Técnico | Media | Alto | Varios RPC; evidencia preconfirmada; snapshot rotulado |
+| R3 | Filtración de clave API o de wallet | Seguridad | Baja | Crítico | Intermediario; revisión de diffs; wallet exclusiva de testnet |
+| R4 | Costo o abuso del endpoint de IA | Económico | Baja | Medio | CORS, límites, tope de gasto |
+| R5 | Alucinaciones de IA | Calidad | Media | Alto | Esquemas, validación, reglas deterministas, "No disponible" |
+| R6 | *Prompt injection* desde un PDF | Seguridad | Media | Medio | Documento como dato; esquema estricto; sin herramientas en la llamada |
+| R7 | Estadísticas solo por categoría HS | Datos | Alta | Medio | Rotular nivel del dato; no extrapolar |
+| R8 | Novel Food u otro requisito cambia la recomendación | Dominio | Media | Alto | Investigar en etapa 3; dimensión regulatoria separada |
+| R9 | Datos de empresas reales no verificables | Datos | Alta | Medio | Solo información pública citada; resto "No disponible" |
+| R10 | Conectividad en el evento | Operativo | Media | Alto | Modo demostrativo; snapshot; video corto de respaldo |
+| R11 | Jekyll rompe la publicación | Técnico | Media | Medio | `.nojekyll` (D-016); verificar Actions |
+| R12 | Conflictos entre agentes | Proceso | Media | Medio | Tareas en curso en `PROGRESS.md`; ramas + PR |
+| R13 | Alcance amplio vs. tiempo | Proceso | Alta | Alto | Orden por riesgo; esqueleto temprano; registro de impedimentos |
+| R14 | Celular del jurado sin acceso a la URL | Operativo | Baja | Medio | Probar en datos móviles; URL corta impresa |
+| R15 | Percepción de "blockchain decorativa" | Pitch | Media | Medio | Ligarla a la retención por inconsistencias documentales y a la confianza del comprador |
 
-## 8. Decisiones pendientes (para el equipo)
-
-1. Duración y hora de entrega de la hackathon; quién presenta.
-2. Arquitectura frontend (D-006) y tratamiento de Jekyll (D-016).
-3. Intermediario serverless y quién crea la cuenta (D-007).
-4. Proveedor de IA según créditos disponibles (D-008).
-5. Mecanismo Web3 (contrato propio vs. EAS) y testnet (D-009, D-010); quién firma (D-011).
-6. Login de prueba: mantener, mover o retirar (D-015).
-7. Alcance del MVP (D-014) y producto foco (D-018).
-8. Identidad visual (nombre de la plataforma, logo, paleta).
+## 5. Decisiones técnicas pendientes (para el equipo)
+D-006 arquitectura · D-007 intermediario · D-008 proveedor/modelo/presupuesto de IA · D-009 contrato · D-010 testnet · D-011 control de escritura · D-012 etiquetas · D-013 datos · D-016 publicación/CI · D-017 librerías · D-018 producto foco · D-019 idioma · D-020 persistencia · D-021 PDF · D-022 documentos ficticios · D-023 vista QR · D-024 secretos · D-025 identidad · D-026 modelo de datos · D-027 recomendación · D-028 simulador · D-029 identidad visual. Además: duración del evento y responsables humanos de cuentas, wallet y presentación.

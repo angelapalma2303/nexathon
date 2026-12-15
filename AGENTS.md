@@ -1,39 +1,39 @@
 # AGENTS.md — Instrucciones compartidas para agentes de desarrollo
 
-> Este archivo es la **fuente única de instrucciones** para cualquier agente de IA (Claude, ChatGPT/Codex u otro) que trabaje en este repositorio.
-> `CLAUDE.md` lo importa; no dupliques aquí instrucciones en otros archivos.
+> **Fuente única de instrucciones** para cualquier agente de IA (Claude Code, ChatGPT/Codex u otro) que trabaje en este repositorio. `CLAUDE.md` lo importa con `@AGENTS.md`; no dupliques estas reglas en otros archivos.
 
-Proyecto: **NEXATON ADEX 2026 — Reto 3: Aduanas y Mercados — "Pasaporte técnico: dominando el acceso a mercados"**.
-Empresa del caso (ficticia): **Selva Viva Agroexport S.R.L.** (Tarapoto, San Martín, Perú).
+**Producto:** **Pasaporte Exportador IA** — NEXATON ADEX 2026, Reto 3: Aduanas y Mercados, *"Pasaporte técnico: dominando el acceso a mercados"*.
+**Caso de demostración (ficticio):** Selva Viva Agroexport S.R.L. (Tarapoto, San Martín, Perú).
 
 ---
 
-## 1. Orden de lectura obligatorio al iniciar
+## 1. Lectura obligatoria antes de modificar cualquier archivo
 
-Antes de modificar cualquier archivo, lee en este orden:
+| Orden | Archivo | Para qué |
+|---|---|---|
+| 1 | `AGENTS.md` | Reglas (este archivo) |
+| 2 | `PROGRESS.md` | Estado, **tareas en curso**, archivos bloqueados y **próxima tarea concreta** |
+| 3 | `DECISIONS.md` | Qué está **aprobado** (DH-01…DH-15 y técnicas) y qué solo **propuesto** |
+| 4 | `ARCHITECTURE.md` | Arquitectura propuesta/aprobada, componentes y contratos |
+| 5 | `ROADMAP.md` | Etapas, prioridades, dependencias, criterios de aceptación |
+| 6 | `PROJECT_BRIEF.md` | Reto oficial de ADEX y alcance aprobado por el equipo |
+| 7 | `SOURCES.md`, `TESTING.md`, `DEMO.md` | Fuentes, pruebas y guion de demo |
 
-1. `AGENTS.md` (este archivo): reglas.
-2. `PROGRESS.md`: estado actual, última etapa y **próxima tarea concreta**.
-3. `DECISIONS.md`: qué está **aprobado** y qué está solo **propuesto**.
-4. `ROADMAP.md`: etapas, prioridades, criterios de aceptación y riesgos.
-5. `PROJECT_BRIEF.md`: reto, contexto empresarial y requisitos oficiales.
-6. `README.md`: visión general y enlace de publicación.
-
-No dependas de conversaciones anteriores: si algo no está escrito en estos archivos, no se considera acordado.
+Si algo no está escrito en estos archivos, **no se considera acordado**. No dependas de conversaciones anteriores.
 
 ## 2. Fuente de verdad y publicación
 
 | Elemento | Valor |
 |---|---|
 | Repositorio | `angelapalma2303/nexathon` — https://github.com/angelapalma2303/nexathon |
-| Rama principal | `main` (debe estar siempre funcional y demostrable) |
+| Rama principal | `main` — siempre estable y demostrable |
 | Publicación | GitHub Pages — https://angelapalma2303.github.io/nexathon/ |
-| Modo de Pages (observado el 2026-12-15) | Despliegue clásico desde la rama `main`, raíz `/`, procesado por **Jekyll** (flujo automático "pages build and deployment") |
-| CI adicional | `.github/workflows/jekyll-docker.yml` (compila el sitio con Jekyll en Docker en cada push/PR a `main`) |
+| Modo de Pages (observado 2026-12-15) | Despliegue clásico desde `main`, raíz `/`, procesado por Jekyll (flujo automático "pages build and deployment") |
+| CI | `.github/workflows/jekyll-docker.yml` (solo compila con Jekyll; no despliega). Cambios previstos en D-016 |
 
-GitHub Pages **solo sirve contenido estático**: no ejecuta servidores, no guarda secretos y todo el JavaScript publicado es público.
+GitHub Pages **solo sirve archivos estáticos**: no ejecuta servidores, no guarda secretos y todo lo publicado (código, JSON, `.md`) es **público**.
 
-## 3. Protocolo de inicio de sesión de trabajo
+## 3. Protocolo de inicio
 
 ```bash
 git fetch origin
@@ -42,111 +42,118 @@ git log --oneline -15 origin/main
 git branch -a
 ```
 
-1. Comprueba si hay ramas o PR abiertos de otro agente y no los pises.
-2. Parte de la última versión de `origin/main` (o de la rama de trabajo indicada en `PROGRESS.md`).
-3. Lee la sección **"Próxima tarea concreta"** de `PROGRESS.md` y trabaja sobre ella, salvo nueva instrucción humana.
-4. Si una decisión que necesitas está en estado *propuesta* en `DECISIONS.md`, **no la asumas aprobada**: pregunta al equipo o trabaja en algo que no dependa de ella.
+1. Revisa ramas, PR abiertos y commits recientes de otros agentes.
+2. Sincroniza tu rama con `origin/main` **preservando cambios locales** (`git merge origin/main`; nunca `reset --hard` sobre trabajo no publicado).
+3. Lee `PROGRESS.md` → sección **"Tareas en curso"**. No edites archivos que otro agente tenga registrados como en curso.
+4. Registra tu tarea y los archivos que tocarás en "Tareas en curso" **antes** de empezar (commit pequeño si trabajas en paralelo con otro agente).
+5. Si necesitas una decisión en estado *propuesta*, **no la asumas aprobada**: pregunta al equipo o trabaja en algo independiente.
 
-## 4. Protocolo de cierre de cada etapa o sesión
+## 4. Protocolo de cierre (cada etapa o sesión)
 
-1. Verifica localmente (ver §8).
-2. Actualiza `PROGRESS.md` (estado, agente, archivos, pruebas, errores, bloqueos, próxima tarea, commits).
-3. Registra en `DECISIONS.md` toda decisión nueva o cambio de estado.
-4. Actualiza `ROADMAP.md` y `README.md` si cambió el alcance, la arquitectura o el estado.
-5. Haz commit con mensaje descriptivo y envíalo a GitHub.
-6. Verifica GitHub Actions y GitHub Pages (ver §8). **No declares un despliegue exitoso sin verificarlo.**
+1. Ejecuta las validaciones de §9 y registra resultados en `TESTING.md`.
+2. Actualiza `PROGRESS.md` (estado, tareas, archivos, pruebas, errores, bloqueos, próxima tarea, commits) y libera tus archivos de "Tareas en curso".
+3. Registra decisiones nuevas o cambios de estado en `DECISIONS.md`; fuentes nuevas en `SOURCES.md`; cambios del guion en `DEMO.md`.
+4. Actualiza `README.md`, `ROADMAP.md` y `ARCHITECTURE.md` si cambió alcance, tecnología o estado.
+5. Commit(s) descriptivos y push al remoto.
+6. Verifica GitHub Actions y GitHub Pages. **No declares un despliegue, prueba o funcionalidad como exitosa sin evidencia.**
 
 ## 5. Ramas, commits e integración
 
-- Commits pequeños, frecuentes y verificables. Formato recomendado: `tipo(ámbito): descripción en español`
-  (tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`). Ej.: `docs(progreso): cierre de etapa 0`.
-- **Prohibido** `git push --force`, reescribir historia publicada o sobrescribir cambios de otro agente.
-- Antes de hacer push: `git fetch origin` y, si `main` avanzó, integra con `git merge` (no rebase sobre trabajo ajeno ya publicado).
-- Si el agente no puede o no debe escribir en `main`, trabaja en una rama (`agente/tema`, p. ej. `claude/...`, `chatgpt/...`) y abre un pull request hacia `main`, indicando en `PROGRESS.md` la rama y el PR.
-- No elimines ni reconstruyas funcionalidades existentes sin justificarlo en `DECISIONS.md`.
-- Respeta el trabajo existente: si algo parece un error de otro agente, documéntalo y corrígelo de forma mínima.
+- Commits frecuentes y de alcance controlado: `tipo(ámbito): descripción en español` (`feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`).
+- **Prohibido** `git push --force`, reescribir historia publicada o sobrescribir trabajo de otro agente.
+- Si `main` avanzó, integra con `git merge`. Conflictos: resuélvelos con cuidado o registra el bloqueo en `PROGRESS.md`.
+- Usa ramas de trabajo (`claude/...`, `chatgpt/...`) y **pull requests** hacia `main` cuando el cambio no sea trivial o cuando no puedas escribir en `main`. Registra rama y PR en `PROGRESS.md`.
+- No elimines ni reconstruyas funcionalidades sin justificarlo en `DECISIONS.md`. Conserva siempre el historial de Git.
 
-## 6. Seguridad (obligatorio)
+## 6. Decisiones
 
-- **Nunca** subas contraseñas, tokens, claves API, claves privadas, frases semilla (*seed phrases*), archivos `.env` ni credenciales, ni en código ni en documentación ni en el historial.
-- **Nunca** pongas una clave API privada en JavaScript del navegador, en GitHub Pages ni en peticiones visibles desde el cliente. Si se necesita IA o un firmante blockchain con secreto, usa un servicio intermediario (*proxy* serverless) cuyos secretos se configuren en el panel del proveedor, fuera del repositorio.
-- Las wallets de testnet usadas en la demo deben ser **exclusivas para la hackathon**, sin fondos reales.
-- No uses dinero real, no crees criptomonedas ni tokens, y no exijas al jurado instalar wallets ni comprar activos.
-- En blockchain pública solo se registran **huellas criptográficas (hashes) y referencias no sensibles**. Nunca documentos completos, datos personales ni información comercial confidencial.
-- Todos los datos de la empresa y del expediente son **ficticios** y deben identificarse como tales en la interfaz.
+- Las **15 decisiones del equipo (DH-01…DH-15)** están **aprobadas**: no vuelvas a pedir su aprobación ni las reemplaces. Solo pueden reabrirse ante un **impedimento técnico justificado y documentado**.
+- Las decisiones técnicas (D-xxx) en estado *propuesta* requieren aprobación humana; registra quién aprueba y la fecha.
+- El alcance aprobado es el **producto objetivo**: no elimines funcionalidades en silencio. Si algo no cabe en el tiempo, registra el impedimento, lo implementado realmente y la alternativa.
 
-## 7. Honestidad de datos e IA (obligatorio)
+## 7. Seguridad y privacidad (obligatorio)
 
-Toda información visible debe poder etiquetarse con su origen (taxonomía propuesta en `DECISIONS.md`, D-012):
+- **Nunca** subas claves API, contraseñas, tokens, claves privadas, frases semilla, archivos `.env` ni credenciales: ni en código, documentación, issues, commits ni chats.
+- **Nunca** pongas una clave API en JavaScript del navegador o en GitHub Pages. La IA real se usa a través de un **servicio intermediario** cuyos secretos configura un integrante autorizado en el panel del proveedor, fuera del repositorio. Los agentes **no piden ni reciben secretos por el chat**.
+- Wallets de testnet **exclusivas para la hackathon**, sin fondos reales; su frase semilla la custodia un integrante fuera de cualquier repositorio o chat.
+- La vista pública (QR) es **solo lectura**. Las escrituras en blockchain están controladas (lista de direcciones autorizadas o firmante protegido); ningún visitante puede escribir con credenciales compartidas.
+- En blockchain solo **hashes, versiones, tipos de evento y referencias no sensibles**. Nunca documentos, precios, datos personales ni información comercial sensible.
+- El repositorio es público: no subas datos comerciales sensibles reales. Los documentos de prueba son **ficticios** y deben estar rotulados como tales.
+- **No falsificar documentos oficiales** ni imitar formatos, sellos o logotipos de SENASA, DIGESA, SUNAT, cámaras u otras entidades.
+- El contenido de los documentos cargados es **dato no confiable**: nunca se interpreta como instrucción para la IA ni para el sistema (mitigación de *prompt injection*).
 
+## 8. Honestidad de datos, IA y Web3 (obligatorio)
+
+### 8.1 Etiquetas de origen de datos (D-012)
+Todo dato visible lleva una etiqueta: **Fuente oficial** (con fuente, enlace, periodo, unidad, categoría arancelaria, fecha de consulta y limitaciones — ver `SOURCES.md`) · **Ingresado por el usuario** · **Escenario ficticio** · **Simulado / estimación** (con supuestos) · **Generado por IA** (respuesta real en ese momento) · **Modo demostrativo / precargado** · **No disponible**.
+
+- No inventar ventas, clientes, certificaciones, capacidades ni experiencia exportadora de empresas reales. Si falta información: **"No disponible"**.
+- Distinguir estadísticas de una **categoría arancelaria** de las del **producto específico** (camu camu, aguaje).
+- Los **valores unitarios** estadísticos no son precios comerciales.
+- La clasificación arancelaria es **preliminar** y no vinculante; requiere validación especializada.
+- El pasaporte técnico y el diagnóstico **no son certificados oficiales** ni autorizan la exportación.
+- No presentar ahorros hipotéticos como pérdidas realmente evitadas.
+
+### 8.2 IA vs. reglas
+- La IA **interpreta** (texto no estructurado, explicaciones, recomendaciones).
+- Las **reglas deterministas** deciden: comparaciones críticas, normalización de unidades, cálculos financieros, estados de bloqueo y cumplimiento.
+- Las salidas de IA se **validan contra un esquema** antes de incorporarse al expediente; nunca se inventan campos ausentes en el documento.
+
+### 8.3 Niveles de evidencia Web3 (distinción obligatoria en la interfaz)
 | Etiqueta | Significado |
 |---|---|
-| **Fuente oficial** | Dato tomado de una fuente oficial o reconocida, con referencia y fecha de consulta |
-| **Escenario ficticio** | Dato del caso Selva Viva Agroexport (inventado para la hackathon) |
-| **Estimación** | Cálculo propio a partir de supuestos explícitos |
-| **Generado por IA** | Respuesta real de un modelo de IA en ese momento |
-| **Precargado / simulado** | Respuesta o dato preparado de antemano (p. ej., respaldo sin conexión) |
+| **Hash criptográfico real** | SHA-256 calculado sobre el archivo |
+| **Evidencia local** | Registro guardado solo en este navegador |
+| **Cadena de hashes local** | Encadenamiento local de registros; **no es una blockchain** |
+| **Simulación blockchain** | Representación didáctica sin red real (solo si se rotula) |
+| **Transacción pendiente** | Enviada a la testnet, sin confirmar |
+| **Transacción confirmada en testnet** | Incluida en un bloque de una red de pruebas pública, con enlace al explorador |
 
-- No inventar información empresarial; las hipótesis comerciales deben presentarse como hipótesis.
-- Distinguir estadísticas de una **categoría arancelaria** (p. ej., HS 0811.90) de las del **producto específico** (camu camu, aguaje).
-- La clasificación arancelaria es **sugerida** y requiere validación de un especialista (agente de aduanas).
-- La aplicación no emite certificaciones oficiales ni garantiza la autorización aduanera.
-- Las reglas verificables (pesos, cantidades, lotes, fechas, códigos, cálculos) deben hacerse con **código determinista**; la IA interpreta texto no estructurado y explica, pero no decide los cálculos críticos.
+- **No fabricar** identificadores de transacción ni enlaces de explorador.
+- La verificación consulta la **red**, no solo datos del navegador.
+- La blockchain prueba **integridad y momento de registro** de una evidencia; no garantiza veracidad del contenido, validez legal ni identidad real del emisor sin autenticación adicional. Tampoco verifica que los hechos físicos (logística) hayan ocurrido.
+- No afirmar monitoreo de temperatura, GPS o IoT que no exista.
 
-### Niveles de evidencia Web3 (distinción obligatoria en la interfaz y la documentación)
-
-| Nivel | Nombre | Qué demuestra |
-|---|---|---|
-| 1 | **Registro criptográfico local** | Hash SHA-256 calculado en el navegador y guardado localmente (incluida una cadena de hashes). Detecta alteraciones, pero **no es una blockchain**. |
-| 2 | **Simulación de blockchain** | Representación didáctica sin red real. Debe rotularse como simulación. |
-| 3 | **Transacción real en testnet** | Transacción enviada a una red de pruebas pública (sin valor económico), con hash de transacción y enlace al explorador. Indicar si está *pendiente* o *confirmada*. |
-| 4 | **Transacción confirmada en blockchain pública principal (mainnet)** | Fuera del alcance de la hackathon (implicaría dinero real). |
-
-Una cadena de hashes en el navegador **no** debe presentarse como blockchain descentralizada. La blockchain prueba integridad y momento de registro de una evidencia, **no** que el documento original sea auténtico, que lo haya emitido una autoridad competente ni que cumpla la normativa.
-
-## 8. Validación antes y después de publicar
+## 9. Validación
 
 Antes del commit:
-- Abrir la página (o servirla con cualquier servidor estático) y revisar que no haya errores en la consola.
-- Probar el flujo modificado en escritorio y en ancho móvil (~375 px).
-- No dejar botones sin funcionalidad.
-- Revisar que no haya secretos: `git diff --cached` y búsqueda de patrones (`key`, `secret`, `token`, `private`, `0x` de 64 hex).
+- Sin errores de consola; flujo probado en escritorio y a ~375 px; ningún botón sin función.
+- Búsqueda de secretos: `git diff --cached` y patrones (`api_key`, `secret`, `token`, `private`, `mnemonic`, `sk-`, hex de 64 caracteres precedido por `0x` que no sea un hash documentado).
+- Pruebas automatizadas existentes en verde (cuando existan; ver `TESTING.md`).
 
 Después del push a `main`:
-- GitHub Actions: `gh api 'repos/angelapalma2303/nexathon/actions/runs?per_page=5'` (o pestaña *Actions*). Deben terminar en `success` tanto "Jekyll site CI" como "pages build and deployment".
-- GitHub Pages: abrir https://angelapalma2303.github.io/nexathon/ (o `curl -sI`) y comprobar que se sirve la versión nueva (el despliegue puede tardar 1–3 minutos; usar recarga forzada por la caché).
-- Registrar el resultado de la verificación en `PROGRESS.md`.
+- Actions: `gh api 'repos/angelapalma2303/nexathon/actions/runs?per_page=5'` → todos en `success`.
+- Pages: abrir https://angelapalma2303.github.io/nexathon/ (o `curl -sI`) y confirmar la versión nueva (puede tardar 1–3 min; forzar recarga).
+- Para QR y blockchain: verificar desde **otro dispositivo** (celular) cuando corresponda.
+- Registrar evidencia en `TESTING.md` y `PROGRESS.md`.
 
-### Particularidades de Jekyll en GitHub Pages
-- Los archivos y carpetas que empiezan con `_` o `.` **no se publican** (salvo que se agregue `.nojekyll`; decisión pendiente D-016).
-- Los archivos `.md` del repositorio también se publican como páginas HTML. No escribas en ellos nada que no deba ser público.
-- Jekyll interpreta la sintaxis Liquid (dobles llaves, llave con porcentaje) en archivos con *front matter* y puede romper la compilación; evítala en documentación o protégela.
+### Particularidades de Jekyll (mientras no se apruebe D-016)
+- Archivos y carpetas que empiezan con `_` o `.` no se publican.
+- Los `.md` se publican como páginas HTML.
+- La sintaxis Liquid (dobles llaves o llave-porcentaje) puede romper la compilación; evítala.
 
-## 9. Restricciones de la hackathon
+## 10. Restricciones de la hackathon
 
-- Todo el código, diseño y prototipo se desarrolla durante el evento. No reutilizar prototipos previos.
-- Los integrantes humanos son los autores responsables: el código debe ser comprensible y explicable por ellos (preferir soluciones simples y comentadas).
+- Todo el código, diseño y prototipo se desarrolla **durante el evento**; no reutilizar prototipos previos. Se permiten librerías, frameworks y APIs públicas.
+- Los integrantes humanos son responsables de comprender, validar y sustentar la solución: preferir código simple, legible y comentado.
 - Interfaz y documentación en **español**.
-- La aplicación debe poder usarse desde el navegador, sin instalar programas, en las computadoras del equipo y del jurado.
-- La demostración final dura como máximo **3 minutos** (incluido el pitch): priorizar un flujo guiado y una alternativa sin conexión.
+- Uso desde el navegador, sin instalar programas en las computadoras del equipo ni del jurado.
+- Pitch + demo: **máximo 3 minutos**.
 
-## 10. Login de prueba actual (provisional)
+## 11. Login provisional
 
-`index.html` contiene un login **estático de demostración** creado por el equipo (commit `085b1c4`):
-- Credenciales ficticias visibles en la propia página (`demo@example.com` / `demo123`), comparadas en JavaScript del cliente.
-- **No es autenticación real**: no protege nada, cualquiera puede leer el código. No debe presentarse como mecanismo de seguridad.
-- No debe sustituirse ni eliminarse sin una decisión aprobada en `DECISIONS.md` (ver D-015).
+`index.html` contiene un login estático (commit `085b1c4`) creado solo para verificar la publicación. Credenciales ficticias visibles en la página; validación en el cliente; **no es autenticación real** ni parte del producto. Por DH-13 la demo **no tendrá inicio de sesión**: se reemplazará por la aplicación real **cuando el equipo apruebe la arquitectura** (D-006), conservando el historial de Git.
 
-## 11. Plantilla de traspaso (añadir en `PROGRESS.md` al cerrar)
+## 12. Plantilla de traspaso (añadir en `PROGRESS.md`)
 
 ```
 ### Sesión AAAA-MM-DD — <agente>
-- Etapa: ...
-- Hecho: ...
-- Archivos: ...
-- Pruebas: ... (resultado)
-- Errores conocidos / bloqueos: ...
+- Etapa / tarea:
+- Hecho:
+- Archivos:
+- Pruebas (ver TESTING.md):
+- Errores / bloqueos:
 - Commits: <hash> en <rama>; PR: <enlace o "ninguno">
-- Verificación Actions/Pages: ...
-- Próxima tarea concreta: ...
+- Verificación Actions/Pages:
+- Próxima tarea concreta:
 ```

@@ -1,0 +1,39 @@
+# Pruebas automáticas de Pasaporte Exportador IA (D-016).
+# Reemplaza al antiguo flujo "Jekyll site CI": desde la etapa 1 el sitio se publica sin Jekyll (.nojekyll).
+# La publicación la sigue haciendo GitHub Pages desde la rama main ("pages build and deployment").
+name: Pruebas
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias de desarrollo
+        run: npm ci --no-audit --no-fund
+      - name: Pruebas unitarias (hash y núcleo)
+        run: npm test
+      - name: Compilar y probar el contrato EvidenceRegistry
+        run: npm run test:contracts
+        env:
+          HARDHAT_DISABLE_TELEMETRY_PROMPT: "true"
+      - name: El artefacto compilado del contrato está actualizado
+        run: git diff --exit-code contracts/build/
+      - name: Buscar posibles secretos en archivos versionados
+        run: |
+          if git grep -nIE '(sk-ant-[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|mnemonic\s*[:=]|(api[_-]?key|secret|private[_-]?key)\s*[:=]\s*["'"'"'][^"'"'"']{8,})' -- ':!package-lock.json' ':!vendor/' ':!.github/workflows/pruebas.yml'; then
+            echo "::error::Posible secreto encontrado"; exit 1
+          fi
+          echo "Sin secretos detectados"

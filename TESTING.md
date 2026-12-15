@@ -1,0 +1,56 @@
+# TESTING — Pruebas, resultados y defectos
+
+> Regla: no se declara una prueba como exitosa sin evidencia (salida de comando, captura, hash de transacción, enlace). Las pruebas aún no ejecutadas figuran como **No ejecutada**.
+
+## 1. Pruebas ejecutadas
+
+### Etapa 0 (2026-12-15, Claude Code)
+| ID | Prueba | Método | Resultado | Evidencia |
+|---|---|---|---|---|
+| E0-01 | Estado del repositorio | `git fetch`, `git log`, `git branch -a`, API de PR | ✅ OK | `main` @ `17295df`; PR #1 fusionado; sin ramas ni PR de otros agentes |
+| E0-02 | Actions tras fusionar el PR #1 | API de runs | ✅ success | "Jekyll site CI" y "pages build and deployment" en `success` para `17295df` |
+| E0-03 | Pages publicado | `curl` a https://angelapalma2303.github.io/nexathon/ | ✅ HTTP 200 | Título "Nexathon \| Login de prueba"; `AGENTS.html`, `PROGRESS.html`, `DECISIONS.html`, `ROADMAP.html`, `PROJECT_BRIEF.html` → 200 |
+| E0-04 | Sintaxis Liquid en `.md` | `grep` de dobles llaves / llave-porcentaje | ✅ Ninguna | — |
+| E0-05 | Búsqueda de secretos | `grep` de patrones de claves | ✅ Ninguno | — |
+| E0-06 | CI de Jekyll para el PR de la segunda etapa 0 | Actions sobre la rama | Ver `PROGRESS.md` | Se registra al publicar |
+
+## 2. Pruebas de viabilidad (etapa 1) — No ejecutadas
+
+| ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |
+|---|---|---|---|---|
+| PV-01 | Pages sirve módulos ES y JSON | Publicar página de prueba con `.nojekyll`, `import` de un módulo y `fetch` de un JSON | Carga sin errores en Chrome escritorio y celular | No |
+| PV-02 | Lectura de PDF | pdf.js sobre un PDF ficticio digital y uno escaneado | Texto extraído = texto esperado; escaneado → advertencia | No |
+| PV-03 | Hash real | SHA-256 en navegador vs. `sha256sum` | Hashes idénticos; 1 byte cambiado → hash distinto | No |
+| PV-04 | IA vía intermediario | Worker desplegado; extracción de factura ficticia | JSON válido según esquema; CORS rechaza otro origen; la clave no aparece en el navegador (pestaña Red) | Sí: cuenta, clave como secreto, tope de gasto |
+| PV-05 | Testnet y contrato | Obtener fondos; desplegar `EvidenceRegistry` con Remix; verificar código | Dirección del contrato y verificación visibles en el explorador | Sí: wallet y *faucet* |
+| PV-06 | Registro y consulta | Registrar hash; leerlo desde la página sin wallet | Tx confirmada; `findByHash` devuelve el registro | Sí: firma |
+| PV-07 | QR en otro dispositivo | Escanear QR con celular en datos móviles; verificar PDF original y alterado | Coincide / no coincide | Sí: celular |
+| PV-08 | Modo demostrativo | Desactivar red / Worker | App funciona con respaldos rotulados | No |
+| PV-09 | RPC públicos | Llamadas desde Pages a 2+ RPC | Respuesta y conmutación ante fallo | No |
+
+## 3. Pruebas de aceptación (por etapa) — No ejecutadas
+Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
+- **Unitarias** (`node --test`): motor de reglas, normalización de unidades, simulador financiero, puntaje de mercados, utilidades de hash.
+- **Contrato** (solc-js/Hardhat): solo registradores escriben; no hay sobrescritura; vistas devuelven versiones en orden.
+- **Extremo a extremo** (Playwright en el entorno del agente): flujo de demo completo en escritorio y 375 px.
+- **Seguridad**: búsqueda de secretos; CORS del Worker; intento de escritura desde dirección no autorizada (debe fallar); vista pública sin funciones de escritura.
+- **Manual**: verificación QR desde celular; ensayo de demo cronometrado.
+
+### Casos de auditoría documental (escenario A, a sembrar en los PDF ficticios)
+| Caso | Esperado |
+|---|---|
+| Subpartida de fruta fresca en factura vs. producto congelado | Hallazgo crítico de clasificación |
+| Peso neto distinto entre factura y packing list | Hallazgo de peso con ambos valores y fragmentos |
+| Lote distinto entre packing list y certificado | Hallazgo de lote |
+| Prueba de origen ausente para Corea | Requisito pendiente y riesgo de pérdida de preferencia |
+| Evidencia de LMR insuficiente para UE | Requisito "requiere verificación especializada" |
+| Escenario B | Sin inconsistencias documentales; requisitos pendientes listados aparte |
+
+## 4. Defectos conocidos
+| ID | Descripción | Estado |
+|---|---|---|
+| — | Ninguno registrado (no existe código de producto todavía) | — |
+
+## 5. Limitaciones del entorno de los agentes
+- La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".
+- Los agentes no tienen ni deben tener claves de IA ni de wallets: las pruebas PV-04 a PV-07 requieren acciones humanas.

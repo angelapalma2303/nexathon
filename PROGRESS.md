@@ -60,7 +60,8 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - `main` @ `17295df` — fusión del PR #1 (primera iteración de la etapa 0).
 - Rama de trabajo: `claude/sweet-hypatia-urrd2w`.
   - `5cd538d` — registro de la fusión del PR #1.
-  - Segunda iteración: ver "Historial de sesiones".
+  - `5ac7bd2`, `ba10a9d`, `15c9f83` — segunda iteración de la etapa 0.
+- PR https://github.com/angelapalma2303/nexathon/pull/2 hacia `main` (pendiente de revisión y fusión por el equipo).
 
 ---
 
@@ -78,5 +79,5 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Archivos: ver tabla "Archivos de la etapa 0".
 - Pruebas: `TESTING.md` §1.
 - Errores / bloqueos: ver secciones anteriores.
-- Commits / PR: se registran tras el push.
+- Commits: `5ac7bd2`, `ba10a9d`, `15c9f83` en `claude/sweet-hypatia-urrd2w`; PR: https://github.com/angelapalma2303/nexathon/pull/2.
 - Próxima tarea concreta: etapa 1 (ver arriba).

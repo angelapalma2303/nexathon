@@ -121,7 +121,7 @@ $('#pv09-run').addEventListener('click', async () => {
   tbody.replaceChildren();
   table.hidden = false;
   const jobs = [];
-  for (const net of Object.values(NETWORKS)) {
+  for (const net of Object.values(NETWORKS).filter((n) => !n.local)) {
     for (const url of net.rpcs) {
       const tr = el('tr');
       tr.append(el('td', {}, net.name), el('td', { className: 'mono' }, new URL(url).host), el('td', {}, 'Probando…'), el('td'), el('td'));

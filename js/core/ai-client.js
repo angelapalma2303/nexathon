@@ -1,10 +1,6 @@
 // Cliente del intermediario de IA (D-007/D-008). La clave NUNCA está en el navegador: solo la URL pública
 // del Worker (data/config.json). Si no está configurada o falla, la app usa el modo demostrativo.
-let configPromesa = null;
-export function configIA() {
-  configPromesa ??= fetch(new URL('../../data/config.json', import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  return configPromesa;
-}
+import { config as configIA } from './config.js';
 
 const HINT = { prueba_origen: 'certificado_origen', certificado_sanitario: 'certificado_sanitario', factura_comercial: 'factura_comercial', packing_list: 'packing_list', informe_laboratorio: 'informe_laboratorio', documento_transporte: 'documento_transporte' };
 

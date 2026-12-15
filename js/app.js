@@ -10,6 +10,7 @@ import * as benchmarking from './views/benchmarking.js';
 import * as clasificacion from './views/clasificacion.js';
 import * as requisitos from './views/requisitos.js';
 import * as auditoria from './views/auditoria.js';
+import * as trazabilidad from './views/trazabilidad.js';
 
 const NAV = [
   { href: '#/', etiqueta: 'Panel ejecutivo', icono: 'panel', activo: (r) => r === '' },
@@ -19,19 +20,26 @@ const NAV = [
   { href: '#/clasificacion', etiqueta: 'Clasificación', icono: 'doc', activo: (r) => r === 'clasificacion' },
   { href: '#/requisitos', etiqueta: 'Requisitos y TLC', icono: 'check', activo: (r) => r === 'requisitos' },
   { href: '#/auditoria', etiqueta: 'Auditoría documental', icono: 'alerta', activo: (r) => r === 'auditoria' },
+  { href: '#/trazabilidad', etiqueta: 'Blockchain y QR', icono: 'cadena', activo: (r) => r === 'trazabilidad' },
   { href: '#/empresa', etiqueta: 'Empresa', icono: 'empresa', activo: (r) => r === 'empresa' },
   { href: '#/datos', etiqueta: 'Datos y privacidad', icono: 'datos', activo: (r) => r === 'datos' },
 ];
 
 const main = document.getElementById('contenido');
-// Las vistas reciben un contenedor cuyo append ignora secciones opcionales nulas
-// (el append nativo del DOM las convertiría en el texto "null").
-const raiz = { append: (...nodos) => main.append(...nodos.flat().filter((n) => n !== null && n !== undefined && n !== false)) };
+// Cada renderizado construye su vista en un contenedor propio y solo se muestra el más reciente:
+// evita contenido duplicado cuando dos renderizados asíncronos se superponen.
+// El append del contenedor ignora secciones opcionales nulas (el DOM las convertiría en "null").
+let turno = 0;
+function nuevaRaiz() {
+  const cont = document.createElement('div');
+  cont.className = 'vista';
+  return { cont, append: (...nodos) => cont.append(...nodos.flat().filter((n) => n !== null && n !== undefined && n !== false)) };
+}
 const nav = document.getElementById('nav');
 const modo = document.getElementById('modo');
 
 function ruta() {
-  return decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  return decodeURIComponent(location.hash.replace(/^#\/?/, '').split('?')[0]);
 }
 
 function pintarNav(r) {
@@ -50,7 +58,8 @@ async function render(opciones = {}) {
   const r = ruta();
   pintarNav(r);
   pintarModo();
-  main.replaceChildren();
+  const miTurno = ++turno;
+  const raiz = nuevaRaiz();
   const [seccion, param] = r.split('/');
   try {
     if (seccion === 'expediente' && param) await expediente.render(raiz, param);
@@ -61,12 +70,15 @@ async function render(opciones = {}) {
     else if (seccion === 'benchmarking') await benchmarking.render(raiz);
     else if (seccion === 'clasificacion') await clasificacion.render(raiz);
     else if (seccion === 'requisitos') await requisitos.render(raiz);
+    else if (seccion === 'trazabilidad') await trazabilidad.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'auditoria') await auditoria.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else dashboard.render(raiz);
   } catch (e) {
     console.error(e);
-    main.append(h('div', { class: 'vacio' }, h('p', { class: 'vacio__texto' }, 'Ocurrió un error al mostrar esta sección.'), h('p', { class: 'vacio__detalle' }, 'Puedes restablecer el caso de demostración en "Datos y privacidad".')));
+    raiz.append(h('div', { class: 'vacio' }, h('p', { class: 'vacio__texto' }, 'Ocurrió un error al mostrar esta sección.'), h('p', { class: 'vacio__detalle' }, 'Puedes restablecer el caso de demostración en "Datos y privacidad".')));
   }
+  if (miTurno !== turno) return; // llegó un renderizado más reciente
+  main.replaceChildren(raiz.cont);
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   document.body.classList.remove('menu-abierto');

@@ -11,8 +11,8 @@ const MODULOS = [
   ['Clasificación arancelaria', 'Disponible (etapa 3)', true],
   ['Requisitos de acceso y TLC', 'Disponible (etapa 3)', true],
   ['Auditoría documental con IA', 'Disponible (etapa 4; IA real al desplegar PV-04)', true],
-  ['Blockchain y verificación QR', 'Etapa 5', false],
-  ['Trazabilidad', 'Etapa 5', false],
+  ['Blockchain y verificación QR', 'Disponible (etapa 5; testnet al desplegar PV-05)', true],
+  ['Trazabilidad', 'Disponible (etapa 5)', true],
   ['Simulador financiero', 'Etapa 6', false],
   ['Diagnóstico preembarque', 'Etapa 7', false],
 ];

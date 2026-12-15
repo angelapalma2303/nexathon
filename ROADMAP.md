@@ -23,7 +23,7 @@ Leyenda de estado: ✅ completada · ⏳ en curso · ⬜ pendiente · ⛔ bloque
 | 3 | Inteligencia comercial y regulación | ✅ (2026-12-15) M2, M4, M6, M3 por países · ⏳ 3b: benchmarking de empresas reales | D-013 ✅, D-017 ✅ |
 | 4 | Auditoría documental | ✅ (2026-12-15) con modo demostrativo; IA real al completar PV-04 | Etapa 1 (PDF ✅; IA pendiente), D-022 |
 | 5 | Blockchain y Web3 | ✅ código y pruebas en cadena local (2026-12-15) · ⏳ despliegue en Sepolia (PV-05) | PV-05, PV-07 |
-| 6 | Simulación financiera | ⬜ | Etapa 2 (expediente) |
+| 6 | Simulación financiera | ✅ (2026-12-15) | Etapa 2 ✅ |
 | 7 | Integración y publicación | ⬜ | Etapas 2–6 |
 | 8 | Preparación de la sustentación | ⬜ | Etapa 7 |
 

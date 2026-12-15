@@ -92,6 +92,15 @@ Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 Defectos encontrados y corregidos: DEF-06, DEF-07, DEF-08 (abajo).
 **Pendiente con la red pública:** PV-05/PV-06 (despliegue y registro en Sepolia por un integrante) y PV-07 (QR con celular real).
 
+### Etapa 6 (2026-12-15, Claude Code) — simulador financiero
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Pruebas unitarias (`tests/unit/finanzas.test.js`) | ✅ 8/8 (57/57 en total) | Caso calculado a mano (FCA: costo 2 400, utilidad 2 600, margen 52 %, valor en aduana 9 000, PE 134 kg); sin duplicidad en 6 Incoterms; arancel del importador salvo DDP; pérdida de preferencia y retención; reparto 50/50; exposiciones y retorno potencial; flujo con adelanto y retraso; sensibilidad |
+| E2E con supuestos por defecto | ✅ | Planificada: ingresos USD 6 600, costo 4 678, utilidad 1 922 (29,12 %), PE 485 kg. Con errores: arancel 30 % = USD 3 509 sobre CIF 11 698; retención USD 7 721 > valor USD 6 600 → alerta (como el caso oficial). Exposición evitable potencial USD 11 231 |
+| Edición y opciones | ✅ | Precio 7 → utilidad 3 668 y etiqueta "Ingresado por el usuario"; DDP → arancel lo asume el exportador; PEN con tipo de cambio simulado |
+| Integración | ✅ | Diagnóstico guardado → KPI "Exposición económica" del panel y sección del pasaporte |
+| Regresión, 375 px, consola | ✅ | Sin desborde ni errores |
+
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
 | ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |

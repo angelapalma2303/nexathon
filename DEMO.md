@@ -13,7 +13,7 @@
 | Evidencias en testnet | Versiones A y B registradas y **confirmadas** antes del pitch (sección Blockchain y QR) | 5, 8 | ⏳ Requiere PV-05 |
 | QR impreso / en pantalla | `verificar.html?id=PEI-2026-SV-0001&red=sepolia` (generado en Blockchain y QR) | 5 | ✅ Listo (con contrato: lectura en vivo) |
 | Modo demostrativo de extracción | Extracción local por reglas rotulada (sin IA) cuando el intermediario no está configurado | 4 | ✅ Listo |
-| Escenarios financieros | Planificada / con errores y retención / con controles | 6 | Pendiente |
+| Escenarios financieros | Simulador financiero: planificada / con errores y retención / con controles (supuestos simulados rotulados) | 6 | ✅ Listo |
 
 Todos los documentos llevan la marca "DOCUMENTO FICTICIO — DEMOSTRACIÓN".
 
@@ -25,7 +25,7 @@ Todos los documentos llevan la marca "DOCUMENTO FICTICIO — DEMOSTRACIÓN".
 | 0:20–0:45 | 1. Mercados y recomendación | M2 | Atractivo ≠ preparación ≠ admisibilidad; fuentes visibles |
 | 0:45–1:05 | 2. Clasificación y requisitos | M4 + M6 | Fruta fresca → preparación congelada (candidata, no vinculante); checklist y TLC |
 | 1:05–1:35 | 3–4. Auditoría con errores y riesgos | M7 | Auditoría documental → "Cargar escenario A" → "Auditar": 6 críticos (lote, peso, producto fresco, subpartida, vigencia) + origen ausente → registrar; luego escenario B → 0 hallazgos, antes/después |
-| 1:35–1:55 | 5. Exposición económica | M11 | Escenario con errores vs. con controles (simulado, con supuestos) |
+| 1:35–1:55 | 5. Exposición económica | M11 | Simulador: utilidad USD 1 922 → −5 799 con errores; retención USD 7 721 > valor de la mercancía; exposición evitable potencial USD 11 231 (simulado) |
 | 1:55–2:30 | 6–8. Blockchain: consulta, original y alterado | M8 | Blockchain y QR → "Factura v2": coincide (tx, bloque, explorador) → "Copia alterada": no coincide → "Factura v1": versión anterior |
 | 2:30–2:45 | 9. QR desde otro dispositivo | Celular | Comprador verifica sin login ni wallet |
 | 2:45–3:00 | 10. Diagnóstico subsanado + cierre | M12 | "Sin inconsistencias detectadas dentro del alcance evaluado" — no es una autorización oficial; viabilidad para mipymes |

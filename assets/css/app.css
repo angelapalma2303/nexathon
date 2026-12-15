@@ -271,3 +271,7 @@ input:not([type=checkbox]), select { font: inherit; font-weight: 400; padding: 9
   .layout { display: block; }
   .card, .kpi { box-shadow: none; break-inside: avoid; }
 }
+
+/* Etapa 7: informe local y referentes */
+.referente{border-top:1px solid var(--borde,#ddd);padding:1rem 0}.hash-informe{font-family:monospace;overflow-wrap:anywhere;word-break:break-all;font-size:.8rem}.informe-preembarque{display:grid;gap:1rem}.informe-preembarque .card{min-width:0}
+@media print{.barra-sup,.nav,.pie,.saltar,.no-imprimir{display:none!important}.layout,.contenido{display:block!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important}.informe-preembarque{display:block;color:#000}.informe-preembarque .card{box-shadow:none!important;border:1px solid #ccc;margin:0 0 12px;break-inside:avoid;padding:12px}.tabla-wrap{overflow:visible!important}.tabla{font-size:10px;min-width:0!important}.hash-informe{font-size:9px}@page{margin:12mm}}

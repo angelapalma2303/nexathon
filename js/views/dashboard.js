@@ -7,14 +7,14 @@ const MODULOS = [
   ['Dashboard ejecutivo', 'Disponible (etapa 2)', true],
   ['Pasaporte técnico digital', 'Disponible (etapa 2)', true],
   ['Inteligencia de mercados', 'Disponible (etapa 3)', true],
-  ['Benchmarking competitivo', 'Disponible (etapa 3; empresas pendientes)', true],
+  ['Benchmarking competitivo', 'Disponible (países y referentes empresariales)', true],
   ['Clasificación arancelaria', 'Disponible (etapa 3)', true],
   ['Requisitos de acceso y TLC', 'Disponible (etapa 3)', true],
   ['Auditoría documental con IA', 'Disponible (etapa 4; IA real al desplegar PV-04)', true],
   ['Blockchain y verificación QR', 'Disponible (etapa 5; testnet al desplegar PV-05)', true],
   ['Trazabilidad', 'Disponible (etapa 5)', true],
   ['Simulador financiero', 'Disponible (etapa 6)', true],
-  ['Diagnóstico preembarque', 'Etapa 7', false],
+  ['Diagnóstico preembarque', 'Disponible (etapa 7)', true],
 ];
 
 function kpi(iconName, titulo, valorNodo, detalle, nivel = '') {
@@ -108,6 +108,7 @@ export function render(root) {
     h('div', { class: 'grid-2' },
       h('section', { class: 'card' },
         h('h2', {}, icon('alerta'), 'Acciones prioritarias'),
+        principal ? h('p', {}, h('a', { class:'btn', href: '#/diagnostico/'+encodeURIComponent(principal.id) }, 'Abrir diagnóstico e informe')) : null,
         principal ? h('p', { class: 'muted small' }, 'Expediente ', h('a', { href: `#/expediente/${encodeURIComponent(principal.id)}`, class: 'mono' }, principal.id)) : null,
         principal ? h('ol', { class: 'acciones' }, accionesPrioritarias(principal).map((a) => h('li', { class: `accion accion--${a.nivel}` }, a.texto))) : vacio('Sin acciones pendientes.')),
       h('section', { class: 'card' },

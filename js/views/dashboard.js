@@ -14,7 +14,7 @@ const MODULOS = [
   ['Blockchain y verificación QR', 'Disponible (etapa 5; testnet al desplegar PV-05)', true],
   ['Trazabilidad', 'Disponible (etapa 5)', true],
   ['Simulador financiero', 'Disponible (etapa 6)', true],
-  ['Diagnóstico preembarque', 'Etapa 7', false],
+  ['Diagnóstico preembarque', 'Disponible (etapa 7)', true],
 ];
 
 function kpi(iconName, titulo, valorNodo, detalle, nivel = '') {

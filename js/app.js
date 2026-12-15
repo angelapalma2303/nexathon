@@ -12,6 +12,8 @@ import * as requisitos from './views/requisitos.js';
 import * as auditoria from './views/auditoria.js';
 import * as trazabilidad from './views/trazabilidad.js';
 import * as finanzas from './views/finanzas.js';
+import * as diagnosticoVista from './views/diagnostico.js';
+import * as demo from './views/demo.js';
 
 const NAV = [
   { href: '#/', etiqueta: 'Panel ejecutivo', icono: 'panel', activo: (r) => r === '' },
@@ -23,8 +25,10 @@ const NAV = [
   { href: '#/auditoria', etiqueta: 'Auditoría documental', icono: 'alerta', activo: (r) => r === 'auditoria' },
   { href: '#/trazabilidad', etiqueta: 'Blockchain y QR', icono: 'cadena', activo: (r) => r === 'trazabilidad' },
   { href: '#/finanzas', etiqueta: 'Simulador financiero', icono: 'dinero', activo: (r) => r === 'finanzas' },
+  { href: '#/diagnostico', etiqueta: 'Diagnóstico preembarque', icono: 'check', activo: (r) => r === 'diagnostico' },
   { href: '#/empresa', etiqueta: 'Empresa', icono: 'empresa', activo: (r) => r === 'empresa' },
   { href: '#/datos', etiqueta: 'Datos y privacidad', icono: 'datos', activo: (r) => r === 'datos' },
+  { href: '#/demo', etiqueta: 'Guía de demo', icono: 'prueba', activo: (r) => r === 'demo' },
 ];
 
 const main = document.getElementById('contenido');
@@ -72,6 +76,8 @@ async function render(opciones = {}) {
     else if (seccion === 'benchmarking') await benchmarking.render(raiz);
     else if (seccion === 'clasificacion') await clasificacion.render(raiz);
     else if (seccion === 'requisitos') await requisitos.render(raiz);
+    else if (seccion === 'diagnostico') await diagnosticoVista.render(raiz);
+    else if (seccion === 'demo') await demo.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'finanzas') await finanzas.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'trazabilidad') await trazabilidad.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'auditoria') await auditoria.render(raiz, { rerender: render, mensaje: opciones.mensaje });

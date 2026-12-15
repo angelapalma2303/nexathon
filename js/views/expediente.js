@@ -44,7 +44,7 @@ export async function render(root, id) {
         h('p', { class: 'sobretitulo' }, 'Pasaporte técnico digital'),
         h('h1', { class: 'mono-titulo' }, x.publicId),
         h('p', { class: 'muted' }, `${x.producto.nombreComercial} → ${x.mercado.pais} (${x.mercado.ciudad})`, x.escenario ? ` · Escenario ${x.escenario}` : '', ' · ', origen(x.origenDatos))),
-      h('div', { class: 'cabecera__estado' }, chipDiagnostico(d), barra(r.preparacion, 'Preparación del expediente'))),
+      h('div', { class: 'cabecera__estado' }, chipDiagnostico(d), barra(r.preparacion, 'Preparación del expediente'), h('a', { class: 'small', href: `#/diagnostico?exp=${encodeURIComponent(x.id)}` }, 'Ver diagnóstico preembarque e informe →'))),
 
     h('p', { class: 'aviso' }, icon('alerta'), 'Herramienta de apoyo empresarial. No es un certificado oficial ni una autorización de exportación; la clasificación y los requisitos requieren validación especializada.'),
 

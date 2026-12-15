@@ -224,6 +224,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-028 — Simulador financiero
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** cálculo determinista en el navegador con pruebas unitarias; supuestos editables; reparto de costos según Incoterm; cada valor etiquetado (oficial / usuario / simulado).
+- **Nota (2026-12-15):** implementado en `js/domain/finanzas.js` con supuestos en `data/demo/finanzas-supuestos.json`. Supuesto editable: los costos de retención los asume el exportador (errores documentales propios). Flujo de caja simplificado (costos en el día 0).
 
 ### D-029 — Identidad visual
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.

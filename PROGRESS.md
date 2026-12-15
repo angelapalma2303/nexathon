@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **6 — Simulador financiero (en curso)**; 5 completada en código (probada en cadena local); falta desplegar el contrato en Sepolia (PV-05, humano). Siguiente: etapa 6 (simulador financiero) (auditoría documental con modo demostrativo). Siguiente: etapa 5 (blockchain y QR; depende de PV-05) (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
+| Etapa actual | **6 completada** (simulador financiero). Siguiente: etapa 7 (diagnóstico preembarque, informe imprimible e integración). Pendientes humanos: PV-04, PV-05/06, PV-07 (probada en cadena local); falta desplegar el contrato en Sepolia (PV-05, humano). Siguiente: etapa 6 (simulador financiero) (auditoría documental con modo demostrativo). Siguiente: etapa 5 (blockchain y QR; depende de PV-05) (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — **aplicación sin login** publicada (PR #4, `6a05bb0`). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| Etapa 6: simulador financiero (M11) | Claude Code | `claude/sweet-hypatia-urrd2w` | `js/domain/finanzas.js`, `data/demo/finanzas-supuestos.json`, `js/views/finanzas.js`, `js/state/store.js`, `js/views/dashboard.js`, `tests/unit/`, docs |
+| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
 
 ## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
 - **Hash SHA-256 real** en el navegador (`js/core/hash.js`).
@@ -29,6 +29,9 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 - **PDF ficticios** reproducibles y manifiesto de hashes (`demo/pdf/poc/`, `data/poc-manifest.json`).
 - **CI de pruebas** (`.github/workflows/pruebas.yml`) y publicación sin Jekyll (`.nojekyll`).
 - El login provisional fue retirado en la etapa 2 (sigue en el historial, commit `085b1c4`).
+
+## Funcionalidades implementadas (etapa 6)
+- **Simulador financiero** (`#/finanzas`): tres escenarios, 11 líneas de costo con responsable según Incoterm (sin duplicidad), aranceles general/preferencial verificados, riesgos de retención, utilidad, margen, costo unitario, punto de equilibrio, capital de trabajo, flujo de caja, ahorro arancelario, exposiciones y retorno potencial; sensibilidad ±20 %; Corea vs. Alemania; USD/PEN; guarda el diagnóstico en el expediente (KPI del panel y pasaporte).
 
 ## Funcionalidades implementadas (etapa 5)
 - **Blockchain y QR** (`#/trazabilidad`): registro por versión de las huellas en la testnet con MetaMask (solo direcciones autorizadas) y como evidencia local (cadena de hashes local con detección de alteraciones); verificación con los 4 resultados y datos de la transacción (tx, red, contrato, bloque, confirmaciones, explorador); eventos logísticos declarados (local o en la red); etiqueta pública; QR.
@@ -97,7 +100,8 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 7. ✅ Etapa 4 completada.
 9. ✅ Etapa 5 completada en código.
 11. **PV-05/PV-06 (humano, prioritario para la demo):** desplegar `EvidenceRegistry` en Sepolia (`contracts/README.md` pasos 1–9) y poner dirección y bloque en `data/config.json` (paso 10); luego registrar con anticipación las evidencias A y B y la etiqueta pública (paso 11).
-12. **Siguiente tarea del agente: etapa 6 — simulador financiero (M11)** en `js/domain/finanzas.js` con pruebas: ingresos/costos, Incoterm y reparto exportador/importador, aranceles general y preferencial (datos de `data/regulatorio/acuerdos.json`), riesgos de retención y frío, 3 escenarios, sensibilidad y Corea vs. Alemania; etiquetas oficial/usuario/simulado.
+12. ✅ Etapa 6 completada.
+13. **Siguiente tarea del agente: etapa 7 — diagnóstico preembarque (M12) e integración:** vista que consolida mercado recomendado, brechas, clasificación, requisitos, beneficios, documentos faltantes, inconsistencias, evidencias y estado blockchain, exposición y acciones; estados "Bloqueado / Pendiente / Sin inconsistencias dentro del alcance" (nunca "autorizado"); informe imprimible; pruebas de integración y seguridad; revisión responsive; flujo de demo guiado.
 10. **PV-04 (humano):** al desplegar el Worker, poner su URL en `data/config.json` → `iaWorkerUrl`; la auditoría pasará a usar IA real automáticamente.
 8. **Etapa 3b (pendiente):** benchmarking de empresas reales con información pública verificable (registrar cada una en `SOURCES.md`).
 
@@ -118,6 +122,11 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Hecho: diagnóstico; archivos de continuidad iniciales; propuestas D-005…D-019.
 - Commits: `b9b753c`, `19ab349`; PR https://github.com/angelapalma2303/nexathon/pull/1 fusionado (`17295df`); `5cd538d`.
 - Verificación: Actions `success`; Pages HTTP 200 (login y páginas de documentación).
+
+### Sesión 2026-12-15 (8) — Claude Code
+- Etapa: 6 (simulador financiero).
+- Hecho: dominio financiero con pruebas; supuestos rotulados; vista con escenarios, gráficos, sensibilidad y comparación; integración con panel y pasaporte.
+- Commits: `0456223` y siguientes, en `claude/sweet-hypatia-urrd2w`.
 
 ### Sesión 2026-12-15 (7) — Claude Code
 - Etapa: 5 (blockchain y QR).

@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
+| Etapa 7 y benchmarking empresarial (3b) | ChatGPT | chatgpt/etapa7 | js/app.js, js/domain/diagnostico.js, js/views/diagnostico.js, js/views/benchmarking.js, js/views/dashboard.js, js/views/expediente.js, CSS, datos y documentación |
 
 ## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
 - **Hash SHA-256 real** en el navegador (`js/core/hash.js`).

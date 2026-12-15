@@ -73,8 +73,8 @@ Agente responsable: **Claude Code** (Anthropic), sesión web, 2026-12-15.
 
 - Rama de trabajo: `claude/sweet-hypatia-urrd2w`.
 - Base: `main` @ `a2fa599`.
-- Commit de la etapa 0: ver `git log` de la rama (mensaje `docs: etapa 0 - protocolo de colaboración y diagnóstico`).
-- Pull request hacia `main`: se registra en la sesión siguiente o en el historial de PR del repositorio.
+- Commit de la etapa 0: `b9b753c` (`docs: etapa 0 - protocolo de colaboración y diagnóstico`) + commit de registro del PR.
+- Pull request hacia `main`: https://github.com/angelapalma2303/nexathon/pull/1 (pendiente de revisión y fusión por el equipo).
 
 ---
 
@@ -86,6 +86,6 @@ Agente responsable: **Claude Code** (Anthropic), sesión web, 2026-12-15.
 - Archivos: `AGENTS.md`, `CLAUDE.md`, `PROGRESS.md`, `DECISIONS.md`, `ROADMAP.md`, `PROJECT_BRIEF.md`, `README.md`.
 - Pruebas: ver "Pruebas ejecutadas".
 - Errores conocidos / bloqueos: ver secciones anteriores.
-- Commits: rama `claude/sweet-hypatia-urrd2w`; PR hacia `main`.
+- Commits: `b9b753c` en `claude/sweet-hypatia-urrd2w`; PR: https://github.com/angelapalma2303/nexathon/pull/1.
 - Verificación Actions/Pages: Pages sigue sirviendo el login; los archivos de documentación solo se publicarán cuando el PR se fusione en `main`.
 - Próxima tarea concreta: etapa 1 (ver arriba).

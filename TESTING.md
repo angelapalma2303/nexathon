@@ -35,6 +35,21 @@ Entorno: servidor estático local + Chromium (Playwright) en el entorno del agen
 Comandos: `npm test` (18 pruebas unitarias) · `npm run test:contracts` (10 pruebas) · `npm run gen:poc` (regenera los PDF ficticios).
 Nota: el PDF "escaneado" se genera con una captura de Chromium; en otra máquina la imagen podría variar. El archivo versionado y su hash del manifiesto son la referencia.
 
+### Etapa 2 (2026-12-15, Claude Code) — interfaz y expediente
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Pruebas unitarias del dominio (`tests/unit/expediente.test.js`) | ✅ 10/10 (28/28 en total) | Plantillas por mercado, resumen y preparación, diagnóstico (inconsistencia bloquea; nunca "autorizado"), acciones prioritarias, documentos pendientes, ID público, expediente nuevo sin datos inventados, validación de empresa, demo escenario A bloqueado |
+| E2E Chromium (servidor local): carga sin login | ✅ | Título "Pasaporte Exportador IA"; sin campo de contraseña |
+| Panel ejecutivo | ✅ | 6 KPI; 2 expedientes (1 bloqueado); 4 inconsistencias; 12 documentos pendientes; exposición "No calculada"; 0 evidencias blockchain |
+| Pasaporte técnico `PEI-2026-SV-0001` | ✅ | Estado "Bloqueado por inconsistencias críticas"; 7 requisitos con etiqueta de origen; 13 eventos de trazabilidad |
+| Formulario de otra empresa | ✅ | Envío vacío muestra 3 errores; empresa nueva queda activa y el modo cambia a "Ingresado por el usuario" |
+| Crear expediente | ✅ | `PEI-2026-AF-0001`, "Pendiente de verificaciones", lote "No disponible" |
+| Persistencia, exportar, restablecer | ✅ | Expediente se conserva tras recargar; descarga JSON; restablecer vuelve a Selva Viva |
+| Responsive 375 px | ✅ | Sin desborde en las 5 rutas; menú lateral se abre con el botón |
+| Errores de consola | ✅ | Ninguno |
+
+Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
+
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
 | ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |
@@ -72,6 +87,8 @@ Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
 |---|---|---|
 | DEF-01 | RPC `1rpc.io/sepolia` exige plan de pago por límite de uso | Resuelto: retirado de `js/core/networks.js` |
 | DEF-02 | RPC `rpc.sepolia.org` no responde | Resuelto: retirado |
+| DEF-03 | Al guardar otra empresa la vista no se redibujaba (misma URL) y el expediente se creaba para la empresa anterior | Resuelto: la vista Empresa se redibuja tras guardar |
+| DEF-04 | Desborde horizontal de la barra superior a 375 px | Resuelto: la marca se abrevia en pantallas pequeñas |
 
 ## 5. Limitaciones del entorno de los agentes
 - La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".

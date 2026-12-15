@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **3 completada** (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
+| Etapa actual | **4 — Auditoría documental (en curso)**; 3 completada (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — **aplicación sin login** publicada (PR #4, `6a05bb0`). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
+| Etapa 4: auditoría documental (PDF ficticios A/B, extracción, motor de reglas, hallazgos, versiones) | Claude Code | `claude/sweet-hypatia-urrd2w` | `tools/generate-demo-docs.mjs`, `demo/pdf/escenario-*`, `data/demo/documentos.json`, `data/config.json`, `js/core/ai-client.js`, `js/domain/auditoria.js`, `js/domain/extraccion.js`, `js/views/auditoria.js`, `js/state/store.js`, `tests/unit/`, docs |
 
 ## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
 - **Hash SHA-256 real** en el navegador (`js/core/hash.js`).

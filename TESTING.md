@@ -87,6 +87,7 @@ Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 | Vista pública desde "otro dispositivo" (contexto nuevo, 390 px, sin wallet ni datos locales) | ✅ | `localStorage` vacío; lee de la red 9 evidencias (5 vigentes) y 1 evento; alterada → no coincide; original v2 → coincide; sin desborde |
 | Modo sin contrato (configuración publicada hoy) | ✅ | "Contrato aún no desplegado (PV-05)"; botones de testnet deshabilitados con motivo; verificación solo local rotulada; vista pública indica "Sin registro verificable en blockchain" y ofrece "Huellas publicadas en el repositorio (respaldo; no es blockchain)" |
 | Regresión etapas 2–4, revisión de textos, consola | ✅ | Sin errores |
+| Verificación en GitHub Pages (PR #7, `main` @ `186bd5e`) | ✅ | "Pruebas" y "pages build and deployment" en `success`; modo sin contrato, vista pública con respaldo, etapas 2 y 4 y revisión de textos OK; 5/5 RPC responden desde Pages. La regresión de la etapa 3 detectó DEF-09 |
 
 Defectos encontrados y corregidos: DEF-06, DEF-07, DEF-08 (abajo).
 **Pendiente con la red pública:** PV-05/PV-06 (despliegue y registro en Sepolia por un integrante) y PV-07 (QR con celular real).
@@ -134,6 +135,7 @@ Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
 | DEF-06 | La app principal no cargaba la librería QR (la vista fallaba) | Resuelto: `vendor/qrcode/qrcode.js` en `index.html` |
 | DEF-07 | Renderizados asíncronos superpuestos duplicaban el contenido | Resuelto: cada renderizado usa su contenedor y solo se muestra el más reciente |
 | DEF-08 | Dos clics rápidos generaban entradas locales con el mismo índice (cadena local no íntegra) | Resuelto: escrituras locales serializadas sobre la cadena actual (`registrarEvidenciaLocal`) |
+| DEF-09 | El pasaporte mostraba dos bloques de beneficios arancelarios (verificado y el antiguo "No disponible") | Resuelto: si hay datos verificados del acuerdo, solo se muestran esos. (La prueba E2E se ajustó a la nueva navegación, que mantiene la vista anterior hasta que la nueva está lista) |
 
 ## 5. Limitaciones del entorno de los agentes
 - La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".

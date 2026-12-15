@@ -82,7 +82,7 @@ export async function render(root, id) {
             fila('Condición clave', ac.condiciones[0].texto)),
           h('p', { class: 'small' }, cita(ac.arancelBase.fuente, acuerdos.fuentes)),
           h('p', { class: 'small' }, h('a', { href: '#/requisitos' }, 'Ver requisitos y condiciones completas →'))) : null,
-        (x.beneficios || []).map((b) => h('div', { class: 'beneficio' },
+        (ac ? [] : x.beneficios || []).map((b) => h('div', { class: 'beneficio' },
           h('strong', {}, b.acuerdo), ' ', b.origenDatos ? origen(b.origenDatos) : null,
           h('dl', { class: 'datos' }, fila('Arancel general', valor(b.arancelGeneral, ' %')), fila('Arancel preferencial', valor(b.arancelPreferencial, ' %')), fila('Verificado', b.verificado ? 'Sí' : 'No')),
           b.nota ? h('p', { class: 'muted small' }, b.nota) : null))),

@@ -12,7 +12,7 @@ Estados: **propuesta** · **aprobada** · **rechazada** · **reemplazada**.
 ### Decisiones funcionales del equipo humano (aprobadas 2026-12-15)
 | Id | Decisión | Estado |
 |---|---|---|
-| DH-01 | Nombre: **Pasaporte Exportador IA** | aprobada |
+| DH-01 | Nombre: **Sello Perú** (antes Pasaporte Exportador IA) | aprobada |
 | DH-02 | Alcance: cualquier mipyme exportadora; Selva Viva Agroexport como caso de demostración | aprobada |
 | DH-03 | Mercados iniciales: Corea del Sur y Alemania (ampliable) | aprobada |
 | DH-04 | Productos iniciales: pulpa congelada de camu camu y aguaje (ampliable) | aprobada |
@@ -67,7 +67,7 @@ Estados: **propuesta** · **aprobada** · **rechazada** · **reemplazada**.
 
 Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (integrantes del proyecto) · **Estado:** aprobada.
 
-- **DH-01 — Nombre.** La aplicación se llama *Pasaporte Exportador IA*.
+- **DH-01 — Nombre.** La aplicación se llama *Sello Perú* (antes *Pasaporte Exportador IA*). Lema: *Calidad de nuestra tierra*.
 - **DH-02 — Alcance empresarial.** Sirve a cualquier mipyme exportadora; Selva Viva Agroexport S.R.L. es el caso precargado de demostración. Se puede configurar otra empresa con un formulario sencillo, sin crear cuenta.
 - **DH-03 — Mercados iniciales.** Corea del Sur (Seúl) y Alemania (Hamburgo), con posibilidad de incorporar otros mercados.
 - **DH-04 — Productos iniciales.** Pulpa congelada de camu camu y de aguaje, con posibilidad de incorporar otros productos.
@@ -230,3 +230,8 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** paleta basada en verdes amazónicos, esmeralda, tierra y dorado moderado, validada con contraste WCAG AA; tipografía legible autoalojada (sin dependencia de CDN); se define en la etapa 2.
 - **Nota (2026-12-15):** primera versión aplicada en `assets/css/app.css` (verde selva `#0f5132`, esmeralda `#0b7a5a`, hoja `#2fa37a`, tierra `#8a5a2b`, dorado `#c9a24a` solo en acentos; texto `#16231d`/`#53645b`) y logo `assets/img/logo.svg`. Tipografía del sistema (sin descargas). Pendiente de revisión del equipo.
+
+### Actualización DH-01 — identidad de marca (2026-12-15)
+- El usuario propuso Sello Perú y compartió la referencia visual con el lema Calidad de nuestra tierra. Se interpreta como elección de marca para el prototipo; no implica certificación oficial ni registro marcario.
+- Se conserva el alcance DH-02…DH-15, arquitectura, URL, expediente, almacenamiento y contratos. El emblema de cabecera es un recorte reducido de la referencia facilitada; no un rediseño.
+- Pendiente: revisar visualmente y confirmar la marca con el equipo; verificar disponibilidad antes de uso comercial.

@@ -12,7 +12,7 @@ Estados posibles: **propuesta** · **aprobada** · **rechazada** · **reemplazad
 | D-002 | Protocolo de colaboración entre agentes y archivos de continuidad | aprobada |
 | D-003 | Restricciones Web3: testnet, sin dinero real, sin token, solo hashes en cadena | aprobada |
 | D-004 | Ningún secreto en cliente ni repositorio | aprobada |
-| D-005 | Publicación de la etapa 0 en rama de trabajo + pull request | propuesta |
+| D-005 | Publicación de la etapa 0 en rama de trabajo + pull request | aprobada |
 | D-006 | Arquitectura frontend | propuesta |
 | D-007 | Servicio intermediario (proxy) para IA y firma blockchain | propuesta |
 | D-008 | Proveedor y modo de integración de IA | propuesta |
@@ -60,7 +60,7 @@ Estados posibles: **propuesta** · **aprobada** · **rechazada** · **reemplazad
 - **Decisión:** la etapa 0 se publica en la rama `claude/sweet-hypatia-urrd2w` con un pull request hacia `main`, porque la sesión de Claude Code solo puede escribir en su rama de trabajo asignada (no por falta de permisos en GitHub).
 - **Justificación:** regla 16 del protocolo; `main` permanece funcional (solo se agregan archivos `.md`, el login no cambia).
 - **Alternativas evaluadas:** push directo a `main` (requiere autorización explícita del equipo para el agente).
-- **Estado:** propuesta — pendiente de que el equipo revise y fusione el PR.
+- **Estado:** aprobada — el equipo pidió fusionar el PR #1; fusionado en `main` el 2026-12-15 (commit `17295df`).
 
 ## D-006 — Arquitectura frontend
 - **Fecha:** 2026-12-15

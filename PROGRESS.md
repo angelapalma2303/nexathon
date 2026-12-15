@@ -6,7 +6,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 - **Etapa actual:** 0 completada. **En espera de instrucciones del equipo** para iniciar la etapa 1.
 - **Funcionalidad publicada:** solo el login estático de prueba (sin cambios en esta etapa).
-- **Aplicación:** https://angelapalma2303.github.io/nexathon/ — verificada el 2026-12-15: responde y sirve el login de prueba.
+- **Aplicación:** https://angelapalma2303.github.io/nexathon/ — verificada el 2026-12-15 tras fusionar la etapa 0: HTTP 200, sirve el login de prueba; los `.md` se publican como páginas (`AGENTS.html`, `PROGRESS.html`, etc.).
 
 ## Última etapa completada
 
@@ -65,7 +65,7 @@ Agente responsable: **Claude Code** (Anthropic), sesión web, 2026-12-15.
 ## Próxima tarea concreta
 
 **Etapa 1 — Definición del MVP, arquitectura, tecnologías y flujo de usuario.**
-1. El equipo revisa y fusiona el PR de la etapa 0 hacia `main` (D-005).
+1. ✅ PR de la etapa 0 fusionado en `main` (`17295df`).
 2. El equipo marca como *aprobada* / *rechazada* cada decisión D-006 a D-019 en `DECISIONS.md` (o da instrucciones al agente para hacerlo).
 3. Con las decisiones aprobadas, el agente documenta: mapa de pantallas, estructura de carpetas, modelo de datos del expediente (JSON) y guion de demo definitivo; luego inicia la etapa 2 (esqueleto navegable) y, en paralelo, la prueba técnica Web3 (etapa 2b).
 
@@ -74,7 +74,8 @@ Agente responsable: **Claude Code** (Anthropic), sesión web, 2026-12-15.
 - Rama de trabajo: `claude/sweet-hypatia-urrd2w`.
 - Base: `main` @ `a2fa599`.
 - Commit de la etapa 0: `b9b753c` (`docs: etapa 0 - protocolo de colaboración y diagnóstico`) + commit de registro del PR.
-- Pull request hacia `main`: https://github.com/angelapalma2303/nexathon/pull/1 (pendiente de revisión y fusión por el equipo).
+- Pull request hacia `main`: https://github.com/angelapalma2303/nexathon/pull/1 — **fusionado** (merge commit `17295df`) a pedido del equipo.
+- Verificación posterior en `main` @ `17295df`: "Jekyll site CI" = success; "pages build and deployment" = success; Pages HTTP 200.
 
 ---
 
@@ -87,5 +88,5 @@ Agente responsable: **Claude Code** (Anthropic), sesión web, 2026-12-15.
 - Pruebas: ver "Pruebas ejecutadas".
 - Errores conocidos / bloqueos: ver secciones anteriores.
 - Commits: `b9b753c` en `claude/sweet-hypatia-urrd2w`; PR: https://github.com/angelapalma2303/nexathon/pull/1.
-- Verificación Actions/Pages: Pages sigue sirviendo el login; los archivos de documentación solo se publicarán cuando el PR se fusione en `main`.
+- Verificación Actions/Pages: tras fusionar el PR #1, ambos flujos en `success` y Pages sirve el login y las páginas de documentación.
 - Próxima tarea concreta: etapa 1 (ver arriba).

@@ -1,0 +1,321 @@
+{
+  "fuente": "UN Comtrade Database — API pública (preview), Naciones Unidas",
+  "enlace": "https://comtradeplus.un.org/",
+  "categoria": {
+    "codigo": "HS 081190",
+    "descripcion": "Las demás frutas y otros frutos, sin cocer o cocidos en agua o vapor, congelados (categoría que agrupa numerosas frutas)"
+  },
+  "unidadValor": "USD (valor CIF declarado por el importador)",
+  "unidadVolumen": "kg (peso neto)",
+  "fechaConsulta": "2026-12-15",
+  "limitaciones": [
+    "Estadística de CATEGORÍA arancelaria HS 081190: incluye mango, frutas tropicales, berries no clasificados en otras subpartidas, etc. No es exclusiva de camu camu ni de aguaje.",
+    "El valor unitario (USD/kg) es un cociente estadístico CIF, no un precio comercial ni de venta.",
+    "Los datos los declara el país importador; pueden revisarse posteriormente.",
+    "Alemania: incluye comercio intra-UE según su declaración a Naciones Unidas."
+  ],
+  "mercados": {
+    "KR": {
+      "reporter": {
+        "codigo": 410,
+        "pais": "Corea del Sur"
+      },
+      "serie": [
+        {
+          "anio": 2019,
+          "valorUSD": 83695118,
+          "pesoKg": 37500992.14,
+          "valorUnitarioUSDkg": 2.232,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2019&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2020,
+          "valorUSD": 91310769,
+          "pesoKg": 39839017.105,
+          "valorUnitarioUSDkg": 2.292,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2020&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2021,
+          "valorUSD": 110194350,
+          "pesoKg": 42625057.234,
+          "valorUnitarioUSDkg": 2.585,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2021&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2022,
+          "valorUSD": 134679448,
+          "pesoKg": 47266629.04,
+          "valorUnitarioUSDkg": 2.849,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2022&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2023,
+          "valorUSD": 134317399,
+          "pesoKg": 50149677.529,
+          "valorUnitarioUSDkg": 2.678,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2023&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2024,
+          "valorUSD": 158182987,
+          "pesoKg": 61977070.986,
+          "valorUnitarioUSDkg": 2.552,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2024&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2025,
+          "valorUSD": 182863524,
+          "pesoKg": 69120612.667,
+          "valorUnitarioUSDkg": 2.646,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&partnerCode=0&cmdCode=081190&flowCode=M"
+        }
+      ],
+      "proveedoresAnio": 2025,
+      "proveedoresConsulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=081190&flowCode=M",
+      "proveedores": [
+        {
+          "codigo": 842,
+          "pais": "Estados Unidos",
+          "valorUSD": 43952283,
+          "pesoKg": 12681800.948,
+          "participacion": 24.04,
+          "valorUnitarioUSDkg": 3.466
+        },
+        {
+          "codigo": 704,
+          "pais": "Vietnam",
+          "valorUSD": 42268339,
+          "pesoKg": 19586885.242,
+          "participacion": 23.11,
+          "valorUnitarioUSDkg": 2.158
+        },
+        {
+          "codigo": 152,
+          "pais": "Chile",
+          "valorUSD": 38446572,
+          "pesoKg": 11721627.15,
+          "participacion": 21.02,
+          "valorUnitarioUSDkg": 3.28
+        },
+        {
+          "codigo": 604,
+          "pais": "Perú",
+          "valorUSD": 22319800,
+          "pesoKg": 7862686.758,
+          "participacion": 12.21,
+          "valorUnitarioUSDkg": 2.839
+        },
+        {
+          "codigo": 156,
+          "pais": "China",
+          "valorUSD": 19557460,
+          "pesoKg": 10321616.604,
+          "participacion": 10.7,
+          "valorUnitarioUSDkg": 1.895
+        },
+        {
+          "codigo": 124,
+          "pais": "Canadá",
+          "valorUSD": 7102447,
+          "pesoKg": 1828844.3,
+          "participacion": 3.88,
+          "valorUnitarioUSDkg": 3.884
+        },
+        {
+          "codigo": 360,
+          "pais": "Indonesia",
+          "valorUSD": 2977799,
+          "pesoKg": 2465260,
+          "participacion": 1.63,
+          "valorUnitarioUSDkg": 1.208
+        },
+        {
+          "codigo": 554,
+          "pais": "Nueva Zelanda",
+          "valorUSD": 1762642,
+          "pesoKg": 963823,
+          "participacion": 0.96,
+          "valorUnitarioUSDkg": 1.829
+        },
+        {
+          "codigo": 608,
+          "pais": "Filipinas",
+          "valorUSD": 958205,
+          "pesoKg": 609128,
+          "participacion": 0.52,
+          "valorUnitarioUSDkg": 1.573
+        },
+        {
+          "codigo": 792,
+          "pais": "Turquía",
+          "valorUSD": 642211,
+          "pesoKg": 230018,
+          "participacion": 0.35,
+          "valorUnitarioUSDkg": 2.792
+        }
+      ],
+      "peru": {
+        "codigo": 604,
+        "pais": "Perú",
+        "valorUSD": 22319800,
+        "pesoKg": 7862686.758,
+        "participacion": 12.21,
+        "valorUnitarioUSDkg": 2.839,
+        "ranking": 4,
+        "totalProveedores": 35
+      }
+    },
+    "DE": {
+      "reporter": {
+        "codigo": 276,
+        "pais": "Alemania"
+      },
+      "serie": [
+        {
+          "anio": 2019,
+          "valorUSD": 293407435.841,
+          "pesoKg": 187714636.018,
+          "valorUnitarioUSDkg": 1.563,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2019&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2020,
+          "valorUSD": 299675313.712,
+          "pesoKg": 169074409.111,
+          "valorUnitarioUSDkg": 1.772,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2020&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2021,
+          "valorUSD": 332004856.54,
+          "pesoKg": 174566137.741,
+          "valorUnitarioUSDkg": 1.902,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2021&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2022,
+          "valorUSD": 315402986.493,
+          "pesoKg": 157341412.225,
+          "valorUnitarioUSDkg": 2.005,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2022&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2023,
+          "valorUSD": 262378628.782,
+          "pesoKg": 144063285.94,
+          "valorUnitarioUSDkg": 1.821,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2023&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2024,
+          "valorUSD": 326494793.077,
+          "pesoKg": 161915674.049,
+          "valorUnitarioUSDkg": 2.016,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2024&partnerCode=0&cmdCode=081190&flowCode=M"
+        },
+        {
+          "anio": 2025,
+          "valorUSD": 461155722.203,
+          "pesoKg": 168467680.126,
+          "valorUnitarioUSDkg": 2.737,
+          "consulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2025&partnerCode=0&cmdCode=081190&flowCode=M"
+        }
+      ],
+      "proveedoresAnio": 2025,
+      "proveedoresConsulta": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=276&period=2025&cmdCode=081190&flowCode=M",
+      "proveedores": [
+        {
+          "codigo": 616,
+          "pais": "Polonia",
+          "valorUSD": 111606073.524,
+          "pesoKg": 35848380.63,
+          "participacion": 24.2,
+          "valorUnitarioUSDkg": 3.113
+        },
+        {
+          "codigo": 124,
+          "pais": "Canadá",
+          "valorUSD": 48390947.493,
+          "pesoKg": 18113988.696,
+          "participacion": 10.49,
+          "valorUnitarioUSDkg": 2.671
+        },
+        {
+          "codigo": 528,
+          "pais": "Países Bajos",
+          "valorUSD": 34441078.828,
+          "pesoKg": 10331650,
+          "participacion": 7.47,
+          "valorUnitarioUSDkg": 3.334
+        },
+        {
+          "codigo": 688,
+          "pais": "Serbia",
+          "valorUSD": 30691805.169,
+          "pesoKg": 12993890.41,
+          "participacion": 6.66,
+          "valorUnitarioUSDkg": 2.362
+        },
+        {
+          "codigo": 804,
+          "pais": "Ucrania",
+          "valorUSD": 24726860.035,
+          "pesoKg": 6289732.395,
+          "participacion": 5.36,
+          "valorUnitarioUSDkg": 3.931
+        },
+        {
+          "codigo": 604,
+          "pais": "Perú",
+          "valorUSD": 22984218.401,
+          "pesoKg": 9787770.214,
+          "participacion": 4.98,
+          "valorUnitarioUSDkg": 2.348
+        },
+        {
+          "codigo": 56,
+          "pais": "Bélgica",
+          "valorUSD": 16622835.981,
+          "pesoKg": 5376025,
+          "participacion": 3.6,
+          "valorUnitarioUSDkg": 3.092
+        },
+        {
+          "codigo": 156,
+          "pais": "China",
+          "valorUSD": 16437126.148,
+          "pesoKg": 7593914.548,
+          "participacion": 3.56,
+          "valorUnitarioUSDkg": 2.165
+        },
+        {
+          "codigo": 300,
+          "pais": "Grecia",
+          "valorUSD": 15296629.737,
+          "pesoKg": 5732431,
+          "participacion": 3.32,
+          "valorUnitarioUSDkg": 2.668
+        },
+        {
+          "codigo": 380,
+          "pais": "Italia",
+          "valorUSD": 14923634.942,
+          "pesoKg": 7084832,
+          "participacion": 3.24,
+          "valorUnitarioUSDkg": 2.106
+        }
+      ],
+      "peru": {
+        "codigo": 604,
+        "pais": "Perú",
+        "valorUSD": 22984218.401,
+        "pesoKg": 9787770.214,
+        "participacion": 4.98,
+        "valorUnitarioUSDkg": 2.348,
+        "ranking": 6,
+        "totalProveedores": 86
+      }
+    }
+  }
+}

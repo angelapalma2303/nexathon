@@ -1,0 +1,112 @@
+{
+  "aviso": "Clasificación PRELIMINAR y no vinculante. Requiere validación de un especialista (agente de aduanas) y, de ser necesario, una resolución de clasificación de SUNAT.",
+  "fuentes": {
+    "arancelPE": {
+      "id": "S-001",
+      "fuente": "SUNAT / MEF — Arancel de Aduanas 2022 (D.S. N.° 404-2021-EF, El Peruano 31/12/2021)",
+      "enlace": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf",
+      "fechaConsulta": "2026-12-15"
+    },
+    "tlcKR": {
+      "id": "S-002",
+      "fuente": "Free Trade Agreement between the Republic of Korea and the Republic of Peru (texto publicado por Korea Customs Service)",
+      "enlace": "https://www.customs.go.kr/download/ftaportalkor/_down/trty/eng.pdf",
+      "fechaConsulta": "2026-12-15"
+    },
+    "minceturKR": {
+      "id": "S-003",
+      "fuente": "MINCETUR — Acuerdos Comerciales del Perú: ALC Perú–Corea del Sur, \"Sobre el acuerdo\"",
+      "enlace": "https://www.acuerdoscomerciales.gob.pe/en_vigencia/corea_sur/Sobre_Acuerdo.html",
+      "fechaConsulta": "2026-12-15"
+    },
+    "taric": {
+      "id": "S-004",
+      "fuente": "Comisión Europea — TARIC, medidas para 0811 90 95 90, origen Perú (fecha de simulación 15/12/2026)",
+      "enlace": "https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261215&Area=PE&Taric=0811909590&LangDescr=en",
+      "fechaConsulta": "2026-12-15"
+    },
+    "novel": {
+      "id": "S-005",
+      "fuente": "Comisión Europea — EU Novel Food status Catalogue (entrada Myrciaria dubia, actualización 21/07/2023; búsqueda de Mauritia flexuosa)",
+      "enlace": "https://ec.europa.eu/food/food-feed-portal/screen/novel-food-catalogue/search",
+      "fechaConsulta": "2026-12-15"
+    },
+    "comtrade": {
+      "id": "S-006",
+      "fuente": "UN Comtrade Database — API pública",
+      "enlace": "https://comtradeplus.un.org/",
+      "fechaConsulta": "2026-12-15"
+    }
+  },
+  "peru": {
+    "vigencia": "Arancel de Aduanas 2022 (última versión consultada; verificar modificaciones posteriores)",
+    "lineas": [
+      {
+        "codigo": "0810.90.90.00",
+        "descripcion": "Las demás frutas u otros frutos, frescos — Los demás",
+        "av": 6,
+        "fuente": "S-001",
+        "pagina": 32
+      },
+      {
+        "codigo": "0811.90.10.00",
+        "descripcion": "Frutas congeladas (08.11) — Los demás — Con adición de azúcar u otro edulcorante",
+        "av": 11,
+        "fuente": "S-001",
+        "pagina": 32
+      },
+      {
+        "codigo": "0811.90.92.00",
+        "descripcion": "Frutas congeladas (08.11) — Los demás — Camu Camu (Myrciaria dubia)",
+        "av": 11,
+        "fuente": "S-001",
+        "pagina": 32
+      },
+      {
+        "codigo": "0811.90.99.00",
+        "descripcion": "Frutas congeladas (08.11) — Los demás — Los demás",
+        "av": 11,
+        "fuente": "S-001",
+        "pagina": 32
+      },
+      {
+        "codigo": "2008.99.90.00",
+        "descripcion": "Frutas preparadas o conservadas de otro modo — Los demás — Los demás",
+        "av": 6,
+        "fuente": "S-001"
+      },
+      {
+        "codigo": "2009.89.50.00",
+        "descripcion": "Jugos de frutas — De camu camu (Myrciaria dubia)",
+        "av": 6,
+        "fuente": "S-001",
+        "pagina": 54
+      }
+    ],
+    "partida0811": "Frutas y otros frutos, sin cocer o cocidos en agua o vapor, congelados, incluso con adición de azúcar u otro edulcorante.",
+    "notaAV": "La columna A/V es el arancel de IMPORTACIÓN del Perú; no es el arancel que paga la exportación en destino."
+  },
+  "destino": {
+    "KR": {
+      "lineas": [
+        {
+          "hs6": "081190",
+          "codigo": "0811909000",
+          "descripcion": "Other (HSK, Corea del Sur)",
+          "fuente": "S-002",
+          "pagina": 43
+        }
+      ]
+    },
+    "DE": {
+      "lineas": [
+        {
+          "hs6": "081190",
+          "codigo": "0811909590",
+          "descripcion": "0811 90 95 90 — Other (TARIC, Unión Europea)",
+          "fuente": "S-004"
+        }
+      ]
+    }
+  }
+}

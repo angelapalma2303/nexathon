@@ -2,6 +2,8 @@
 import { h, icon, origen, chipEstado, chipDiagnostico, valor, barra, fechaCorta, vacio } from '../ui/dom.js';
 import { resumenRequisitos, diagnostico, TIPOS_DOCUMENTO } from '../domain/expediente.js';
 import * as store from '../state/store.js';
+import { cargarDatos } from '../state/datos.js';
+import { cita } from '../ui/dom.js';
 
 const EVENTOS = ['Creación del expediente', 'Identificación del lote', 'Procesamiento de la pulpa', 'Almacenamiento congelado', 'Registro documental', 'Auditoría', 'Detección de inconsistencias', 'Registro de versiones corregidas', 'Preparación del embarque', 'Salida de origen', 'Llegada al destino', 'Inspección aduanera', 'Recepción por el importador'];
 
@@ -26,13 +28,15 @@ export function renderLista(root) {
   );
 }
 
-export function render(root, id) {
+export async function render(root, id) {
   const x = store.expediente(id);
   if (!x) return root.append(vacio('Expediente no encontrado.', 'Puede haber sido creado en otro navegador. Los expedientes se guardan solo en este dispositivo.'));
   const empresa = store.obtener().empresas.find((e) => e.id === x.empresaId);
   const r = resumenRequisitos(x.requisitos);
   const d = diagnostico(x);
   const cumplidosEventos = new Set((x.trazabilidad || []).map((t) => t.evento));
+  const acuerdos = await cargarDatos('acuerdos').catch(() => null);
+  const ac = acuerdos?.[x.mercado.codigo];
 
   root.append(
     h('section', { class: 'cabecera' },
@@ -69,6 +73,15 @@ export function render(root, id) {
           fila('Estado', chipEstado(x.clasificacion?.estado || 'pendiente'))),
         x.clasificacion?.nota ? h('p', { class: 'muted small' }, x.clasificacion.nota) : null,
         h('h2', {}, 'Beneficios arancelarios'),
+        ac ? h('div', { class: 'beneficio' },
+          h('strong', {}, ac.acuerdo), ' ', origen('Fuente oficial'),
+          h('dl', { class: 'datos' },
+            fila('Línea de destino', h('span', { class: 'mono' }, ac.linea)),
+            fila('Arancel general / base', `${ac.arancelBase.valor} %`),
+            fila('Arancel preferencial', `${ac.preferencial.valor} %`, ac.preferencial.origen === 'Estimación' ? origen('Simulado') : null),
+            fila('Condición clave', ac.condiciones[0].texto)),
+          h('p', { class: 'small' }, cita(ac.arancelBase.fuente, acuerdos.fuentes)),
+          h('p', { class: 'small' }, h('a', { href: '#/requisitos' }, 'Ver requisitos y condiciones completas →'))) : null,
         (x.beneficios || []).map((b) => h('div', { class: 'beneficio' },
           h('strong', {}, b.acuerdo), ' ', b.origenDatos ? origen(b.origenDatos) : null,
           h('dl', { class: 'datos' }, fila('Arancel general', valor(b.arancelGeneral, ' %')), fila('Arancel preferencial', valor(b.arancelPreferencial, ' %')), fila('Verificado', b.verificado ? 'Sí' : 'No')),

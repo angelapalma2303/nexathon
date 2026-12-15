@@ -5,10 +5,18 @@ import * as dashboard from './views/dashboard.js';
 import * as expediente from './views/expediente.js';
 import * as empresa from './views/empresa.js';
 import * as datos from './views/datos.js';
+import * as mercados from './views/mercados.js';
+import * as benchmarking from './views/benchmarking.js';
+import * as clasificacion from './views/clasificacion.js';
+import * as requisitos from './views/requisitos.js';
 
 const NAV = [
   { href: '#/', etiqueta: 'Panel ejecutivo', icono: 'panel', activo: (r) => r === '' },
   { href: '#/expedientes', etiqueta: 'Expedientes', icono: 'expedientes', activo: (r) => r.startsWith('expediente') },
+  { href: '#/mercados', etiqueta: 'Mercados', icono: 'mundo', activo: (r) => r === 'mercados' },
+  { href: '#/benchmarking', etiqueta: 'Benchmarking', icono: 'panel', activo: (r) => r === 'benchmarking' },
+  { href: '#/clasificacion', etiqueta: 'Clasificación', icono: 'doc', activo: (r) => r === 'clasificacion' },
+  { href: '#/requisitos', etiqueta: 'Requisitos y TLC', icono: 'check', activo: (r) => r === 'requisitos' },
   { href: '#/empresa', etiqueta: 'Empresa', icono: 'empresa', activo: (r) => r === 'empresa' },
   { href: '#/datos', etiqueta: 'Datos y privacidad', icono: 'datos', activo: (r) => r === 'datos' },
 ];
@@ -33,17 +41,21 @@ function pintarModo() {
   modo.replaceChildren(e?.origenDatos === 'Ingresado por el usuario' ? origen('Ingresado por el usuario') : origen('Modo demostrativo'), ' ', h('span', { class: 'modo__texto' }, e?.origenDatos === 'Ingresado por el usuario' ? 'Datos de tu empresa (solo en este navegador)' : 'Caso ficticio Selva Viva Agroexport'));
 }
 
-function render(opciones = {}) {
+async function render(opciones = {}) {
   const r = ruta();
   pintarNav(r);
   pintarModo();
   main.replaceChildren();
   const [seccion, param] = r.split('/');
   try {
-    if (seccion === 'expediente' && param) expediente.render(main, param);
+    if (seccion === 'expediente' && param) await expediente.render(main, param);
     else if (seccion === 'expedientes') expediente.renderLista(main);
     else if (seccion === 'empresa') empresa.render(main, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'datos') datos.render(main, { rerender: () => render() });
+    else if (seccion === 'mercados') await mercados.render(main);
+    else if (seccion === 'benchmarking') await benchmarking.render(main);
+    else if (seccion === 'clasificacion') await clasificacion.render(main);
+    else if (seccion === 'requisitos') await requisitos.render(main);
     else dashboard.render(main);
   } catch (e) {
     console.error(e);

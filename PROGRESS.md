@@ -69,6 +69,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 ## Rama y commits relevantes
 - `main` @ `3249c24` — fusión del PR #2 (segunda iteración de la etapa 0). Antes: `17295df`, fusión del PR #1.
 - Rama de trabajo: `claude/sweet-hypatia-urrd2w`.
+- **Etapa 1:** PR https://github.com/angelapalma2303/nexathon/pull/3 hacia `main` (CI "Pruebas" en `success`; pendiente de fusión por el equipo). Commits `f27f9cf`, `853c0b7`, `6e362e5`, `6b4af5d`, `59a1b5d`, `3aeb22c`.
   - `5cd538d` — registro de la fusión del PR #1.
   - `5ac7bd2`, `ba10a9d`, `15c9f83` — segunda iteración de la etapa 0.
 - PR https://github.com/angelapalma2303/nexathon/pull/2 — **fusionado** a pedido del equipo (merge commit `3249c24`). Verificado: "Jekyll site CI" y "pages build and deployment" en `success`; Pages HTTP 200 (raíz, `ARCHITECTURE.html`, `DECISIONS.html`, `SOURCES.html`, `TESTING.html`, `DEMO.html`).

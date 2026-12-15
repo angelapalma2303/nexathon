@@ -1,6 +1,6 @@
 # ARCHITECTURE — Pasaporte Exportador IA
 
-> **Estado: PROPUESTA (2026-12-15), pendiente de aprobación del equipo.** Ninguna tecnología de este documento está aprobada hasta que `DECISIONS.md` la marque como *aprobada*. Las pruebas de viabilidad de la etapa 1 (`TESTING.md` §2) deben confirmarla antes de construir los módulos.
+> **Estado (2026-12-15): arquitectura APROBADA por el equipo** en sus decisiones centrales (D-006 frontend, D-007 intermediario, D-008 Claude API, D-009 contrato, D-010 testnet, D-011 control de escritura, D-016 publicación/CI). Los demás puntos (D-012, D-013, D-017…D-029) siguen *propuestos* en `DECISIONS.md`. Las pruebas de viabilidad de la etapa 1 (`TESTING.md` §2) la confirman antes de construir los módulos.
 
 ---
 

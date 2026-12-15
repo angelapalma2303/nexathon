@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **0 completada (segunda iteración, con las 15 decisiones del equipo)**. En espera de la aprobación de la arquitectura para iniciar la etapa 1 |
+| Etapa actual | **1 — Validación técnica temprana (en curso)**. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — sirve el **login provisional** (sin cambios) |
 | Código de producto | Ninguno todavía (por instrucción: no implementar antes de aprobar la arquitectura) |
@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| — | — | — | Ninguno. Los archivos de documentación quedan libres al cerrar esta sesión |
+| Etapa 1: pruebas de viabilidad sin credenciales (PV-01, 02, 03, 08, 09), `.nojekyll`, CI de pruebas, contrato `EvidenceRegistry` con pruebas, código del intermediario | Claude Code | `claude/sweet-hypatia-urrd2w` | `.nojekyll`, `.github/workflows/*`, `poc/`, `js/core/`, `vendor/`, `contracts/`, `worker/`, `tools/`, `tests/`, `package.json`, `TESTING.md`, `PROGRESS.md` |
 
 ## Funcionalidades implementadas
 - Ninguna funcionalidad de producto. Existe solo el login provisional (`index.html`, commit `085b1c4`), que no forma parte del producto.

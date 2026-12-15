@@ -100,6 +100,7 @@ Defectos encontrados y corregidos: DEF-06, DEF-07, DEF-08 (abajo).
 | Edición y opciones | ✅ | Precio 7 → utilidad 3 668 y etiqueta "Ingresado por el usuario"; DDP → arancel lo asume el exportador; PEN con tipo de cambio simulado |
 | Integración | ✅ | Diagnóstico guardado → KPI "Exposición económica" del panel y sección del pasaporte |
 | Regresión, 375 px, consola | ✅ | Sin desborde ni errores |
+| Verificación en GitHub Pages (PR #9, `main` @ `8129e7a`) | ✅ | "Pruebas" y "pages build and deployment" en `success`; mismos resultados del simulador y regresión de etapas 2–5 contra el sitio publicado |
 
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 

@@ -126,7 +126,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 ### Sesión 2026-12-15 (8) — Claude Code
 - Etapa: 6 (simulador financiero).
 - Hecho: dominio financiero con pruebas; supuestos rotulados; vista con escenarios, gráficos, sensibilidad y comparación; integración con panel y pasaporte.
-- Commits: `0456223` y siguientes, en `claude/sweet-hypatia-urrd2w`.
+- Commits: `0456223`, `8a813d7`, `ddb092a`; PR https://github.com/angelapalma2303/nexathon/pull/9 **fusionado** (`8129e7a`). Verificado en Pages: Actions en `success`; E2E del simulador y regresión de etapas 2–5 sin errores.
 
 ### Sesión 2026-12-15 (7) — Claude Code
 - Etapa: 5 (blockchain y QR).

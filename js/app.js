@@ -12,6 +12,7 @@ import * as requisitos from './views/requisitos.js';
 import * as auditoria from './views/auditoria.js';
 import * as trazabilidad from './views/trazabilidad.js';
 import * as finanzas from './views/finanzas.js';
+import * as diagnostico from './views/diagnostico.js';
 
 const NAV = [
   { href: '#/', etiqueta: 'Panel ejecutivo', icono: 'panel', activo: (r) => r === '' },
@@ -23,6 +24,7 @@ const NAV = [
   { href: '#/auditoria', etiqueta: 'Auditoría documental', icono: 'alerta', activo: (r) => r === 'auditoria' },
   { href: '#/trazabilidad', etiqueta: 'Blockchain y QR', icono: 'cadena', activo: (r) => r === 'trazabilidad' },
   { href: '#/finanzas', etiqueta: 'Simulador financiero', icono: 'dinero', activo: (r) => r === 'finanzas' },
+  { href: '#/diagnostico', etiqueta: 'Diagnóstico e informe', icono: 'check', activo: (r) => r.startsWith('diagnostico') },
   { href: '#/empresa', etiqueta: 'Empresa', icono: 'empresa', activo: (r) => r === 'empresa' },
   { href: '#/datos', etiqueta: 'Datos y privacidad', icono: 'datos', activo: (r) => r === 'datos' },
 ];
@@ -72,6 +74,7 @@ async function render(opciones = {}) {
     else if (seccion === 'benchmarking') await benchmarking.render(raiz);
     else if (seccion === 'clasificacion') await clasificacion.render(raiz);
     else if (seccion === 'requisitos') await requisitos.render(raiz);
+    else if (seccion === 'diagnostico') await diagnostico.render(raiz, param);
     else if (seccion === 'finanzas') await finanzas.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'trazabilidad') await trazabilidad.render(raiz, { rerender: render, mensaje: opciones.mensaje });
     else if (seccion === 'auditoria') await auditoria.render(raiz, { rerender: render, mensaje: opciones.mensaje });

@@ -1,8 +1,8 @@
-# PROJECT_BRIEF — Pasaporte Exportador IA
+# PROJECT_BRIEF — Sello Perú
 
 **Evento:** Hackathon NEXATON ADEX 2026 · **Reto 3: Aduanas y Mercados**
 **Título oficial del reto:** *Pasaporte técnico: dominando el acceso a mercados.*
-**Producto del equipo:** **Pasaporte Exportador IA** (nombre aprobado, DH-01).
+**Producto del equipo:** **Sello Perú** (nombre aprobado, DH-01).
 
 > Este documento separa **(A) los hechos y requisitos oficiales de ADEX**, que no deben alterarse, de **(B) la propuesta y el alcance aprobados por nuestro equipo**, que no deben presentarse como exigencias oficiales.
 

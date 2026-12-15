@@ -49,7 +49,7 @@ npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler deploy
 ```
 
-Tras desplegar, comprobar `GET https://<worker>.workers.dev/api/health` y registrar la URL del Worker (no es secreta) en `PROGRESS.md` para que la app la use (PV-04).
+Tras desplegar, comprobar `GET https://<worker>.workers.dev/api/health` y escribir la URL del Worker (no es secreta) en `data/config.json` → `iaWorkerUrl`. La sección Auditoría documental la detecta y usa la IA real; si no responde, vuelve al modo demostrativo rotulado (PV-04).
 
 ## Pruebas
 `npm test` en la raíz ejecuta `tests/unit/worker.test.js` con un cliente simulado (sin red ni clave): CORS, validación, límites, negativas de la IA, esquema y no filtración de detalles.

@@ -21,7 +21,7 @@ Leyenda de estado: ✅ completada · ⏳ en curso · ⬜ pendiente · ⛔ bloque
 | 1 | Validación técnica temprana (pruebas de viabilidad) | ⏳ (PV-01/02/03/09 ✅ locales; PV-04…07 esperan credenciales) | Arquitectura aprobada ✅; credenciales externas |
 | 2 | Interfaz y expediente exportador | ✅ base (2026-12-15): app sin login, M1, M5, empresa, datos | D-006 ✅, D-026/D-029 propuestas (aplicadas) |
 | 3 | Inteligencia comercial y regulación | ✅ (2026-12-15) M2, M4, M6, M3 por países · ⏳ 3b: benchmarking de empresas reales | D-013 ✅, D-017 ✅ |
-| 4 | Auditoría documental | ⬜ | Etapa 1 (IA, PDF), D-022 |
+| 4 | Auditoría documental | ✅ (2026-12-15) con modo demostrativo; IA real al completar PV-04 | Etapa 1 (PDF ✅; IA pendiente), D-022 |
 | 5 | Blockchain y Web3 | ⬜ | Etapa 1 (testnet, QR) |
 | 6 | Simulación financiera | ⬜ | Etapa 2 (expediente) |
 | 7 | Integración y publicación | ⬜ | Etapas 2–6 |

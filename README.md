@@ -26,7 +26,8 @@ Responde siete preguntas: ¿dónde exportar?, ¿cómo competir?, ¿qué requisit
 | 1 — Validación técnica temprana | ⏳ En curso: arquitectura aprobada; página de pruebas `poc/`, contrato y intermediario de IA listos; faltan las pruebas con credenciales |
 | 2 — Interfaz y expediente | ✅ Base completada: aplicación sin login, panel ejecutivo, pasaporte técnico, perfil de empresa y datos locales |
 | 3 — Inteligencia comercial y regulación | ✅ Mercados (UN Comtrade 2019–2025), clasificación arancelaria por reglas, requisitos y TLC con fuentes oficiales, benchmarking por países; empresas de referencia pendientes |
-| 4–8 | Por iniciar |
+| 4 — Auditoría documental | ✅ Carga de PDF, extracción (IA real cuando se configure el intermediario; modo demostrativo rotulado), motor de reglas, hallazgos con evidencia, versiones y comparación escenario A vs. B |
+| 5–8 | Por iniciar |
 
 La URL publicada abre directamente la aplicación, **sin inicio de sesión** (DH-13), con el caso Selva Viva Agroexport precargado. Los módulos de mercados, auditoría, blockchain y finanzas se incorporan en las etapas 3–7.
 

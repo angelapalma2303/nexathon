@@ -7,12 +7,12 @@
 | Elemento | Descripción | Etapa | Estado |
 |---|---|---|---|
 | Expediente `PEI-2026-SV-0001` | Selva Viva · pulpa congelada de camu camu · Corea del Sur (y comparación con Alemania) | 2 | Pendiente |
-| PDF escenario A | Factura, packing list, certificado (fitosanitario o sanitario según corresponda), prueba de origen ausente, informe de laboratorio insuficiente — con errores sembrados | 4 | Pendiente |
-| PDF escenario B | Mismos documentos subsanados (nuevas versiones) | 4 | Pendiente |
+| PDF escenario A | `demo/pdf/escenario-a/`: factura, packing list, certificado fitosanitario (modelo ficticio) e informe de laboratorio; prueba de origen ausente; errores sembrados | 4 | ✅ Listo |
+| PDF escenario B | `demo/pdf/escenario-b/`: documentos corregidos (v2), certificado de origen y análisis multirresiduo | 4 | ✅ Listo |
 | PDF alterado | Copia de un documento registrado con un cambio mínimo (p. ej., 1 dígito del peso) | 4–5 | Pendiente |
 | Evidencias en testnet | Versiones A y B registradas y **confirmadas** antes del pitch | 5, 8 | Pendiente |
 | QR impreso / en pantalla | Apunta a `verificar.html?id=PEI-2026-SV-0001&red=…` | 5 | Pendiente |
-| Respuestas IA precargadas | Para modo demostrativo | 4 | Pendiente |
+| Modo demostrativo de extracción | Extracción local por reglas rotulada (sin IA) cuando el intermediario no está configurado | 4 | ✅ Listo |
 | Escenarios financieros | Planificada / con errores y retención / con controles | 6 | Pendiente |
 
 Todos los documentos llevan la marca "DOCUMENTO FICTICIO — DEMOSTRACIÓN".
@@ -24,7 +24,7 @@ Todos los documentos llevan la marca "DOCUMENTO FICTICIO — DEMOSTRACIÓN".
 | 0:00–0:20 | Problema | Dashboard Selva Viva | "Carga retenida, frío que superó el valor de la mercancía, arancel que pudo ser 0 %." |
 | 0:20–0:45 | 1. Mercados y recomendación | M2 | Atractivo ≠ preparación ≠ admisibilidad; fuentes visibles |
 | 0:45–1:05 | 2. Clasificación y requisitos | M4 + M6 | Fruta fresca → preparación congelada (candidata, no vinculante); checklist y TLC |
-| 1:05–1:35 | 3–4. Auditoría con errores y riesgos | M7 | IA extrae, reglas detectan: peso, lote, origen, LMR → riesgo de retención y pérdida de preferencia |
+| 1:05–1:35 | 3–4. Auditoría con errores y riesgos | M7 | Auditoría documental → "Cargar escenario A" → "Auditar": 6 críticos (lote, peso, producto fresco, subpartida, vigencia) + origen ausente → registrar; luego escenario B → 0 hallazgos, antes/después |
 | 1:35–1:55 | 5. Exposición económica | M11 | Escenario con errores vs. con controles (simulado, con supuestos) |
 | 1:55–2:30 | 6–8. Blockchain: consulta, original y alterado | M8 | Tx confirmada en testnet → original coincide → copia alterada no coincide |
 | 2:30–2:45 | 9. QR desde otro dispositivo | Celular | Comprador verifica sin login ni wallet |

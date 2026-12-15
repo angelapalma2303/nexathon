@@ -50,6 +50,19 @@ Nota: el PDF "escaneado" se genera con una captura de Chromium; en otra máquina
 
 Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 
+**Verificación en GitHub Pages (PR #4 fusionado, `main` @ `6a05bb0`):** "Pruebas" y "pages build and deployment" en `success`; título "Pasaporte Exportador IA" sin login; misma prueba E2E completa en Chromium contra https://angelapalma2303.github.io/nexathon/ con todos los resultados idénticos a los locales, 5 rutas sin desborde a 375 px y sin errores de consola; `/poc/` sigue en HTTP 200.
+
+### Etapa 3 (2026-12-15, Claude Code) — inteligencia comercial y regulación
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Pruebas unitarias M2/M4 (`tests/unit/clasificacion-mercados.test.js`) | ✅ 10/10 (38/38 en total) | Camu camu congelado → 0811.90.92.00; todas las sugerencias existen en el Arancel verificado; aguaje → "Los demás" con advertencia; pasteurizado → 2008.99.90.00; destino KR 0811909000 / UE 0811909590; detección fresco vs. congelado; CAGR y atractivo con datos reales; Novel Food → riesgo alto; la recomendación no compensa riesgo regulatorio |
+| Verificación de datos contra fuente primaria | ✅ | Texto extraído con `pdftotext` del Arancel 2022 (págs. 32, 54) y del ALC Perú–Corea (págs. 19, 43; arts. 4.1–4.5); TARIC y catálogo Novel Food leídos con Chromium; Comtrade vía API |
+| E2E M2 Mercados | ✅ | 2 gráficos; Corea recomendada (atractivo 79 vs. 67; Alemania con riesgo alto para uso convencional); al elegir "complementos alimenticios" Alemania pasa a "Por verificar" |
+| E2E M3 Benchmarking | ✅ | Fila de Perú resaltada (Corea: puesto 4, 12,21 %, USD 22,3 M); FODA con fuentes; empresas "No disponible" |
+| E2E M4 Clasificación | ✅ | Precarga el error del caso (0810.90.90.00) → alerta crítica; candidata 0811.90.92.00 → destino 0811909000; registrar en expediente → versión 2 y nueva entrada de historial |
+| E2E M6 Requisitos y TLC | ✅ | Corea: 6 requisitos, 0 % rotulado como estimación; Alemania: 14,4 % general, 0 % preferencial, Novel Food |
+| Responsive 375 px y consola | ✅ | 4 rutas nuevas sin desborde; sin errores de consola; regresión de etapa 2 OK |
+
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
 | ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |

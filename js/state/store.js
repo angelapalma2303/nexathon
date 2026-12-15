@@ -131,3 +131,27 @@ export function importarJSON(texto) {
 export async function restablecerDemo() {
   return cargar({ forzarDemo: true });
 }
+
+/**
+ * Registra en el expediente la clasificación CANDIDATA calculada por reglas (M4). Queda como
+ * "verificación especializada": nunca se marca como acreditada automáticamente.
+ */
+export function aplicarClasificacion(expedienteId, { nacional10, hs6, destino, razones, incertidumbre }) {
+  const x = expediente(expedienteId);
+  if (!x) throw new Error('Expediente no encontrado');
+  const fecha = new Date().toISOString();
+  x.clasificacion = {
+    ...x.clasificacion,
+    hs6, nacional10, destino,
+    estado: 'verificacion_especializada',
+    origenDatos: 'Fuente oficial',
+    nota: `Candidata por reglas (incertidumbre ${incertidumbre}). ${razones[0] || ''} Requiere validación de un agente de aduanas.`,
+  };
+  const req = x.requisitos.find((r) => r.id === 'clasificacion');
+  if (req) Object.assign(req, { estado: 'verificacion_especializada', nota: `Candidata ${nacional10} (destino ${destino || 'por confirmar'}). Pendiente de validación especializada y de corregir todos los documentos.`, accion: 'Validar la subpartida con un agente de aduanas y usarla en factura, packing list y certificados.' });
+  x.version += 1;
+  x.actualizado = fecha;
+  x.historial.push({ fecha, accion: `Clasificación candidata registrada: ${nacional10}`, detalle: `Versión ${x.version}. Antes: ${x.clasificacion.declarada || 'sin clasificación'}.` });
+  persist();
+  return x;
+}

@@ -1,0 +1,178 @@
+{
+  "fuentes": {
+    "arancelPE": {
+      "id": "S-001",
+      "fuente": "SUNAT / MEF — Arancel de Aduanas 2022 (D.S. N.° 404-2021-EF, El Peruano 31/12/2021)",
+      "enlace": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf",
+      "fechaConsulta": "2026-12-15"
+    },
+    "tlcKR": {
+      "id": "S-002",
+      "fuente": "Free Trade Agreement between the Republic of Korea and the Republic of Peru (texto publicado por Korea Customs Service)",
+      "enlace": "https://www.customs.go.kr/download/ftaportalkor/_down/trty/eng.pdf",
+      "fechaConsulta": "2026-12-15"
+    },
+    "minceturKR": {
+      "id": "S-003",
+      "fuente": "MINCETUR — Acuerdos Comerciales del Perú: ALC Perú–Corea del Sur, \"Sobre el acuerdo\"",
+      "enlace": "https://www.acuerdoscomerciales.gob.pe/en_vigencia/corea_sur/Sobre_Acuerdo.html",
+      "fechaConsulta": "2026-12-15"
+    },
+    "taric": {
+      "id": "S-004",
+      "fuente": "Comisión Europea — TARIC, medidas para 0811 90 95 90, origen Perú (fecha de simulación 15/12/2026)",
+      "enlace": "https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261215&Area=PE&Taric=0811909590&LangDescr=en",
+      "fechaConsulta": "2026-12-15"
+    },
+    "novel": {
+      "id": "S-005",
+      "fuente": "Comisión Europea — EU Novel Food status Catalogue (entrada Myrciaria dubia, actualización 21/07/2023; búsqueda de Mauritia flexuosa)",
+      "enlace": "https://ec.europa.eu/food/food-feed-portal/screen/novel-food-catalogue/search",
+      "fechaConsulta": "2026-12-15"
+    },
+    "comtrade": {
+      "id": "S-006",
+      "fuente": "UN Comtrade Database — API pública",
+      "enlace": "https://comtradeplus.un.org/",
+      "fechaConsulta": "2026-12-15"
+    }
+  },
+  "competencias": [
+    {
+      "entidad": "SUNAT",
+      "rol": "Aduana peruana: clasificación arancelaria, despacho de exportación."
+    },
+    {
+      "entidad": "SENASA",
+      "rol": "Sanidad agraria: certificación fitosanitaria o sanitaria de productos agrarios de procesamiento primario, según el destino lo exija."
+    },
+    {
+      "entidad": "DIGESA",
+      "rol": "Inocuidad de alimentos industrializados (certificación sanitaria de exportación cuando corresponda)."
+    },
+    {
+      "entidad": "MINCETUR / VUCE",
+      "rol": "Administración de acuerdos comerciales y trámites de origen."
+    },
+    {
+      "entidad": "Corea del Sur: MFDS y KCS",
+      "rol": "Inocuidad de alimentos importados (MFDS) y aduanas/aranceles (KCS)."
+    },
+    {
+      "entidad": "Unión Europea / Alemania",
+      "rol": "Normativa de la UE (inocuidad, LMR, nuevos alimentos) y controles oficiales del Estado miembro."
+    }
+  ],
+  "KR": [
+    {
+      "id": "admisibilidad",
+      "categoria": "Admisibilidad",
+      "nombre": "Admisibilidad del producto en Corea",
+      "detalle": "No se identificó en esta etapa una restricción específica para pulpa congelada de camu camu o aguaje; requiere confirmación con MFDS.",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": null,
+      "autoridad": "MFDS"
+    },
+    {
+      "id": "lmr",
+      "categoria": "Sanitario",
+      "nombre": "Límites máximos de residuos (LMR)",
+      "detalle": "Verificar con MFDS el LMR aplicable por sustancia activa y producto (incluido el régimen de lista positiva de plaguicidas, si corresponde) antes del embarque. No se usa un límite genérico. Fuente oficial pendiente de registro.",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": null,
+      "autoridad": "MFDS"
+    },
+    {
+      "id": "certificado_sanitario",
+      "categoria": "Sanitario",
+      "nombre": "Certificado fitosanitario o sanitario",
+      "detalle": "El tipo de certificado depende del producto (pulpa congelada procesada) y de lo que exija el importador o la autoridad; no se asume que siempre sea fitosanitario.",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": null,
+      "autoridad": "SENASA / DIGESA"
+    },
+    {
+      "id": "prueba_origen",
+      "categoria": "Origen y TLC",
+      "nombre": "Certificado de Origen del ALC Perú–Corea",
+      "detalle": "Necesario para el 0 % preferencial; validez de un año; reclamo posterior posible dentro de un año (art. 4.5).",
+      "estadoSugerido": "pendiente",
+      "fuente": "S-002",
+      "autoridad": "Exportador / importador"
+    },
+    {
+      "id": "clasificacion",
+      "categoria": "Arancelario",
+      "nombre": "Clasificación arancelaria coherente en todos los documentos",
+      "detalle": "Perú: candidata 0811.90.92.00 (camu camu congelado); Corea: 0811909000.",
+      "estadoSugerido": "pendiente",
+      "fuente": "S-001",
+      "autoridad": "SUNAT / agente de aduanas"
+    },
+    {
+      "id": "etiquetado",
+      "categoria": "Etiquetado",
+      "nombre": "Etiquetado en coreano según normas de Corea",
+      "detalle": "Requisito por verificar con el importador y MFDS.",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": null,
+      "autoridad": "MFDS"
+    }
+  ],
+  "DE": [
+    {
+      "id": "novel_food",
+      "categoria": "Regulatorio",
+      "nombre": "Estatus de nuevo alimento (Novel Food)",
+      "detalle": "Camu camu (fruto): \"no novel\" solo en complementos alimenticios; otros usos alimentarios podrían requerir autorización según el Reglamento (UE) 2015/2283. Aguaje: no figura en el catálogo (su ausencia no determina su estatus).",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": "S-005",
+      "autoridad": "Comisión Europea / autoridad alemana"
+    },
+    {
+      "id": "lmr",
+      "categoria": "Sanitario",
+      "nombre": "Límites máximos de residuos (LMR) de la UE",
+      "detalle": "Verificar el LMR por sustancia activa y producto en la base de datos de plaguicidas de la UE (Reglamento (CE) 396/2005). No se usa un límite genérico.",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": null,
+      "autoridad": "Comisión Europea"
+    },
+    {
+      "id": "certificado_sanitario",
+      "categoria": "Sanitario",
+      "nombre": "Certificado sanitario o fitosanitario",
+      "detalle": "Depende del producto y su procesamiento; confirmar con SENASA/DIGESA y el importador.",
+      "estadoSugerido": "verificacion_especializada",
+      "fuente": null,
+      "autoridad": "SENASA / DIGESA"
+    },
+    {
+      "id": "prueba_origen",
+      "categoria": "Origen y TLC",
+      "nombre": "Prueba de origen del Acuerdo Perú–UE",
+      "detalle": "Necesaria para el 0 % preferencial (vigente desde 01-03-2013).",
+      "estadoSugerido": "pendiente",
+      "fuente": "S-004",
+      "autoridad": "Exportador"
+    },
+    {
+      "id": "clasificacion",
+      "categoria": "Arancelario",
+      "nombre": "Clasificación arancelaria coherente en todos los documentos",
+      "detalle": "Perú: candidata 0811.90.92.00 (camu camu congelado); UE: 0811 90 95 90.",
+      "estadoSugerido": "pendiente",
+      "fuente": "S-001",
+      "autoridad": "SUNAT / agente de aduanas"
+    },
+    {
+      "id": "ecologico",
+      "categoria": "Certificaciones",
+      "nombre": "Certificado de inspección ecológica (si se declara orgánico)",
+      "detalle": "Solo si el etiquetado o la documentación hacen referencia a producción ecológica (Reglamento (UE) 2018/848, medida CD808).",
+      "estadoSugerido": "no_aplica",
+      "fuente": "S-004",
+      "autoridad": "Organismo de control"
+    }
+  ]
+}

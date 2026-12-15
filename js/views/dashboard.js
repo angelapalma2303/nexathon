@@ -6,10 +6,10 @@ import * as store from '../state/store.js';
 const MODULOS = [
   ['Dashboard ejecutivo', 'Disponible (etapa 2)', true],
   ['Pasaporte técnico digital', 'Disponible (etapa 2)', true],
-  ['Inteligencia de mercados', 'Etapa 3', false],
-  ['Benchmarking competitivo', 'Etapa 3', false],
-  ['Clasificación arancelaria', 'Etapa 3', false],
-  ['Requisitos de acceso y TLC', 'Etapa 3', false],
+  ['Inteligencia de mercados', 'Disponible (etapa 3)', true],
+  ['Benchmarking competitivo', 'Disponible (etapa 3; empresas pendientes)', true],
+  ['Clasificación arancelaria', 'Disponible (etapa 3)', true],
+  ['Requisitos de acceso y TLC', 'Disponible (etapa 3)', true],
   ['Auditoría documental con IA', 'Etapa 4', false],
   ['Blockchain y verificación QR', 'Etapa 5', false],
   ['Trazabilidad', 'Etapa 5', false],
@@ -122,7 +122,7 @@ export function render(root) {
         h('ul', { class: 'lista' }, empresa.productos.map((p) => h('li', {}, p.nombreComercial, p.nombreCientifico ? h('em', { class: 'muted' }, ` (${p.nombreCientifico})`) : null))),
         h('h3', {}, 'Mercados'),
         h('ul', { class: 'lista' }, empresa.mercados.map((c) => { const m = mercado(c); return h('li', {}, `${m.pais} — ${m.ciudad} · ${m.acuerdo}`); })),
-        h('p', { class: 'muted small' }, 'Oportunidades comerciales y estadísticas con fuentes: ', h('span', { class: 'nd' }, 'No disponible'), ' — se incorporan en la etapa 3.')),
+        h('p', { class: 'small' }, h('a', { href: '#/mercados' }, 'Ver estadísticas con fuentes y recomendación de mercado →'))),
       h('section', { class: 'card' },
         h('h2', {}, icon('expedientes'), 'Actividad reciente'),
         h('ul', { class: 'actividad' }, exps.flatMap((x) => (x.historial || []).map((a) => ({ ...a, exp: x.id })))

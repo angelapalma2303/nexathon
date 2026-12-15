@@ -100,3 +100,26 @@ export const fechaCorta = (iso) => {
 export function vacio(texto, detalle) {
   return h('div', { class: 'vacio' }, h('p', { class: 'vacio__texto' }, texto), detalle ? h('p', { class: 'vacio__detalle' }, detalle) : null);
 }
+
+/** Cita de fuente oficial: etiqueta + enlace + fecha de consulta. `fuentes` = mapa de S-xxx. */
+export function cita(id, fuentes, extra) {
+  const f = Object.values(fuentes || {}).find((x) => x.id === id);
+  if (!f) return h('span', { class: 'cita cita--nd' }, 'Sin fuente registrada — requiere verificación');
+  return h('span', { class: 'cita' }, origen('Fuente oficial'), ' ', h('a', { href: f.enlace, target: '_blank', rel: 'noopener' }, f.fuente), extra ? ` (${extra})` : '', ` · consultado ${f.fechaConsulta} · ${f.id}`);
+}
+
+/** Formato de moneda compacto en USD. */
+export const usd = (v) => (v === null || v === undefined ? 'No disponible' : 'USD ' + (v >= 1e6 ? (v / 1e6).toLocaleString('es-PE', { maximumFractionDigits: 1 }) + ' M' : Math.round(v).toLocaleString('es-PE')));
+
+/** Lienzo para Chart.js (si la librería no cargó, muestra aviso). */
+export function grafico(config, alto = 260) {
+  const wrap = h('div', { class: 'grafico', style: `height:${alto}px` });
+  if (typeof globalThis.Chart !== 'function') {
+    wrap.append(h('p', { class: 'nd' }, 'Gráfico no disponible (librería no cargada).'));
+    return wrap;
+  }
+  const canvas = h('canvas', { role: 'img', 'aria-label': config.titulo || 'Gráfico' });
+  wrap.append(canvas);
+  requestAnimationFrame(() => new globalThis.Chart(canvas, { ...config, options: { responsive: true, maintainAspectRatio: false, animation: false, ...config.options } }));
+  return wrap;
+}

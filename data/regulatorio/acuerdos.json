@@ -1,0 +1,127 @@
+{
+  "fuentes": {
+    "arancelPE": {
+      "id": "S-001",
+      "fuente": "SUNAT / MEF — Arancel de Aduanas 2022 (D.S. N.° 404-2021-EF, El Peruano 31/12/2021)",
+      "enlace": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf",
+      "fechaConsulta": "2026-12-15"
+    },
+    "tlcKR": {
+      "id": "S-002",
+      "fuente": "Free Trade Agreement between the Republic of Korea and the Republic of Peru (texto publicado por Korea Customs Service)",
+      "enlace": "https://www.customs.go.kr/download/ftaportalkor/_down/trty/eng.pdf",
+      "fechaConsulta": "2026-12-15"
+    },
+    "minceturKR": {
+      "id": "S-003",
+      "fuente": "MINCETUR — Acuerdos Comerciales del Perú: ALC Perú–Corea del Sur, \"Sobre el acuerdo\"",
+      "enlace": "https://www.acuerdoscomerciales.gob.pe/en_vigencia/corea_sur/Sobre_Acuerdo.html",
+      "fechaConsulta": "2026-12-15"
+    },
+    "taric": {
+      "id": "S-004",
+      "fuente": "Comisión Europea — TARIC, medidas para 0811 90 95 90, origen Perú (fecha de simulación 15/12/2026)",
+      "enlace": "https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261215&Area=PE&Taric=0811909590&LangDescr=en",
+      "fechaConsulta": "2026-12-15"
+    },
+    "novel": {
+      "id": "S-005",
+      "fuente": "Comisión Europea — EU Novel Food status Catalogue (entrada Myrciaria dubia, actualización 21/07/2023; búsqueda de Mauritia flexuosa)",
+      "enlace": "https://ec.europa.eu/food/food-feed-portal/screen/novel-food-catalogue/search",
+      "fechaConsulta": "2026-12-15"
+    },
+    "comtrade": {
+      "id": "S-006",
+      "fuente": "UN Comtrade Database — API pública",
+      "enlace": "https://comtradeplus.un.org/",
+      "fechaConsulta": "2026-12-15"
+    }
+  },
+  "KR": {
+    "acuerdo": "Acuerdo de Libre Comercio Perú–Corea del Sur",
+    "vigencia": {
+      "fecha": "2011-08-01",
+      "fuente": "S-003"
+    },
+    "linea": "0811909000",
+    "arancelBase": {
+      "valor": 30,
+      "unidad": "%",
+      "nota": "Tasa base del cronograma de Corea (Anexo 2-B) para la línea 0811909000 \"Other\".",
+      "fuente": "S-002",
+      "pagina": 43
+    },
+    "categoria": {
+      "codigo": "5",
+      "texto": "Eliminación en cinco etapas anuales iguales desde la entrada en vigor; libre de aranceles desde el 1 de enero del año cinco (art. 2.3, Anexo 2-B).",
+      "fuente": "S-002",
+      "pagina": 19
+    },
+    "preferencial": {
+      "valor": 0,
+      "unidad": "%",
+      "origen": "Estimación",
+      "nota": "Cálculo propio a partir de la categoría \"5\" y la vigencia (2011-08-01): 0 % para mercancía originaria desde 2015. Confirmar la tasa aplicada vigente en Korea Customs Service."
+    },
+    "condiciones": [
+      {
+        "texto": "El importador solicita el trato preferencial al importar, con base en un Certificado de Origen (art. 4.1.1 y 4.1.2).",
+        "fuente": "S-002"
+      },
+      {
+        "texto": "El Certificado de Origen lo completa y firma el exportador o productor, en inglés y según el formato del Anexo 4-B (art. 4.1.3 y 4.1.4).",
+        "fuente": "S-002"
+      },
+      {
+        "texto": "Validez de un año desde su emisión; puede cubrir un embarque o varios embarques idénticos al mismo importador hasta por 12 meses (art. 4.1.5 y 4.3).",
+        "fuente": "S-002"
+      },
+      {
+        "texto": "No se exige certificado si el valor en aduana no supera USD 1 000 (art. 4.2).",
+        "fuente": "S-002"
+      },
+      {
+        "texto": "Reclamo posterior: si no se pidió la preferencia al importar, el importador puede solicitarla y pedir la devolución de los aranceles pagados en exceso dentro del año siguiente a la importación, presentando el Certificado de Origen (art. 4.5).",
+        "fuente": "S-002",
+        "relevanteCaso": true
+      },
+      {
+        "texto": "Debe cumplirse la regla de origen del producto y el transporte directo (art. 3.14).",
+        "fuente": "S-002"
+      }
+    ]
+  },
+  "DE": {
+    "acuerdo": "Acuerdo Comercial Perú–Unión Europea (Colombia, Perú y Ecuador)",
+    "vigencia": {
+      "fecha": "2013-03-01",
+      "fuente": "S-004",
+      "nota": "Fecha de inicio de la preferencia arancelaria para Perú en TARIC."
+    },
+    "linea": "0811909590",
+    "arancelBase": {
+      "valor": 14.4,
+      "unidad": "%",
+      "nota": "Derecho de terceros países (erga omnes), vigente desde 01-07-2000 (R2204/99).",
+      "fuente": "S-004"
+    },
+    "preferencial": {
+      "valor": 0,
+      "unidad": "%",
+      "origen": "Fuente oficial",
+      "nota": "Preferencia arancelaria para Perú, vigente desde 01-03-2013 (D0735/12).",
+      "fuente": "S-004"
+    },
+    "condiciones": [
+      {
+        "texto": "La preferencia exige prueba de origen conforme al protocolo de origen del Acuerdo; verificar el tipo de prueba aplicable.",
+        "fuente": "S-004",
+        "verificar": true
+      },
+      {
+        "texto": "Si el etiquetado o la documentación hacen referencia a producción ecológica, se exige certificado de inspección (C644) según el Reglamento (UE) 2018/848 (medida CD808).",
+        "fuente": "S-004"
+      }
+    ]
+  }
+}

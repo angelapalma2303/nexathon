@@ -43,11 +43,11 @@ Estados: **propuesta** · **aprobada** · **rechazada** · **reemplazada**.
 | D-010 | Testnet: Sepolia principal, Base Sepolia respaldo | aprobada |
 | D-011 | Control de escritura: MetaMask con lista de registradores; relayer opcional | aprobada |
 | D-012 | Etiquetas de origen de datos y niveles de evidencia | propuesta |
-| D-013 | Datos de mercado curados y estáticos con fuentes | propuesta |
+| D-013 | Datos de mercado curados y estáticos con fuentes | aprobada |
 | D-014 | Alcance del MVP | reemplazada por DH-01…DH-15 y `PROJECT_BRIEF.md` §B.3 |
 | D-015 | Tratamiento del login de prueba | reemplazada por DH-13 (ejecutada en la etapa 2: login retirado) |
 | D-016 | `.nojekyll` y nuevo flujo de CI de pruebas | aprobada |
-| D-017 | Librerías: pdf.js, ethers v6, Chart.js/ECharts, generador QR | propuesta |
+| D-017 | Librerías: pdf.js, ethers v6, Chart.js, generador QR | aprobada |
 | D-018 | Producto foco del guion de demo: camu camu | propuesta |
 | D-019 | Convención de idioma | propuesta |
 | D-020 | Persistencia: IndexedDB + exportación; blockchain como registro compartido | propuesta |
@@ -149,7 +149,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Descripción:** etiquetas *Fuente oficial · Ingresado por el usuario · Escenario ficticio · Simulado/estimación · Generado por IA · Modo demostrativo · No disponible*; niveles Web3 de AGENTS §8.3.
 
 ### D-013 — Datos de mercado
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** conjunto **curado y estático** (JSON) construido a partir de fuentes oficiales, con los metadatos de `SOURCES.md` por registro.
 - **Alternativas:** APIs en vivo (UN Comtrade, etc.): claves, límites, CORS y riesgo en la demo; *scraping* (frágil, posibles términos de uso).
 
@@ -166,10 +166,11 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Alternativas:** mantener Jekyll (riesgo con Liquid y carpetas `_`); despliegue por Actions (solo si se aprueba una arquitectura con compilación).
 
 ### D-017 — Librerías
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** pdf.js, ethers.js v6, Chart.js (o ECharts), generador de QR en cliente, Web Crypto API; copiadas en `vendor/` con licencias.
 - **Nota (2026-12-15):** para las pruebas de viabilidad de la etapa 1 se copiaron en `vendor/` pdf.js 4.10.38, ethers 6.17.0 y qrcode-generator 1.5.2 (ver `vendor/README.md`). Siguen sujetas a esta decisión; la librería de gráficos no se ha elegido.
-- **Alternativas:** viem; ApexCharts; jsPDF para informes.
+- **Aprobación:** gráficos con **Chart.js** (no ECharts).
+- **Alternativas:** viem; ECharts; ApexCharts; jsPDF para informes.
 
 ### D-018 — Producto foco del guion
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.

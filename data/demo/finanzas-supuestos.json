@@ -1,0 +1,41 @@
+{
+  "aviso": "Supuestos de DEMOSTRACIÓN para el simulador financiero. Los costos son SIMULADOS (estimaciones del equipo para el caso ficticio, no cotizaciones reales) y deben reemplazarse por datos de la empresa. Los aranceles se toman de data/regulatorio/acuerdos.json.",
+  "moneda": "USD",
+  "tipoCambio": { "valor": 3.75, "unidad": "PEN por USD", "origen": "Simulado", "nota": "Valor referencial; usar el tipo de cambio vigente (BCRP/SBS)." },
+  "base": {
+    "cantidadKg": { "valor": 1200, "origen": "Escenario ficticio", "nota": "Peso neto de la factura ficticia FF-0001." },
+    "precioUSDkg": { "valor": 5.5, "origen": "Escenario ficticio", "nota": "USD 6 600 / 1 200 kg en la factura ficticia (FCA Lima)." },
+    "incoterm": { "valor": "FCA", "origen": "Escenario ficticio" },
+    "costos": {
+      "produccion": { "valor": 2.4, "unidad": "USD/kg", "origen": "Simulado" },
+      "empaque": { "valor": 0.25, "unidad": "USD/kg", "origen": "Simulado" },
+      "almacenOrigen": { "valor": 120, "unidad": "USD", "origen": "Simulado" },
+      "certificaciones": { "valor": 380, "unidad": "USD", "origen": "Simulado", "nota": "Certificado sanitario/fitosanitario y análisis de laboratorio." },
+      "comision": { "valor": 3, "unidad": "% del valor", "origen": "Simulado" },
+      "otros": { "valor": 100, "unidad": "USD", "origen": "Simulado" },
+      "transporteInterno": { "valor": 450, "unidad": "USD", "origen": "Simulado" },
+      "aduanaExport": { "valor": 250, "unidad": "USD", "origen": "Simulado" },
+      "seguro": { "valor": 0.5, "unidad": "% del valor CIF", "origen": "Simulado" },
+      "aduanaImport": { "valor": 300, "unidad": "USD", "origen": "Simulado" }
+    },
+    "riesgos": {
+      "diasRetencion": { "valor": 14, "unidad": "días", "origen": "Simulado" },
+      "frioUSDkgDia": { "valor": 0.4, "unidad": "USD/kg/día", "origen": "Simulado", "nota": "Supuesto elegido para ilustrar el caso oficial: el almacenaje en frío supera el valor de la mercancía." },
+      "reprocesoUSD": { "valor": 350, "unidad": "USD", "origen": "Simulado" },
+      "mermaPct": { "valor": 5, "unidad": "% del valor", "origen": "Simulado" },
+      "extraordinariosUSD": { "valor": 300, "unidad": "USD", "origen": "Simulado" },
+      "diasRetrasoCobro": { "valor": 14, "unidad": "días", "origen": "Simulado" },
+      "responsableRetencion": { "valor": "exportador", "origen": "Simulado", "nota": "Supuesto: los errores documentales son del exportador, que asume los costos por reclamo del importador. Editable." }
+    },
+    "pago": {
+      "adelantoPct": { "valor": 30, "unidad": "%", "origen": "Simulado" },
+      "plazoDias": { "valor": 60, "unidad": "días", "origen": "Simulado" },
+      "tasaAnual": { "valor": 12, "unidad": "% anual", "origen": "Simulado" }
+    },
+    "costoSolucionUSD": { "valor": 45, "unidad": "USD por operación", "origen": "Simulado", "nota": "Precio hipotético del servicio por expediente (modelo de negocio por validar)." }
+  },
+  "mercados": {
+    "KR": { "fleteInternacional": { "valor": 4.2, "unidad": "USD/kg", "origen": "Simulado", "nota": "Aéreo Lima–Seúl (supuesto)." } },
+    "DE": { "fleteInternacional": { "valor": 3.8, "unidad": "USD/kg", "origen": "Simulado", "nota": "Aéreo Lima–Hamburgo (supuesto)." } }
+  }
+}

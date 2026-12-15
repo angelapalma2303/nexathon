@@ -112,6 +112,18 @@ export async function render(root, id) {
     ),
 
     h('section', { class: 'card' },
+      h('h2', {}, icon('dinero'), 'Diagnóstico financiero ', x.finanzas ? origen('Simulado') : null),
+      x.finanzas ? h('dl', { class: 'datos' },
+        fila('Mercado / Incoterm', `${x.finanzas.mercado} · ${x.finanzas.incoterm}`),
+        fila('Utilidad planificada', `USD ${x.finanzas.utilidadPlanificada.toLocaleString('es-PE')}`),
+        fila('Utilidad con errores y retención', `USD ${x.finanzas.utilidadErrores.toLocaleString('es-PE')}`),
+        fila('Impacto de la retención', `USD ${x.finanzas.impactoRetencion.toLocaleString('es-PE')} (valor de la mercancía: USD ${x.finanzas.valorMercancia.toLocaleString('es-PE')})`),
+        fila('Ahorro arancelario con TLC (importador)', `USD ${x.finanzas.ahorroArancelario.toLocaleString('es-PE')}`),
+        fila('Exposición evitable potencial', `USD ${x.finanzas.exposicionEvitable.toLocaleString('es-PE')}`),
+        fila('Origen', x.finanzas.origen)) : vacio('Sin diagnóstico financiero.', 'Calcúlalo en el Simulador financiero.'),
+      h('p', { class: 'small' }, h('a', { href: '#/finanzas' }, 'Abrir el simulador financiero →'))),
+
+    h('section', { class: 'card' },
       h('h2', {}, 'Trazabilidad de la operación'),
       h('ol', { class: 'linea-tiempo' }, EVENTOS.map((nombre, i) => {
         const ev = (x.trazabilidad || []).find((t) => t.evento === i + 1);

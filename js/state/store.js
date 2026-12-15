@@ -247,3 +247,13 @@ export function registrarEventoTrazabilidad(expedienteId, { evento, nombre, tipo
   x.historial.push({ fecha, accion: `Evento registrado: ${nombre}`, detalle: tipo === 'respaldado' ? 'Respaldado por evidencia en blockchain.' : 'Evento declarado (sin verificación física).' });
   persist();
 }
+
+/** Guarda el diagnóstico financiero (M11) del expediente. Los valores son simulados salvo que se indique. */
+export function guardarFinanzas(expedienteId, resumen) {
+  const x = expediente(expedienteId);
+  if (!x) throw new Error('Expediente no encontrado');
+  const fecha = new Date().toISOString();
+  x.finanzas = { fecha, ...resumen };
+  x.historial.push({ fecha, accion: 'Diagnóstico financiero guardado', detalle: `${resumen.mercado} · exposición evitable potencial USD ${resumen.exposicionEvitable.toLocaleString('es-PE')} (simulado).` });
+  persist();
+}

@@ -13,7 +13,7 @@ const MODULOS = [
   ['Auditoría documental con IA', 'Disponible (etapa 4; IA real al desplegar PV-04)', true],
   ['Blockchain y verificación QR', 'Disponible (etapa 5; testnet al desplegar PV-05)', true],
   ['Trazabilidad', 'Disponible (etapa 5)', true],
-  ['Simulador financiero', 'Etapa 6', false],
+  ['Simulador financiero', 'Disponible (etapa 6)', true],
   ['Diagnóstico preembarque', 'Etapa 7', false],
 ];
 
@@ -78,7 +78,13 @@ export function render(root) {
       kpi('check', 'Preparación exportadora', barra(preparacion, 'Preparación promedio'), 'Requisitos acreditados o no aplicables (promedio)'),
       kpi('alerta', 'Inconsistencias / riesgos críticos', String(conteoTotal.inconsistencia), 'Del checklist de requisitos', conteoTotal.inconsistencia ? 'critico' : 'ok'),
       kpi('doc', 'Documentos pendientes', String(docsPend), 'Por cargar, corregir o verificar', docsPend ? 'medio' : 'ok'),
-      kpi('dinero', 'Exposición económica', h('span', { class: 'nd' }, 'No calculada'), 'Se cuantifica con el simulador financiero (etapa 6)'),
+      (() => {
+        const conFin = exps.filter((e) => e.finanzas);
+        const total = conFin.reduce((t, e) => t + (e.finanzas.exposicionEvitable || 0), 0);
+        return conFin.length
+          ? kpi('dinero', 'Exposición económica', `USD ${Math.round(total).toLocaleString('es-PE')}`, `Exposición evitable potencial (simulada) en ${conFin.length} expediente(s)`, 'critico')
+          : kpi('dinero', 'Exposición económica', h('span', { class: 'nd' }, 'No calculada'), h('a', { href: '#/finanzas' }, 'Calcular en el simulador financiero →'));
+      })(),
       kpi('cadena', 'Evidencias en blockchain', String(evidencias), evidencias ? 'Registradas en testnet' : 'Contrato pendiente de despliegue (etapa 1, PV-05)'),
     ),
 

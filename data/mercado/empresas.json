@@ -1,0 +1,50 @@
+{
+  "fechaConsulta": "2026-12-15",
+  "alcance": "Referentes por portafolio; no se acredita competencia directa en Seúl o Hamburgo. Información comercial autodeclarada; no se verificaron certificados vigentes ni ventas.",
+  "empresas": [
+    {
+      "nombre": "Selva Industrial S.A.",
+      "pais": "Perú",
+      "tipo": "Referente industrial de pulpas",
+      "oferta": "Pulpa y concentrado de camu camu; jugos y otras pulpas tropicales.",
+      "mercados": "No disponible",
+      "certificaciones": "No verificadas de forma independiente",
+      "brecha": "Documentar especificaciones, formatos industriales y consistencia por lote.",
+      "fuente": "S-EMP-01",
+      "enlace": "https://www.b2peru.pe/directorioadex/es/company/1771/selva-industrial-sa"
+    },
+    {
+      "nombre": "Sacha Huayo S.A.C.",
+      "pais": "Perú",
+      "tipo": "Referente por coincidencia de productos",
+      "oferta": "Procesamiento de frutos amazónicos; pulpas de camu camu y aguaje.",
+      "mercados": "No disponible",
+      "certificaciones": "No verificadas de forma independiente",
+      "brecha": "Definir ficha técnica y evidencia de cadena de frío para cada pulpa.",
+      "fuente": "S-EMP-02",
+      "enlace": "https://sachahuayo.com/"
+    },
+    {
+      "nombre": "Beyond Amazon Superfoods",
+      "pais": "Perú / Estados Unidos (operaciones declaradas)",
+      "tipo": "Referente comercial B2B",
+      "oferta": "Ingredientes congelados, IQF y cubos de pulpa; portafolio de camu camu y aguaje.",
+      "mercados": "Declara hub de distribución en California; no confirma Seúl/Hamburgo.",
+      "certificaciones": "No verificadas de forma independiente",
+      "brecha": "Preparar catálogo B2B, muestras y propuesta logística por destino.",
+      "fuente": "S-EMP-03",
+      "enlace": "https://beyondamazonsuperfoods.com/es/"
+    },
+    {
+      "nombre": "Amazon Andes Export S.A.C.",
+      "pais": "Perú",
+      "tipo": "Referente de diferenciación (no pulpa congelada confirmada)",
+      "oferta": "Superalimentos nativos a granel y terminados; camu camu y aguaje.",
+      "mercados": "No disponible",
+      "certificaciones": "No verificadas de forma independiente",
+      "brecha": "Explorar segmentos de ingredientes y diferenciar formato, uso y admisibilidad.",
+      "fuente": "S-EMP-04",
+      "enlace": "https://www.b2peru.pe/directorioadex/es/company/7235/amazon-andes-export-sac/detail"
+    }
+  ]
+}

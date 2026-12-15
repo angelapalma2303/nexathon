@@ -75,6 +75,7 @@ Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 | Modo demostrativo rotulado | ✅ | Aviso "IA no configurada…"; cada extracción rotulada "Modo demostrativo — extracción local por reglas (sin IA)" |
 | Revisión de textos en 10 rutas | ✅ | Sin "null", "undefined" ni "NaN" (DEF-05 corregido) |
 | Regresión etapas 2–3, 375 px y consola | ✅ | Sin cambios de comportamiento; sin desborde; sin errores |
+| Verificación en GitHub Pages (PR #6, `main` @ `7c82edf`) | ✅ | "Pruebas" y "pages build and deployment" en `success`; mismos resultados E2E (A: 6/2/1/2; B: 0; 9 subsanadas) contra el sitio publicado; revisión de textos y regresión OK |
 
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 

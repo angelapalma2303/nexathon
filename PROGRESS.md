@@ -116,7 +116,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Etapa: 4 (auditoría documental).
 - Hecho: PDF ficticios A/B reproducibles; extracción local por reglas; motor de auditoría; cliente de IA con modo demostrativo; vista de auditoría con registro, versiones y antes/después; DEF-05 corregido.
 - Pruebas: `TESTING.md` (etapa 4).
-- Commits: `1eab144`, `2cd7c3e` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
+- Commits: `1eab144`, `2cd7c3e`, `2fa1097`; PR https://github.com/angelapalma2303/nexathon/pull/6 **fusionado** (`7c82edf`). Verificado en Pages: Actions en `success`; E2E de etapa 4 (A→B) y regresión de etapas 2–3 contra el sitio publicado, sin errores.
 
 ### Sesión 2026-12-15 (5) — Claude Code
 - Etapa: 3 (inteligencia comercial y regulación).

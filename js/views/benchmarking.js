@@ -13,7 +13,7 @@ function tablaPaises(m) {
 }
 
 export async function render(root) {
-  const [ct] = await cargarTodos('comtrade');
+  const [ct, referencias] = await cargarTodos('comtrade','empresas');
   const kr = ct.mercados.KR, de = ct.mercados.DE;
   const anio = kr.proveedoresAnio;
   const fuente = `UN Comtrade (consulta ${ct.fechaConsulta}), categoría HS 081190`;
@@ -66,7 +66,7 @@ export async function render(root) {
       h('section', { class: 'card' }, h('h2', {}, 'Segmentos de compradores potenciales ', origen('Simulado')), h('p', { class: 'muted small' }, 'Hipótesis comerciales del equipo para validar con compradores; no son datos comprobados.'),
         h('ul', { class: 'lista' }, segmentos.map(([s, d]) => h('li', {}, h('strong', {}, s), ': ', d)))),
       h('section', { class: 'card' }, h('h2', {}, 'Benchmarking empresarial'),
-        vacio('No disponible', 'Las empresas de referencia (pulpas, frutas amazónicas, superalimentos) se incorporarán solo con información pública verificable: portafolio, mercados y certificaciones comprobables. Pendiente en la etapa 3b.'),
+        h('p',{class:'small muted'},referencias.alcance), h('p',{class:'small muted'},'Consulta: '+referencias.fechaConsulta), referencias.empresas.map(e=>h('article',{class:'referente'},h('h3',{},e.nombre),h('p',{class:'small muted'},e.tipo+' · '+e.pais),h('p',{},e.oferta),h('p',{class:'small'},'Mercados: '+e.mercados+' · Certificaciones: '+e.certificaciones),h('p',{class:'small'},h('strong',{},'Acción sugerida: '),e.brecha),h('a',{href:e.enlace,target:'_blank',rel:'noopener noreferrer'},'Fuente empresarial · '+e.fuente))),
         h('p', { class: 'muted small' }, 'Las recomendaciones estratégicas con IA real se habilitan al desplegar el intermediario (PV-04).'))),
   );
 }

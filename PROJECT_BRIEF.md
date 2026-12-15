@@ -1,152 +1,104 @@
-# PROJECT_BRIEF — NEXATON ADEX 2026 · Reto 3: Aduanas y Mercados
+# PROJECT_BRIEF — Pasaporte Exportador IA
 
-**Reto asignado:** *Pasaporte técnico: dominando el acceso a mercados.*
-**Objetivo:** aplicación web innovadora, funcional y demostrable en vivo que combine inteligencia artificial, inteligencia comercial, cumplimiento aduanero y trazabilidad blockchain para facilitar la internacionalización de las mipymes exportadoras peruanas.
+**Evento:** Hackathon NEXATON ADEX 2026 · **Reto 3: Aduanas y Mercados**
+**Título oficial del reto:** *Pasaporte técnico: dominando el acceso a mercados.*
+**Producto del equipo:** **Pasaporte Exportador IA** (nombre aprobado, DH-01).
 
-> Documento de referencia del problema y de los requisitos. Las decisiones técnicas están en `DECISIONS.md` y el plan en `ROADMAP.md`.
+> Este documento separa **(A) los hechos y requisitos oficiales de ADEX**, que no deben alterarse, de **(B) la propuesta y el alcance aprobados por nuestro equipo**, que no deben presentarse como exigencias oficiales.
 
 ---
 
-## 1. Contexto empresarial (escenario ficticio)
+## A. Información oficial del reto (no modificar)
 
-| Campo | Valor |
+### A.1 Datos del caso
+| Campo | Valor oficial |
 |---|---|
-| Empresa | **Selva Viva Agroexport S.R.L.** — ficticia, representa una problemática real de las mipymes exportadoras peruanas |
-| Ubicación | Tarapoto, San Martín, Amazonía peruana |
-| Productos | Pulpa congelada de **camu camu** (*Myrciaria dubia*); pulpa congelada de **aguaje** (*Mauritia flexuosa*) |
-| Mercados objetivo | **Corea del Sur** (Seúl) y **Alemania** (Hamburgo) |
-| Situación | Tras una feria internacional recibió interés de compradores de ambos mercados. Su primer envío aéreo de prueba tuvo problemas. |
+| Empresa exportadora del caso | **Selva Viva Agroexport S.R.L.** (ficticia; representa una problemática real del sector mipyme exportador peruano) |
+| Ubicación y origen | Tarapoto, San Martín (Amazonía) |
+| Producto agroindustrial | Pulpa congelada de **camu camu** y **aguaje** |
+| Mercado de destino | **Corea del Sur (Seúl)** y **Alemania (Hamburgo)** |
 
-### Problemas ocurridos en el envío de prueba (escenario)
+### A.2 Contexto de la operación
+Tras participar en una feria internacional, la empresa recibió muestras de interés de compradores en Seúl y Hamburgo.
+Al intentar concretar el **primer envío aéreo de prueba**, el equipo administrativo clasificó erróneamente el producto bajo una **subpartida arancelaria de frutas frescas en lugar de preparaciones congeladas**.
+Además, **desconocían los límites máximos de residuos de pesticidas (LMR) exigidos por la Unión Europea** y **no tramitaron a tiempo el Certificado de Origen bajo el TLC Perú–Corea**.
 
-1. Clasificación arancelaria incorrecta: se usó una subpartida de **frutas frescas** en lugar de productos **congelados**.
-2. Inconsistencias entre **factura comercial**, **packing list** y **certificado fitosanitario**.
-3. Desconocimiento de los **límites máximos de residuos (LMR)** de plaguicidas exigidos por la Unión Europea.
-4. Falta de gestión oportuna del **certificado de origen** bajo el **TLC Perú–Corea**.
-5. Retención de mercancías en las aduanas de destino.
-6. Costos de almacenaje en frío superiores al valor de la mercancía.
-7. Pérdida potencial de una preferencia arancelaria que, **según el escenario**, pudo haber sido del 0 %.
-8. Falta de herramientas para analizar mercados y competidores internacionales.
+### A.3 Problema crítico
+La carga quedó **retenida en aduanas de destino** por **inconsistencias entre la factura comercial, el packing list y el certificado fitosanitario**, generando **costos de almacenaje en frío que superaron el valor de la mercancía** y **obligando al importador coreano a pagar un arancel completo que pudo ser del 0 %**.
 
-La empresa necesita tomar mejores decisiones comerciales y **prevenir errores antes de exportar**.
+### A.4 Desafío tecnológico oficial
+> Desarrollar una herramienta digital impulsada por IA que permita a una mipyme **validar el mejor mercado** para su producto, **sugerir la subpartida nacional**, **requisitos de acceso**, **identificación de beneficios arancelarios vigentes (TLCs)** y **verificación de documentos** (factura, packing list, certificado de origen, etc.).
 
-## 2. Desafío oficial de ADEX (componentes obligatorios)
-
-1. Evaluar el **mercado óptimo** para un producto.
-2. Sugerir la **subpartida arancelaria nacional** correspondiente.
-3. Identificar los **requisitos de acceso** al mercado internacional.
-4. Identificar **preferencias arancelarias vigentes** derivadas de tratados de libre comercio.
-5. Verificar **documentos clave de embarque** (factura comercial, packing list, certificado de origen).
-
-**Blockchain complementa estos componentes; no los sustituye.**
-
-## 3. Preguntas que la plataforma debe responder
-
-- ¿Dónde conviene exportar?
-- ¿Contra quién competimos?
-- ¿Qué oportunidades comerciales existen?
-- ¿Qué requisitos debemos cumplir?
-- ¿Qué beneficios arancelarios podemos aprovechar?
-- ¿Nuestros documentos son consistentes?
-- ¿Cómo demostramos que los documentos y registros no se alteraron después de registrarse?
-
-## 4. Funcionalidades candidatas (no aprobadas todavía)
-
-La priorización propuesta está en `ROADMAP.md` (§3).
-
-| Id | Módulo | Resumen |
-|---|---|---|
-| A | Dashboard ejecutivo | Situación exportadora, oportunidades, alertas regulatorias, documentos y preparación de embarques |
-| B | Inteligencia de mercados | Corea del Sur vs. Alemania: tamaño, importaciones, crecimiento, participación peruana, proveedores, valores unitarios, barreras, preferencias, posicionamiento, recomendación explicable por IA. Distinguir categoría arancelaria vs. producto específico |
-| C | Benchmarking competitivo | Empresas y países de referencia, portafolio, diferenciación, certificaciones verificables, ventajas/brechas, FODA, segmentación, estrategias de ingreso. Sin inventar datos empresariales |
-| D | Clasificación arancelaria inteligente | A partir de descripción, composición, procesamiento y presentación, sugerir subpartida nacional. Distinguir HS (6 dígitos), subpartida nacional peruana (10 dígitos) y clasificación del país de destino. Fuentes, justificación y aviso de validación especializada |
-| E | Pasaporte técnico digital | Expediente por operación: exportador, producto, lote, destino, clasificación, requisitos sanitarios y regulatorios, LMR, TLC, preferencias, documentos exigibles, estado de cumplimiento |
-| F | Auditoría documental con IA | Cargar o ingresar factura, packing list, certificados (fitosanitario, sanitario, origen), análisis de laboratorio. Detectar inconsistencias en pesos, lotes, cantidades, productos, fechas, códigos, origen y destino. IA para texto no estructurado; reglas deterministas para comparaciones y cálculos |
-| G | Web3 y trazabilidad | Identidad digital del expediente, hashes de documentos, detección de alteraciones, versiones, eventos, consulta por ID/QR, verificación de integridad, identidad del participante cuando sea verificable, historial cronológico, vista para compradores |
-| H | Diagnóstico de riesgo preembarque | Alertas críticas, pendientes, inconsistencias, riesgos sanitarios y arancelarios, acciones correctivas, estimación de pérdidas evitables, estado de preparación. Sin certificar ni garantizar autorización aduanera |
-
-## 5. Lineamientos de inteligencia artificial
-
-- Debe aportar valor real (no chatbot decorativo): análisis de mercados, interpretación documental, clasificación asistida, identificación de riesgos, benchmarking, recomendaciones, explicación de inconsistencias y acciones correctivas.
-- Nunca exponer claves API en el cliente, en GitHub Pages ni en el repositorio. Si hace falta, usar un intermediario de bajo costo.
-- Diferenciar claramente las **respuestas reales de IA** de los **datos precargados o simulados**.
-
-## 6. Lineamientos Web3 / blockchain
-
-- Considerar contratos inteligentes y una red de pruebas (testnet) pública, si es viable en la hackathon.
-- Sin dinero real, sin criptomoneda propia, sin exigir al jurado comprar activos digitales.
-- Documentos fuera de la cadena (*off-chain*); en la cadena (*on-chain*) solo hashes y referencias no sensibles.
-- Distinción obligatoria: registro criptográfico local / simulación / transacción real en testnet / transacción confirmada en blockchain pública (ver `AGENTS.md` §7).
-- La blockchain verifica integridad y registro de una evidencia; no garantiza autenticidad del original, competencia del emisor ni cumplimiento normativo.
-
-## 7. Experiencia de usuario
-
-Interfaz en español, profesional y moderna, comparable con una plataforma empresarial de comercio exterior; responsive; navegación intuitiva; dashboard visual; gráficos interactivos; tablas comparativas; indicadores de cumplimiento; alertas por nivel de riesgo; visualización de trazabilidad; carga de documentos; explicaciones para usuarios no técnicos. Sin botones sin función ni complejidad innecesaria. Orientada a empresarios exportadores.
-
-## 8. Arquitectura y publicación (restricciones)
-
-- Publicación preferente en GitHub Pages: https://angelapalma2303.github.io/nexathon/ (solo contenido estático).
-- Avances visibles desde el navegador, sin instalar programas en las computadoras del equipo.
-- Libertad tecnológica: no es obligatorio Python ni Streamlit.
-- Servicios externos solo si son de bajo costo y mantienen GitHub Pages como interfaz principal.
-
-## 9. Criterios oficiales de evaluación (rúbrica)
-
+### A.5 Criterios oficiales de evaluación
 | Criterio | Peso |
 |---|---|
 | Comprensión y pertinencia | 20 % |
-| Innovación y uso de inteligencia artificial | 25 % |
+| Innovación y uso de IA | 25 % |
 | Prototipo funcional | 25 % |
 | Viabilidad e impacto | 15 % |
-| Pitch y respuestas ante el jurado | 15 % |
+| Pitch y respuestas | 15 % |
 
-- Viable para una mipyme peruana: costos, facilidad de uso, escalabilidad, impacto económico.
-- Todo se desarrolla durante el evento; los integrantes humanos son autores responsables y deben poder sustentar la solución.
-- Presentación final: **máximo 3 minutos**, incluida la demo en vivo.
+Reglas: todo el código, diseño y prototipo se desarrolla durante el evento; se permite usar librerías, frameworks y APIs públicas; los integrantes humanos son responsables de comprender, validar y sustentar la propuesta; la IA actúa como asistente del equipo. Exposición total: **3 minutos**, incluida la demo en vivo.
 
-## 10. Requisitos de la demostración final
+---
 
-Desde https://angelapalma2303.github.io/nexathon/, según el alcance aprobado:
+## B. Propuesta y alcance aprobados por el equipo
 
-1. Seleccionar un producto de Selva Viva Agroexport.
-2. Comparar mercados internacionales.
-3. Evaluar oportunidades y requisitos de acceso.
-4. Detectar inconsistencias en un expediente de exportación.
-5. Corregir las inconsistencias.
-6. Registrar y verificar la integridad de una evidencia con el mecanismo Web3 implementado.
-7. Demostrar que una modificación posterior cambia la huella criptográfica.
-8. Consultar la trazabilidad del expediente.
-9. Mostrar el impacto económico potencial de prevenir los errores.
+### B.1 Propuesta de valor
+Ayudar a las mipymes exportadoras a **identificar oportunidades**, **prevenir errores antes del embarque**, **proteger su rentabilidad** y **generar confianza** entre los participantes de una operación internacional, integrando inteligencia comercial, benchmarking, IA aplicada, clasificación arancelaria, cumplimiento regulatorio, TLC, auditoría documental, trazabilidad blockchain, simulación financiera y verificación pública de evidencias.
 
-Preparar **datos ficticios claramente identificados** y una **alternativa ante fallas** de conectividad o de servicios externos.
+**Siete preguntas que responde:**
+1. ¿Dónde conviene exportar?
+2. ¿Cómo podemos competir?
+3. ¿Qué requisitos debemos cumplir?
+4. ¿Qué beneficios comerciales podemos aprovechar?
+5. ¿Nuestros documentos contienen inconsistencias?
+6. ¿Cómo verificamos que las evidencias no han sido alteradas?
+7. ¿Cuánto dinero podemos perder si no validamos la operación?
 
-## 11. Conocimiento de dominio de partida (a verificar en etapas 3–4)
+**Principio de integración:** el **expediente de exportación** es la entidad central que conecta análisis comercial, requisitos, documentos, riesgos financieros y trazabilidad blockchain. No se construyen módulos aislados.
 
-> Lo siguiente es orientación inicial para investigar; **no son datos validados**. Cada dato que llegue a la interfaz debe citar su fuente oficial y fecha de consulta.
+### B.2 Decisiones funcionales aprobadas (resumen; detalle en `DECISIONS.md`)
+DH-01 nombre · DH-02 cualquier mipyme, Selva Viva como caso demo · DH-03 Corea y Alemania (ampliable) · DH-04 camu camu y aguaje (ampliable) · DH-05 estadísticas reales y simulaciones diferenciadas · DH-06 benchmarking con empresas reales y países · DH-07 carga funcional de PDF + documentos ficticios de prueba · DH-08 IA por API real + modo demostrativo · DH-09 blockchain real en testnet + respaldo local · DH-10 trazabilidad documental y logística básica · DH-11 registro de hashes, versiones y eventos · DH-12 verificación pública por QR · DH-13 sin login en la demo · DH-14 simulador financiero completo por operación · DH-15 estilo empresarial moderno con identidad amazónica.
 
-### Clasificación arancelaria
-- El error del escenario: uso de una subpartida de fruta **fresca** (capítulo 08, partida 08.10 "las demás frutas u otros frutos, frescos").
-- Candidata a evaluar para pulpa **congelada** sin cocción o cocida en agua/vapor: **HS 0811.90** ("las demás frutas congeladas, incluso con azúcar o edulcorante"). Si la pulpa está pasteurizada o preparada de otro modo, evaluar capítulo 20 (p. ej., 2008.99) — depende del proceso real.
-- Niveles a distinguir: HS 6 dígitos (internacional, OMA) → subpartida nacional peruana 10 dígitos (Arancel de Aduanas, SUNAT) → nomenclatura de destino (Corea: HSK 10 dígitos; UE: Nomenclatura Combinada 8 dígitos / TARIC 10 dígitos).
+### B.3 Alcance funcional aprobado (12 módulos)
 
-### Acuerdos comerciales (verificar en acuerdoscomerciales.gob.pe — MINCETUR)
-- **TLC Perú–Corea** (vigente desde 2011): preferencia condicionada a la prueba de origen (certificado de origen) y a las reglas de origen del acuerdo.
-- **Acuerdo Comercial Perú–Unión Europea** (vigente desde 2013): prueba de origen según el protocolo de origen del acuerdo.
-- Las tasas preferenciales concretas por subpartida deben obtenerse de fuentes oficiales (cronogramas de desgravación, Access2Markets, KCS).
+| # | Módulo | Contenido esencial |
+|---|---|---|
+| M1 | Dashboard ejecutivo | Empresa, productos, mercados, oportunidades, preparación, riesgos críticos, documentos pendientes, inconsistencias, exposición económica, expedientes, evidencias blockchain, actividad reciente, acciones prioritarias. Selva Viva precargada; formulario simple para otra empresa sin crear cuenta |
+| M2 | Inteligencia de mercados | Corea vs. Alemania: tamaño, valor/volumen de importaciones, evolución, crecimiento, participación de Perú, proveedores, valores unitarios, tendencias, intensidad competitiva, barreras, tratados, costos logísticos estimados, segmentos, rentabilidad potencial. Cada dato con fuente, enlace, periodo, unidad, categoría arancelaria, fecha de consulta y limitaciones. Recomendación explicable con criterios y ponderaciones transparentes en **3 dimensiones separadas**: atractivo comercial · capacidad y preparación empresarial · admisibilidad y cumplimiento regulatorio |
+| M3 | Benchmarking competitivo | Internacional (países, participación, volúmenes, valores unitarios, crecimiento, posición de Perú) y empresarial (empresas reales: portafolio, mercados verificables, certificaciones comprobables, presentaciones, diferenciación, capacidades y brechas). FODA, segmentación (distribuidores, importadores, bebidas, alimentos funcionales, helados, industria) y recomendaciones por IA. Competidores directos ≠ referentes. "No disponible" cuando falte información |
+| M4 | Clasificación arancelaria inteligente | Entrada: nombre comercial y científico, composición, procesamiento, estado físico, presentación, ingredientes, azúcar, conservación, uso. Sugerencia preliminar por IA + referencias oficiales. Distinguir HS 6 dígitos / subpartida nacional 10 dígitos / nomenclatura del importador. Detectar incompatibilidades y demostrar el error del caso (fruta fresca vs. preparación congelada). Justificación, fuentes, alternativas e incertidumbre. No vinculante |
+| M5 | Pasaporte técnico digital | Expediente por operación: ID único, empresa, producto, destino, importador, lote, cantidades, pesos, conservación, clasificación, requisitos, documentación, evidencias sanitarias, beneficios arancelarios, auditoría, cumplimiento, diagnóstico financiero, versiones, referencias blockchain, QR. Se actualiza con nuevos documentos y validaciones. No es certificado oficial |
+| M6 | Requisitos de acceso y TLC | Por mercado: admisibilidad, sanitarios, fitosanitarios, certificaciones, registro de establecimientos, etiquetado, conservación, LMR (por sustancia activa, producto, categoría, procesamiento y mercado — nunca un límite genérico), microbiológicos, reglas y pruebas de origen, arancel general y preferencial, condiciones. UE: posible condición de **nuevo alimento (Novel Food)**. Corea: TLC Perú–Corea y autoridades. Competencias de SUNAT, SENASA, DIGESA y autoridades extranjeras. No asumir certificado fitosanitario obligatorio para toda pulpa congelada. El 0 % del caso debe comprobarse (clasificación, origen, fecha, condiciones) antes de presentarlo como aplicable. Checklist con estados: *Cumplimiento acreditado · Pendiente · Inconsistencia · No aplicable · Requiere verificación especializada* |
+| M7 | Auditoría documental con IA | Carga real de PDF + documentos ficticios de prueba. Factura, packing list, certificado fitosanitario o sanitario, prueba de origen, informes de laboratorio (transporte si aporta). Extraer y comparar: exportador, importador, producto, código, lote, peso neto/bruto, cantidades, unidades, origen, destino, fechas, vigencia, referencias. IA interpreta; reglas deterministas comparan. Por inconsistencia: documento, campo, valor encontrado, valor de referencia, evidencia/fragmento, gravedad, consecuencia, acción correctiva. PDF escaneado ilegible → advertencia / revisión manual. **Escenario A** (con errores) y **Escenario B** (subsanado, con historial). Distinguir inconsistencias subsanadas de requisitos aún pendientes |
+| M8 | Web3 y blockchain real | SHA-256 de PDFs y evidencias; registro de ID de expediente, hash, versión, tipo de evento, referencia a versión anterior, fecha, identidad criptográfica del participante. Contrato inteligente sencillo y auditable en testnet. Historial de versiones sin sobrescritura. Verificación: coincide / versión anterior / no coincide / sin registro, consultando la red. Mostrar tx, red, contrato, bloque, confirmación y enlace al explorador. Respaldo local identificado |
+| M9 | Trazabilidad documental y logística | Línea de tiempo de 13 eventos (creación → recepción por importador). Eventos manuales o de prueba; distinguir declarados, simulados y respaldados por evidencia. Sin IoT/GPS ficticio |
+| M10 | Verificación pública por QR | URL pública sin login ni wallet, funcional desde otro dispositivo, sin depender del `localStorage` de quien la generó. Solo datos no confidenciales. Verificar un archivo contra la evidencia registrada. Lectura pública separada de la escritura |
+| M11 | Simulador financiero | Ingresos y costos, condiciones comerciales y tributarias (Incoterm, moneda, tipo de cambio, aranceles, valor en aduana, reparto exportador/importador, pagos), riesgos (retención, frío, pérdida de preferencia, reprocesos, mermas, deterioro, extraordinarios, retraso de cobro), resultados (ingresos, costo total y unitario, utilidad, margen, equilibrio, capital de trabajo, flujo de caja, ahorro arancelario, exposición de cada parte, impacto de retención, ROI de la solución). 3 escenarios (planificada / con errores y retención / con controles), sensibilidad, Corea vs. Alemania. Sin duplicar gastos ni asignar todos los aranceles al exportador. No es un ERP |
+| M12 | Diagnóstico preembarque | Consolida todos los módulos. Estados: *Bloqueado por inconsistencias críticas · Pendiente de verificaciones · Sin inconsistencias detectadas dentro del alcance evaluado*. Nunca "autorizado". Informe descargable o imprimible |
 
-### Requisitos sanitarios y regulatorios (a investigar)
-- **UE:** LMR de plaguicidas (Reglamento (CE) n.º 396/2005 y base de datos de la UE); controles oficiales (Reglamento (UE) 2017/625); contaminantes (Reglamento (UE) 2023/915); **estatus Novel Food** de camu camu y aguaje (Reglamento (UE) 2015/2283 y Catálogo Novel Food) — **riesgo regulatorio potencialmente crítico, verificar**.
-- **Corea del Sur:** MFDS (Ministerio de Seguridad de Alimentos y Medicamentos), registro/inspección de alimentos importados, sistema de lista positiva de plaguicidas (PLS).
-- **Perú (origen):** SENASA y/o DIGESA según el tipo de producto y su procesamiento; VUCE para certificados.
+### B.4 IA real (DH-08)
+Usos principales: extracción documental, interpretación de características del producto, explicación de clasificaciones, análisis de oportunidades, recomendaciones de benchmarking, explicación de inconsistencias, estrategias y acciones correctivas. Contexto basado en datos estructurados y fuentes verificables; validación de resultados antes de incorporarlos; documentos tratados como datos no confiables; claves fuera del repositorio vía intermediario con control de consumo; **modo demostrativo** sin llamadas externas, rotulado.
 
-### Fuentes oficiales o reconocidas candidatas
-SUNAT (Arancel de Aduanas, estadísticas), MINCETUR (acuerdos comerciales), PROMPERÚ / SIICEX, ADEX Data Trade, SENASA, DIGESA, VUCE; ITC Trade Map y Market Access Map; UN Comtrade; Comisión Europea — Access2Markets, base de datos de LMR, TARIC, Eurostat; Corea — KCS (aduanas), MFDS, KITA. Verificar condiciones de uso y si requieren registro o clave.
+### B.5 Experiencia de usuario (DH-15)
+Empresarial moderno con identidad amazónica (verdes amazónicos, verde oscuro, esmeralda, blanco, tierras, dorado moderado). Paleta exacta y tipografía definidas por accesibilidad y consistencia. Navegación lateral, dashboard, gráficos interactivos, comparativas, matrices de benchmarking, indicadores financieros, carga de documentos, inconsistencias, línea de tiempo, versiones, identificadores blockchain, QR, responsive, en español. Sin exceso de texto, animaciones innecesarias ni aspecto de plantilla genérica. Sin botones sin función. La página inicial abre directamente la demo, sin login.
 
-## 12. Glosario breve
+### B.6 Demostración en vivo (operación ficticia de Selva Viva)
+1. Comparación de mercados y recomendación. 2. Clasificación arancelaria y requisitos. 3. Auditoría de documentos con errores. 4. Riesgos de retención y pérdida de beneficios. 5. Exposición económica. 6. Registro o consulta de evidencia blockchain. 7. Verificación de documento original. 8. Detección de copia alterada. 9. Consulta de QR desde otro dispositivo. 10. Diagnóstico del expediente subsanado.
+Evidencia **preconfirmada** en testnet antes del pitch; si se hace una transacción en vivo, mostrar su estado real. Guion detallado en `DEMO.md`.
 
-- **HS / SA:** Sistema Armonizado de designación y codificación de mercancías (6 dígitos, OMA).
-- **Subpartida nacional:** código de 10 dígitos del Arancel de Aduanas del Perú.
-- **LMR:** límite máximo de residuos de plaguicidas en alimentos.
-- **TLC:** tratado de libre comercio. **Preferencia arancelaria:** arancel reducido o 0 % aplicable si se cumplen reglas de origen y se presenta la prueba de origen.
-- **Hash (huella criptográfica):** resumen único de un archivo; cualquier cambio en el archivo produce un hash distinto.
-- **Testnet:** red blockchain pública de pruebas, sin valor económico.
+### B.7 Presentación (5 diapositivas)
+1. El problema · 2. Nuestra solución · 3. Innovación tecnológica (IA interpreta, reglas validan, blockchain verifica) · 4. Demostración funcional · 5. Impacto y viabilidad. Respuestas preparadas para el jurado en `DEMO.md`.
+
+---
+
+## C. Conocimiento de dominio inicial (hipótesis a verificar — no son datos validados)
+
+> Sirve para orientar la investigación de la etapa 3. Ningún punto se mostrará en la interfaz sin fuente registrada en `SOURCES.md`.
+
+- **Clasificación:** el error del caso es usar una subpartida de fruta fresca (capítulo 08, partida 08.10). Candidatas para la pulpa congelada: **0811.90** (frutas sin cocer o cocidas en agua o vapor, congeladas, incluso con azúcar) o, si la pulpa está cocida/pasteurizada o preparada de otro modo, partidas del **capítulo 20** (p. ej., 2008.99). La elección depende del proceso real → incertidumbre explícita. Subpartida nacional de 10 dígitos: Arancel de Aduanas vigente (SUNAT). Destino: HSK de Corea (10 dígitos); NC/TARIC de la UE (8/10 dígitos).
+- **Acuerdos:** TLC Perú–Corea (vigente desde 2011) y Acuerdo Comercial Perú–UE (vigente desde 2013). Tasas preferenciales, reglas y pruebas de origen a confirmar por subpartida.
+- **UE:** LMR — Reglamento (CE) 396/2005 y base de datos de plaguicidas de la UE; controles oficiales — Reglamento (UE) 2017/625; contaminantes — Reglamento (UE) 2023/915; **Novel Food** — Reglamento (UE) 2015/2283 y Catálogo de nuevos alimentos (riesgo potencialmente crítico para camu camu/aguaje según uso; verificar).
+- **Corea:** MFDS (seguridad alimentaria de importados), sistema de lista positiva de plaguicidas (PLS), KCS (aduanas).
+- **Perú:** SUNAT (aduanas), SENASA (sanidad agraria, productos de procesamiento primario), DIGESA (alimentos industrializados), VUCE, MINCETUR (acuerdos y origen). El tipo de certificado sanitario/fitosanitario depende del producto y del destino.

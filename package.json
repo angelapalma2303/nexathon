@@ -4,7 +4,7 @@
   "description": "Pasaporte Exportador IA — NEXATON ADEX 2026, Reto 3. Herramientas de desarrollo y pruebas (la app publicada no requiere compilación).",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
     "compile:contracts": "node tools/compile-contracts.mjs",
     "test:contracts": "node tools/compile-contracts.mjs && hardhat test",
     "gen:poc": "node tools/generate-poc-pdfs.mjs"

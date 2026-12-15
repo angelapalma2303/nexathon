@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte Exportador IA · Validación técnica (etapa 1)</title>
+<link rel="stylesheet" href="poc.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="brand">PASAPORTE EXPORTADOR IA</p>
+    <h1>Validación técnica — etapa 1</h1>
+    <p class="muted">Pruebas de viabilidad de la arquitectura aprobada. <strong>No es la aplicación final</strong>. Todos los documentos son <strong>ficticios</strong>.</p>
+  </div>
+  <span id="net-status" class="pill">Comprobando conexión…</span>
+</header>
+
+<main>
+  <section class="card" id="pv01">
+    <h2><span class="tag">PV-01</span> Publicación estática en GitHub Pages</h2>
+    <p class="muted">Comprueba que Pages sirve módulos JavaScript, librerías locales y archivos JSON.</p>
+    <ul id="pv01-list" class="checks"></ul>
+  </section>
+
+  <section class="card" id="pv03">
+    <h2><span class="tag">PV-03</span> Huella criptográfica SHA-256 (real, en este dispositivo)</h2>
+    <p class="muted">Se compara con el manifiesto de prueba del repositorio. <span class="badge local">Comparación local — no es una verificación blockchain</span></p>
+    <button id="pv03-run" type="button">Calcular huellas de los documentos de prueba</button>
+    <div class="table-wrap"><table id="pv03-table" hidden>
+      <thead><tr><th>Documento</th><th>SHA-256 calculado</th><th>Resultado</th></tr></thead><tbody></tbody>
+    </table></div>
+    <label class="file">Verificar un archivo propio o descargado
+      <input id="pv03-file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <p id="pv03-file-result" class="result" role="status" aria-live="polite"></p>
+    <p class="muted small">Descargar documentos de prueba:
+      <a href="../demo/pdf/poc/factura-ficticia.pdf" download>factura original</a> ·
+      <a href="../demo/pdf/poc/factura-ficticia-alterada.pdf" download>copia alterada</a> ·
+      <a href="../demo/pdf/poc/escaneado-ficticio.pdf" download>escaneado</a></p>
+  </section>
+
+  <section class="card" id="pv02">
+    <h2><span class="tag">PV-02</span> Lectura de PDF en el navegador (pdf.js)</h2>
+    <p class="muted">El archivo no se envía a ningún servidor. Si no hay capa de texto, se advierte que requiere revisión manual o lectura visual por IA.</p>
+    <div class="row">
+      <button type="button" data-pdf="factura-ficticia.pdf">Leer factura digital</button>
+      <button type="button" data-pdf="escaneado-ficticio.pdf">Leer documento escaneado</button>
+      <label class="file inline">o cargar un PDF <input id="pv02-file" type="file" accept="application/pdf,.pdf"></label>
+    </div>
+    <div id="pv02-out" class="result-box" hidden>
+      <p id="pv02-summary" class="result"></p>
+      <pre id="pv02-text"></pre>
+    </div>
+  </section>
+
+  <section class="card" id="pv09">
+    <h2><span class="tag">PV-09</span> Conexión pública con las testnets (sin wallet ni claves)</h2>
+    <p class="muted">Consulta el número de bloque en RPC públicos de Ethereum Sepolia (principal) y Base Sepolia (respaldo).</p>
+    <button id="pv09-run" type="button">Probar RPC públicos</button>
+    <div class="table-wrap"><table id="pv09-table" hidden>
+      <thead><tr><th>Red</th><th>RPC</th><th>Resultado</th><th>Bloque</th><th>Tiempo</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="pv07">
+    <h2><span class="tag">PV-07</span> Preparación: abrir desde otro dispositivo</h2>
+    <p class="muted">Escanea este QR con un celular (de preferencia con datos móviles) y ejecuta PV-03 y PV-09 allí. La verificación contra blockchain se completará al desplegar el contrato (PV-05/PV-06).</p>
+    <div class="qr-row">
+      <div id="pv07-qr" class="qr" aria-label="Código QR de esta página"></div>
+      <p id="pv07-url" class="mono small"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="muted small">
+  Documentos y empresa ficticios (caso NEXATON ADEX 2026). Librerías: pdf.js (Apache-2.0), ethers.js (MIT), qrcode-generator (MIT).
+  <a href="https://github.com/angelapalma2303/nexathon">Repositorio</a>
+</footer>
+
+<script src="../vendor/qrcode/qrcode.js"></script>
+<script type="module" src="poc.js"></script>
+<noscript>Activa JavaScript para ejecutar las pruebas.</noscript>
+</body>
+</html>

@@ -98,7 +98,7 @@ export function calcularEscenario(s, escenario) {
     costoFinanciero = saldo * ((Number(s.pago?.tasaAnual) || 0) / 100) * (diasRetraso / 365);
     lineas.push({ id: 'financiero', nombre: `Costo financiero por retraso de cobro (${diasRetraso} días)`, importe: r2(costoFinanciero), responsable: 'exportador', riesgo: true });
   }
-  if (escenario === 'controles') lineas.push({ id: 'solucion', nombre: 'Validación preventiva (Pasaporte Exportador IA)', importe: r2(Number(s.costoSolucionUSD) || 0), responsable: 'exportador' });
+  if (escenario === 'controles') lineas.push({ id: 'solucion', nombre: 'Validación preventiva (Sello Perú)', importe: r2(Number(s.costoSolucionUSD) || 0), responsable: 'exportador' });
 
   const suma = (resp) => lineas.filter((l) => l.responsable === resp).reduce((t, l) => t + l.importe, 0);
   const costoExportador = suma('exportador');

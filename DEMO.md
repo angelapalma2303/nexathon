@@ -43,7 +43,7 @@ Todos los documentos llevan la marca "DOCUMENTO FICTICIO — DEMOSTRACIÓN".
 
 ## 4. Presentación de 5 diapositivas (estructura)
 1. **El problema:** Selva Viva Agroexport, errores aduaneros, pérdida económica y falta de preparación (hechos oficiales del reto).
-2. **Nuestra solución:** Pasaporte Exportador IA — inteligencia comercial, benchmarking y cumplimiento aduanero alrededor del expediente.
+2. **Nuestra solución:** Sello Perú — inteligencia comercial, benchmarking y cumplimiento aduanero alrededor del expediente.
 3. **Innovación tecnológica:** IA para interpretar, reglas para validar, blockchain para verificar evidencias.
 4. **Demostración funcional:** operación realista, auditoría, simulación financiera y verificación blockchain.
 5. **Impacto y viabilidad:** rentabilidad, reducción potencial de riesgos (estimada), costos de implementación y escalabilidad hacia otras mipymes.

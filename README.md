@@ -1,4 +1,8 @@
-# Pasaporte Exportador IA
+# Sello Perú
+
+**Calidad de nuestra tierra** · Pasaporte digital inteligente para exportadores.
+
+Marca del prototipo, no certificación oficial del Estado.
 
 Proyecto del equipo para la **Hackathon NEXATON ADEX 2026 — Reto 3: Aduanas y Mercados** (*"Pasaporte técnico: dominando el acceso a mercados"*).
 

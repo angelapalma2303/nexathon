@@ -42,7 +42,7 @@ export async function render(root) {
 
     h('article', { class: 'informe' },
       h('header', { class: 'informe__cab' },
-        h('div', {}, h('p', { class: 'sobretitulo' }, 'Pasaporte Exportador IA · Informe de diagnóstico preembarque'), h('h1', { class: 'mono-titulo' }, x.publicId),
+        h('div', {}, h('p', { class: 'sobretitulo' }, 'Sello Perú · Informe de diagnóstico preembarque'), h('h1', { class: 'mono-titulo' }, x.publicId),
           h('p', { class: 'muted' }, `${empresa.razonSocial} · ${x.producto.nombreComercial} → ${x.mercado.pais} (${x.mercado.ciudad})`), h('p', { class: 'small muted' }, `Generado: ${fechaInforme} · Versión del expediente ${x.version} · `, origen(x.origenDatos))),
         h('div', { class: `estado-global estado-global--${d.estado.clave}` }, h('span', { class: 'small' }, 'Estado'), h('strong', {}, d.estado.texto), barra(d.preparacion, 'Preparación'))),
       h('p', { class: 'aviso' }, icon('alerta'), d.aviso),
@@ -88,6 +88,6 @@ export async function render(root) {
       seccion('8. Acciones correctivas priorizadas',
         h('ol', { class: 'acciones' }, d.acciones.map((ac) => h('li', { class: `accion accion--${ac.nivel}` }, ac.texto, h('span', { class: 'muted small' }, ` (${ac.origen})`))))),
 
-      h('footer', { class: 'informe__pie small muted' }, 'Pasaporte Exportador IA — prototipo NEXATON ADEX 2026. Empresa y documentos del caso: ficticios. Este informe no reemplaza la validación de SUNAT, SENASA, DIGESA, las autoridades del país de destino ni de un agente de aduanas.')),
+      h('footer', { class: 'informe__pie small muted' }, 'Sello Perú — prototipo NEXATON ADEX 2026. Empresa y documentos del caso: ficticios. Este informe no reemplaza la validación de SUNAT, SENASA, DIGESA, las autoridades del país de destino ni de un agente de aduanas.')),
   );
 }

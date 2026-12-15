@@ -28,8 +28,8 @@ Si algo no está escrito en estos archivos, **no se considera acordado**. No dep
 | Repositorio | `angelapalma2303/nexathon` — https://github.com/angelapalma2303/nexathon |
 | Rama principal | `main` — siempre estable y demostrable |
 | Publicación | GitHub Pages — https://angelapalma2303.github.io/nexathon/ |
-| Modo de Pages (observado 2026-12-15) | Despliegue clásico desde `main`, raíz `/`, procesado por Jekyll (flujo automático "pages build and deployment") |
-| CI | `.github/workflows/jekyll-docker.yml` (solo compila con Jekyll; no despliega). Cambios previstos en D-016 |
+| Modo de Pages | Despliegue clásico desde `main`, raíz `/`, **sin Jekyll** (`.nojekyll`); flujo automático "pages build and deployment" |
+| CI | `.github/workflows/pruebas.yml` (pruebas automáticas; reemplazó a `jekyll-docker.yml` por D-016) |
 
 GitHub Pages **solo sirve archivos estáticos**: no ejecuta servidores, no guarda secretos y todo lo publicado (código, JSON, `.md`) es **público**.
 
@@ -127,10 +127,10 @@ Después del push a `main`:
 - Para QR y blockchain: verificar desde **otro dispositivo** (celular) cuando corresponda.
 - Registrar evidencia en `TESTING.md` y `PROGRESS.md`.
 
-### Particularidades de Jekyll (mientras no se apruebe D-016)
-- Archivos y carpetas que empiezan con `_` o `.` no se publican.
-- Los `.md` se publican como páginas HTML.
-- La sintaxis Liquid (dobles llaves o llave-porcentaje) puede romper la compilación; evítala.
+### Publicación sin Jekyll (D-016, aprobada)
+- Desde la etapa 1 existe `.nojekyll`: Pages sirve los archivos **tal cual** (los `.md` se ven como texto, no como HTML; las carpetas con `_` sí se publican).
+- La CI es `.github/workflows/pruebas.yml` (pruebas unitarias, contrato, artefacto actualizado y búsqueda de secretos). Debe quedar en `success` antes de fusionar.
+- Pruebas locales: `npm ci && npm test && npm run test:contracts` (Node 22).
 
 ## 10. Restricciones de la hackathon
 

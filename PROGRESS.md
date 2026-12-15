@@ -7,19 +7,28 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **1 — Validación técnica temprana (en curso)**. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016) |
+| Etapa actual | **1 — Validación técnica temprana (en curso)**. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
-| Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — sirve el **login provisional** (sin cambios) |
-| Código de producto | Ninguno todavía (por instrucción: no implementar antes de aprobar la arquitectura) |
+| Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — sirve el **login provisional** (sin cambios; se reemplaza en la etapa 2). Página de pruebas: `/poc/` (visible tras fusionar en `main`) |
+| Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
 
 ## Tareas en curso
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| Etapa 1: pruebas de viabilidad sin credenciales (PV-01, 02, 03, 08, 09), `.nojekyll`, CI de pruebas, contrato `EvidenceRegistry` con pruebas, código del intermediario | Claude Code | `claude/sweet-hypatia-urrd2w` | `.nojekyll`, `.github/workflows/*`, `poc/`, `js/core/`, `vendor/`, `contracts/`, `worker/`, `tools/`, `tests/`, `package.json`, `TESTING.md`, `PROGRESS.md` |
+| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
 
-## Funcionalidades implementadas
-- Ninguna funcionalidad de producto. Existe solo el login provisional (`index.html`, commit `085b1c4`), que no forma parte del producto.
+## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
+- **Hash SHA-256 real** en el navegador (`js/core/hash.js`).
+- **Lectura de PDF** con pdf.js y detección de escaneados (`js/core/pdf.js`).
+- **Sondeo de RPC públicos** de Sepolia y Base Sepolia sin wallet (`js/core/rpc.js`, `js/core/networks.js`).
+- **Generación de QR** (`js/core/qr.js`).
+- **Página de validación** `poc/` (PV-01, PV-02, PV-03, PV-09 y QR para PV-07).
+- **Contrato `EvidenceRegistry`** con 10 pruebas (`contracts/`), aún **no desplegado**.
+- **Intermediario de IA** (Cloudflare Worker, Claude API) con 11 pruebas (`worker/`), aún **no desplegado**.
+- **PDF ficticios** reproducibles y manifiesto de hashes (`demo/pdf/poc/`, `data/poc-manifest.json`).
+- **CI de pruebas** (`.github/workflows/pruebas.yml`) y publicación sin Jekyll (`.nojekyll`).
+- El login provisional (`index.html`) sigue sin cambios.
 
 ## Archivos de la etapa 0
 
@@ -45,16 +54,17 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Ninguno en el código. La API de configuración de Pages no es accesible desde la sesión de Claude Code (limitación del entorno, no del repositorio).
 
 ## Bloqueos
-1. **Aprobación de la arquitectura y decisiones técnicas** D-006…D-013 y D-016…D-029 (equipo humano).
+1. **Decisiones técnicas aún propuestas:** D-012, D-013, D-017…D-029 (D-024 define cómo se despliega el Worker).
 2. **Credenciales externas** (acción humana, nunca por chat ni en el repositorio): cuenta y clave del proveedor de IA (como secreto del intermediario, con tope de gasto); cuenta de Cloudflare; wallet de testnet exclusiva con fondos de *faucet*.
 3. Confirmar duración y hora de entrega de la hackathon, y responsables humanos de cuentas, wallet y presentación.
 
 ## Próxima tarea concreta
-**Etapa 1 — Validación técnica temprana**, una vez aprobada la arquitectura:
-1. El equipo aprueba o ajusta D-006 (frontend), D-007 (intermediario), D-008 (proveedor/modelo/presupuesto IA), D-009/D-010/D-011 (contrato, testnet, escritura) y D-016 (publicación/CI) en `DECISIONS.md`.
-2. El agente ejecuta PV-01, PV-02, PV-03, PV-08 y PV-09 (no requieren credenciales) y prepara el código del contrato con pruebas (`contracts/`) y del Worker (`worker/`).
-3. Un integrante configura las credenciales; luego se ejecutan PV-04…PV-07 con su apoyo.
-4. Resultados en `TESTING.md`; ajustes de arquitectura en `DECISIONS.md`.
+**Completar la etapa 1** (requiere acciones humanas; ningún secreto pasa por el chat ni el repositorio):
+1. **Fusionar el PR de la etapa 1** en `main` y verificar `/poc/` en Pages (PV-01 en Pages; PV-09 desde Pages).
+2. **PV-05/PV-06 (humano + agente):** un integrante sigue `contracts/README.md` (MetaMask, *faucet*, Remix, verificación) y registra en `PROGRESS.md` la **dirección del contrato** y el **hash de la transacción** (datos públicos). El agente los pone en `js/core/networks.js`, agrega lectura del contrato con ethers en `poc/` y registra la evidencia de prueba.
+3. **PV-04 (humano + agente):** el equipo decide D-024; un integrante crea cuentas de Anthropic (con tope de gasto) y Cloudflare, configura `ANTHROPIC_API_KEY` como secreto del Worker y despliega (`worker/README.md`). Registra la **URL del Worker** (pública). El agente conecta `poc/` al Worker y prueba la extracción de `factura-ficticia.pdf`.
+4. **PV-07 (humano):** escanear el QR de `/poc/` con un celular en datos móviles y verificar factura original vs. alterada.
+5. Si alguna credencial no llega a tiempo: iniciar la **etapa 2** (interfaz y expediente, reemplazo del login) en paralelo, sin depender de PV-04…PV-07.
 
 ## Rama y commits relevantes
 - `main` @ `3249c24` — fusión del PR #2 (segunda iteración de la etapa 0). Antes: `17295df`, fusión del PR #1.
@@ -72,6 +82,13 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Hecho: diagnóstico; archivos de continuidad iniciales; propuestas D-005…D-019.
 - Commits: `b9b753c`, `19ab349`; PR https://github.com/angelapalma2303/nexathon/pull/1 fusionado (`17295df`); `5cd538d`.
 - Verificación: Actions `success`; Pages HTTP 200 (login y páginas de documentación).
+
+### Sesión 2026-12-15 (3) — Claude Code
+- Etapa: 1 (validación técnica temprana), tras la aprobación de la arquitectura.
+- Hecho: aprobación registrada (D-006…D-011, D-016); `vendor/` (pdf.js, ethers, qrcode); núcleo `js/core/`; PDF ficticios reproducibles; página `poc/`; contrato `EvidenceRegistry` + pruebas; intermediario de IA + pruebas; `.nojekyll` y CI `pruebas.yml`; guías `contracts/README.md` y `worker/README.md`; entorno del agente con acceso a los RPC públicos para PV-09.
+- Pruebas: `TESTING.md` §1 (etapa 1).
+- Commits: `f27f9cf`, `853c0b7`, `6e362e5`, `6b4af5d`, `59a1b5d` y el de documentación de cierre, en `claude/sweet-hypatia-urrd2w`; PR: ver "Rama y commits relevantes".
+- Próxima tarea concreta: ver arriba.
 
 ### Sesión 2026-12-15 (2) — Claude Code
 - Etapa: 0 (segunda iteración, con las 15 decisiones aprobadas por el equipo).

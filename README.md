@@ -23,7 +23,7 @@ Responde siete preguntas: ¿dónde exportar?, ¿cómo competir?, ¿qué requisit
 | Etapa | Estado |
 |---|---|
 | 0 — Inicialización y continuidad | ✅ Completada (2026-12-15) |
-| 1 — Validación técnica temprana | ⏳ En espera de aprobación de la arquitectura |
+| 1 — Validación técnica temprana | ⏳ En curso: arquitectura aprobada; página de pruebas `poc/`, contrato y intermediario de IA listos; faltan las pruebas con credenciales |
 | 2–8 | Por iniciar |
 
 Actualmente la URL publicada muestra un **login provisional** que solo sirve para verificar la publicación; no es parte del producto. Por decisión del equipo la demo **no tendrá inicio de sesión** y el login se reemplazará al aprobarse la arquitectura.
@@ -31,17 +31,19 @@ Actualmente la URL publicada muestra un **login provisional** que solo sirve par
 ## Instrucciones de ejecución
 
 - **Usuarios y jurado:** abrir https://angelapalma2303.github.io/nexathon/ en cualquier navegador. No requiere instalación ni cuenta.
-- **Desarrollo:** abrir `index.html` o servir la carpeta con cualquier servidor estático. Las instrucciones para agentes están en [`AGENTS.md`](AGENTS.md).
+- **Validación técnica (etapa 1):** https://angelapalma2303.github.io/nexathon/poc/ (tras fusionar en `main`).
+- **Desarrollo:** servir la carpeta con cualquier servidor estático (p. ej., `python3 -m http.server`). Pruebas: `npm ci && npm test && npm run test:contracts` (Node 22). Instrucciones para agentes en [`AGENTS.md`](AGENTS.md); despliegue del contrato en [`contracts/README.md`](contracts/README.md); intermediario de IA en [`worker/README.md`](worker/README.md).
 
 ## Tecnologías
 
 | Componente | Estado |
 |---|---|
 | GitHub (repositorio) y GitHub Pages (publicación) | Aprobado |
-| Frontend estático sin compilación, pdf.js, ethers.js, Web Crypto, QR | Propuesto |
-| Intermediario serverless (Cloudflare Worker) para IA | Propuesto |
-| IA por API real (proveedor propuesto: Claude API) + modo demostrativo | API real aprobada; proveedor propuesto |
-| Contrato `EvidenceRegistry` en testnet EVM (Sepolia / Base Sepolia) + respaldo local | Testnet real aprobada; red y contrato propuestos |
+| Frontend estático sin compilación (D-006) | Aprobado |
+| pdf.js, ethers.js, Web Crypto, generador QR (D-017) | Propuesto; usados en las pruebas de viabilidad |
+| Intermediario serverless (Cloudflare Worker) para IA (D-007) | Aprobado; código en `worker/` |
+| IA por API real: Claude API (D-008) + modo demostrativo | Aprobado |
+| Contrato `EvidenceRegistry` en Sepolia / Base Sepolia + respaldo local (D-009, D-010, D-011) | Aprobado; código y pruebas en `contracts/` |
 
 Detalle en [`ARCHITECTURE.md`](ARCHITECTURE.md) y [`DECISIONS.md`](DECISIONS.md).
 

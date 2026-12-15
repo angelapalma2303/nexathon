@@ -162,11 +162,13 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-016 — Publicación y CI
 - **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** mantener Pages desde `main`; agregar `.nojekyll`; reemplazar `jekyll-docker.yml` por un flujo de pruebas en Node (reglas, finanzas, hashing, compilación del contrato).
+- **Ejecución (2026-12-15):** `.nojekyll` agregado; `jekyll-docker.yml` eliminado; `.github/workflows/pruebas.yml` creado.
 - **Alternativas:** mantener Jekyll (riesgo con Liquid y carpetas `_`); despliegue por Actions (solo si se aprueba una arquitectura con compilación).
 
 ### D-017 — Librerías
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** pdf.js, ethers.js v6, Chart.js (o ECharts), generador de QR en cliente, Web Crypto API; copiadas en `vendor/` con licencias.
+- **Nota (2026-12-15):** para las pruebas de viabilidad de la etapa 1 se copiaron en `vendor/` pdf.js 4.10.38, ethers 6.17.0 y qrcode-generator 1.5.2 (ver `vendor/README.md`). Siguen sujetas a esta decisión; la librería de gráficos no se ha elegido.
 - **Alternativas:** viem; ApexCharts; jsPDF para informes.
 
 ### D-018 — Producto foco del guion
@@ -185,11 +187,13 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-021 — Procesamiento PDF
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** texto con pdf.js en el navegador; si no hay texto (escaneado) → advertencia y opción de lectura visual por la IA o revisión manual.
+- **Nota (2026-12-15):** validado en PV-02 (`js/core/pdf.js`).
 - **Alternativas:** OCR en el navegador (Tesseract.js: pesado y lento); procesar todo en el servidor (envía siempre el archivo a terceros).
 
 ### D-022 — Documentos ficticios de prueba
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** generados por script reproducible (`tools/`), con marca de agua "DOCUMENTO FICTICIO — DEMOSTRACIÓN", sin logotipos, sellos ni formatos de entidades reales. Conjuntos: escenario A (con errores), escenario B (subsanado), copia alterada para la prueba de integridad.
+- **Nota (2026-12-15):** aplicado a los PDF de las pruebas de viabilidad (`tools/generate-poc-pdfs.mjs`).
 
 ### D-023 — Vista pública QR
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.

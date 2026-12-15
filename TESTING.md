@@ -14,7 +14,26 @@
 | E0-05 | Búsqueda de secretos | `grep` de patrones de claves | ✅ Ninguno | — |
 | E0-06 | CI del PR #2 y publicación tras fusionarlo | API de runs + `curl` | ✅ success / HTTP 200 | PR: "Jekyll site CI" success en `4dc8de8`; `main` @ `3249c24`: "Jekyll site CI" y "pages build and deployment" success; `ARCHITECTURE.html`, `DECISIONS.html` (contiene DH-15), `SOURCES.html`, `TESTING.html`, `DEMO.html` → 200 |
 
-## 2. Pruebas de viabilidad (etapa 1) — No ejecutadas
+### Etapa 1 (2026-12-15, Claude Code) — pruebas sin credenciales
+Entorno: servidor estático local + Chromium (Playwright) en el entorno del agente; la verificación en GitHub Pages se hará al fusionar en `main`.
+
+| ID | Prueba | Resultado | Evidencia |
+|---|---|---|---|
+| PV-01 | Módulos ES, `.mjs` (servido como `text/javascript`), librería QR local, Web Crypto y JSON | ✅ OK (local) | Lista PV-01 de `poc/` toda en ✅; sin errores de consola. **Pendiente: repetir en Pages tras fusionar** |
+| PV-02 | pdf.js: PDF digital y escaneado | ✅ OK | Factura: 1 página, 618 caracteres extraídos. Escaneado: 0 caracteres → advertencia "posible documento escaneado" |
+| PV-03 | SHA-256 navegador = Node = `sha256sum` | ✅ OK | Factura `be6eb02c…33dc`; alterada `7155c6e4…d5e4` (un dígito del peso neto); escaneado `a58e3517…1480`. Archivo cargado → identificado como copia alterada. Generación reproducible (2 corridas, mismos hashes) |
+| PV-08 | Funciones del núcleo sin servicios externos | 🟡 Parcial | Hash, lectura de PDF y QR no usan red. El modo demostrativo completo de la app se valida en la etapa 2 |
+| PV-09 | RPC públicos desde el navegador (CORS) | ✅ OK con ajustes | Sepolia: publicnode ✅ (bloque 12 343 979, 669 ms), drpc ✅; 1rpc.io ❌ (exige plan por límite de uso), rpc.sepolia.org ❌ (no responde) → retirados. Base Sepolia: sepolia.base.org ✅, publicnode ✅, drpc ✅ |
+| PV-07 | QR de la página para abrirla en otro dispositivo | 🟡 Preparado | QR SVG generado. **Pendiente: escaneo con celular (humano)** |
+| — | Contrato `EvidenceRegistry` (cadena local Hardhat) | ✅ 10/10 | Registro, búsqueda por hash, copia alterada sin registro, versión 2 con anterior no vigente, escritura no autorizada rechazada, roles, no sobrescritura, validación de versiones, eventos y etiqueta con límite, evento emitido |
+| — | Intermediario de IA (cliente simulado) | ✅ 11/11 | CORS, preflight, sin clave → modo demostrativo, `health` sin clave, validación de entrada y tamaño, límite por minuto, negativa de IA, esquema, sin filtrar detalles |
+| — | Forma de la solicitud con SDK `@anthropic-ai/sdk` 1.21.0 | ✅ OK | `fetch` interceptado (sin red): `POST /v1/messages`, cabecera `anthropic-beta: server-side-fallback-2026-07-01`, clave en `Authorization: Bearer`, cuerpo con `fallbacks: "default"`, `output_config.format.type = json_schema`, `effort: medium` |
+| — | Responsive de `poc/` a 375 px | ✅ OK | Sin desborde horizontal |
+
+Comandos: `npm test` (18 pruebas unitarias) · `npm run test:contracts` (10 pruebas) · `npm run gen:poc` (regenera los PDF ficticios).
+Nota: el PDF "escaneado" se genera con una captura de Chromium; en otra máquina la imagen podría variar. El archivo versionado y su hash del manifiesto son la referencia.
+
+## 2. Pruebas de viabilidad (etapa 1) — plan
 
 | ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |
 |---|---|---|---|---|
@@ -49,7 +68,8 @@ Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
 ## 4. Defectos conocidos
 | ID | Descripción | Estado |
 |---|---|---|
-| — | Ninguno registrado (no existe código de producto todavía) | — |
+| DEF-01 | RPC `1rpc.io/sepolia` exige plan de pago por límite de uso | Resuelto: retirado de `js/core/networks.js` |
+| DEF-02 | RPC `rpc.sepolia.org` no responde | Resuelto: retirado |
 
 ## 5. Limitaciones del entorno de los agentes
 - La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".

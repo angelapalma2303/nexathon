@@ -220,7 +220,7 @@ event EvidenceRegistered(...), EventLogged(...)
 - La vista pública **no** tiene funciones de escritura.
 
 ### 7.4 Lectura y RPC
-RPC públicos sin clave (al menos dos, con conmutación automática). Si un proveedor exige clave, su uso se canaliza por el Worker o se usa una clave restringida por dominio (decisión en etapa 1). CORS de los RPC se valida en la prueba de viabilidad.
+RPC públicos sin clave (al menos dos, con conmutación automática). Validados en PV-09 (2026-12-15): Sepolia — `ethereum-sepolia-rpc.publicnode.com`, `sepolia.drpc.org`; Base Sepolia — `sepolia.base.org`, `base-sepolia-rpc.publicnode.com`, `base-sepolia.drpc.org` (lista en `js/core/networks.js`). Si un proveedor exige clave, su uso se canaliza por el Worker o se usa una clave restringida por dominio (decisión en etapa 1). CORS de los RPC se valida en la prueba de viabilidad.
 
 ## 8. Verificación pública por QR desde otro dispositivo (M10)
 

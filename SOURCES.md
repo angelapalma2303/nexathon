@@ -1,6 +1,6 @@
 # SOURCES — Registro de fuentes
 
-> **Estado (2026-12-15): ninguna fuente ha sido consultada todavía para extraer datos.** Las tablas de §2 listan fuentes **candidatas**. Un dato solo puede mostrarse en la aplicación como *Fuente oficial* cuando tenga un registro completo en §3.
+> **Estado (2026-12-15, etapa 3):** fuentes S-001 a S-006 consultadas y registradas en §3; sus datos están en `data/regulatorio/` y `data/mercado/`. Las demás tablas de §2 siguen siendo **candidatas**. Un dato solo puede mostrarse como *Fuente oficial* cuando tenga un registro completo en §3.
 > Los enlaces apuntan al sitio principal de cada entidad; la ruta exacta de cada consulta se registra al usarla.
 
 ## 1. Reglas de registro
@@ -79,3 +79,17 @@ Pendiente de investigación en la etapa 3. Criterios de inclusión: empresa real
 | ID | Fuente | Enlace | Periodo | Unidad | Categoría arancelaria | Fecha de consulta | Limitaciones | Usado en | Registrado por |
 |---|---|---|---|---|---|---|---|---|---|
 | S-000 | Anthropic — referencia de la API de Claude (precios de lista) | https://platform.claude.com/ | Caché 2026-11-03 | USD por millón de tokens | — | 2026-12-15 | Precios de lista sujetos a cambio; verificar antes de presupuestar | `ARCHITECTURE.md` §6.3 | Claude Code |
+| S-001 | SUNAT / MEF — Arancel de Aduanas 2022 (D.S. N.° 404-2021-EF, El Peruano 31/12/2021) | https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf | Vigente desde 2022 (última versión consultada) | % ad valorem (importación Perú) | Nacional 10 dígitos: 0810.90.90.00, 0811.90.10.00, **0811.90.92.00 (Camu Camu)**, 0811.90.99.00, 2008.99.90.00, 2009.89.50.00 | 2026-12-15 | No se verificaron modificaciones posteriores a 2022; la columna A/V es arancel de importación del Perú; aguaje sin línea propia (deducción: "Los demás") | M4, `data/regulatorio/clasificacion.json` | Claude Code (texto extraído del PDF, págs. 32 y 54) |
+| S-002 | Free Trade Agreement Republic of Korea – Republic of Peru (publicado por Korea Customs Service) | https://www.customs.go.kr/download/ftaportalkor/_down/trty/eng.pdf | Texto del Acuerdo | % (tasa base) | HSK 0811909000 "Other": base 30.0, categoría "5" (pág. 43); categoría "5" definida en pág. 19; capítulo 4 (arts. 4.1–4.5) | 2026-12-15 | La tasa preferencial actual se deduce de la categoría (no se consultó la tasa aplicada vigente en KCS) | M6, `data/regulatorio/acuerdos.json` | Claude Code |
+| S-003 | MINCETUR — Acuerdos Comerciales del Perú, ALC Perú–Corea "Sobre el acuerdo" | https://www.acuerdoscomerciales.gob.pe/en_vigencia/corea_sur/Sobre_Acuerdo.html | — | Fecha | — | 2026-12-15 | Entrada en vigencia: 1 de agosto de 2011 | M6 | Claude Code |
+| S-004 | Comisión Europea — TARIC, medidas 0811 90 95 90, origen Perú | https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261215&Area=PE&Taric=0811909590&LangDescr=en | Simulación al 15/12/2026 | % ad valorem | NC/TARIC 0811 90 95 90 "Other" | 2026-12-15 | Derecho terceros países 14,40 % (R2204/99); preferencia Perú 0 % desde 01-03-2013 (D0735/12); medida CD808 (ecológico). Página leída con navegador (contenido dinámico) | M6, `data/regulatorio/acuerdos.json` | Claude Code |
+| S-005 | Comisión Europea — EU Novel Food status Catalogue | https://ec.europa.eu/food/food-feed-portal/screen/novel-food-catalogue/search | Entrada *Myrciaria dubia* actualizada 21/07/2023 | Estatus | Producto específico (fruto de camu camu) | 2026-12-15 | Camu camu: "NOT NOVEL IN FOOD SUPPLEMENTS"; otros usos podrían requerir autorización (Reg. (UE) 2015/2283). *Mauritia flexuosa* (aguaje) no figura (la ausencia no determina el estatus). Catálogo no vinculante | M2, M6, `data/regulatorio/requisitos.json` | Claude Code |
+| S-006 | UN Comtrade Database — API pública (preview) | https://comtradeplus.un.org/ | 2019–2025 (anual) | USD CIF; kg peso neto | **Categoría** HS 081190 (no producto específico) | 2026-12-15 | Agrupa muchas frutas; valor unitario estadístico, no precio; datos declarados por el importador; Alemania incluye intra-UE. Reproducible con `NODE_USE_ENV_PROXY=1 node tools/fetch-comtrade.mjs` | M2, M3, `data/mercado/comtrade-081190.json` | Claude Code |
+
+### Consultas que no pudieron completarse (no usar sus datos)
+| Fuente | Motivo | Consecuencia |
+|---|---|---|
+| EUR-Lex — Reglamento (CE) 396/2005 (texto consolidado) | El sitio bloquea el acceso automatizado (desafío AWS WAF) | No se muestra ningún LMR numérico; el requisito queda "verificar por sustancia activa" |
+| Access2Markets (API) | Ruta de API no disponible (HTTP 404/400) | Se usó TARIC (S-004) |
+| Korea Customs Service — tasa aplicada vigente | No consultada | La tasa preferencial de Corea se presenta como **estimación** a partir de la categoría "5" |
+| MFDS (Corea) — requisitos y LMR | No consultada | Requisitos de Corea marcados "requiere verificación especializada" sin fuente |

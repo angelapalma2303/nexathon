@@ -131,6 +131,7 @@ Después del push a `main`:
 - Desde la etapa 1 existe `.nojekyll`: Pages sirve los archivos **tal cual** (los `.md` se ven como texto, no como HTML; las carpetas con `_` sí se publican).
 - La CI es `.github/workflows/pruebas.yml` (pruebas unitarias, contrato, artefacto actualizado y búsqueda de secretos). Debe quedar en `success` antes de fusionar.
 - Pruebas locales: `npm ci && npm test && npm run test:contracts` (Node 22).
+- Datos curados (D-013): `data/mercado/` y `data/regulatorio/`; cada valor referencia un ID `S-xxx` de `SOURCES.md`. Para actualizar Comtrade: `node tools/fetch-comtrade.mjs` (en entornos con proxy, anteponer `NODE_USE_ENV_PROXY=1`). No editar cifras a mano.
 
 ## 10. Restricciones de la hackathon
 

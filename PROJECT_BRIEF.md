@@ -95,7 +95,9 @@ Evidencia **preconfirmada** en testnet antes del pitch; si se hace una transacci
 
 ## C. Conocimiento de dominio inicial (hipótesis a verificar — no son datos validados)
 
-> Sirve para orientar la investigación de la etapa 3. Ningún punto se mostrará en la interfaz sin fuente registrada en `SOURCES.md`.
+> Sirve para orientar la investigación. Ningún punto se mostrará en la interfaz sin fuente registrada en `SOURCES.md`.
+>
+> **Verificado en la etapa 3 (ver `SOURCES.md` S-001…S-006):** camu camu congelado tiene subpartida nacional propia **0811.90.92.00** (Arancel 2022); el ALC Perú–Corea (vigente desde 2011-08-01) fija para 0811909000 una base de 30 % con desgravación categoría "5"; la UE aplica 14,40 % erga omnes y **0 %** a Perú desde 2013-03-01; el fruto de camu camu es "no novel" **solo en complementos alimenticios** en la UE; el aguaje no figura en el catálogo Novel Food.
 
 - **Clasificación:** el error del caso es usar una subpartida de fruta fresca (capítulo 08, partida 08.10). Candidatas para la pulpa congelada: **0811.90** (frutas sin cocer o cocidas en agua o vapor, congeladas, incluso con azúcar) o, si la pulpa está cocida/pasteurizada o preparada de otro modo, partidas del **capítulo 20** (p. ej., 2008.99). La elección depende del proceso real → incertidumbre explícita. Subpartida nacional de 10 dígitos: Arancel de Aduanas vigente (SUNAT). Destino: HSK de Corea (10 dígitos); NC/TARIC de la UE (8/10 dígitos).
 - **Acuerdos:** TLC Perú–Corea (vigente desde 2011) y Acuerdo Comercial Perú–UE (vigente desde 2013). Tasas preferenciales, reglas y pruebas de origen a confirmar por subpartida.

@@ -218,6 +218,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-027 — Recomendación de mercado
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** puntaje por criterios con pesos visibles y editables, en tres dimensiones separadas (atractivo comercial, preparación empresarial, admisibilidad regulatoria); un bloqueo regulatorio no se compensa con atractivo comercial. La IA explica el resultado; no lo calcula.
+- **Nota (2026-12-15):** implementado en `js/domain/mercados.js` (pesos por defecto: tamaño 0,35, crecimiento 0,35, posición de Perú 0,30) para revisión del equipo.
 
 ### D-028 — Simulador financiero
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.

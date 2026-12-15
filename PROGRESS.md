@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **3 — Inteligencia comercial y regulación (en curso)**; etapa 2 base completada (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
+| Etapa actual | **3 completada** (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — **aplicación sin login** publicada (PR #4, `6a05bb0`). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| Etapa 3: fuentes oficiales, datos curados, M2 mercados, M3 benchmarking, M4 clasificación, M6 requisitos y TLC | Claude Code | `claude/sweet-hypatia-urrd2w` | `SOURCES.md`, `data/mercado/`, `data/regulatorio/`, `js/domain/`, `js/views/`, `vendor/chartjs/`, `tests/unit/`, `PROGRESS.md`, `TESTING.md`, `DECISIONS.md` |
+| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
 
 ## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
 - **Hash SHA-256 real** en el navegador (`js/core/hash.js`).
@@ -29,6 +29,14 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 - **PDF ficticios** reproducibles y manifiesto de hashes (`demo/pdf/poc/`, `data/poc-manifest.json`).
 - **CI de pruebas** (`.github/workflows/pruebas.yml`) y publicación sin Jekyll (`.nojekyll`).
 - El login provisional fue retirado en la etapa 2 (sigue en el historial, commit `085b1c4`).
+
+## Funcionalidades implementadas (etapa 3)
+- **Datos curados con fuentes** (`data/mercado/`, `data/regulatorio/`, `SOURCES.md` S-001…S-006).
+- **M2 Mercados:** series 2019–2025 y valores unitarios (Chart.js), ficha por mercado, recomendación explicable en 3 dimensiones con pesos editables y uso previsto (convencional vs. complementos).
+- **M3 Benchmarking:** países proveedores con Perú resaltado, FODA citado, segmentos como hipótesis; empresas reales **pendientes** (3b).
+- **M4 Clasificación:** reglas sobre el Arancel 2022; HS / nacional / destino; detección del error del caso; registro de la candidata en el expediente (nueva versión).
+- **M6 Requisitos y TLC:** aranceles general y preferencial, condiciones de origen (incl. reclamo posterior art. 4.5), checklist por mercado con autoridad y fuente.
+- Hallazgos clave: camu camu 0811.90.92.00; Corea base 30 % → 0 % estimado (categoría 5); UE 14,40 % → 0 % para Perú; Novel Food: camu camu solo "no novel" en complementos alimenticios; aguaje sin entrada.
 
 ## Funcionalidades implementadas (etapa 2)
 - **Aplicación sin login** en `index.html` con identidad amazónica, navegación lateral y menú móvil.
@@ -74,7 +82,9 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 3. **PV-04 (humano + agente):** el equipo decide D-024; un integrante crea cuentas de Anthropic (con tope de gasto) y Cloudflare, configura `ANTHROPIC_API_KEY` como secreto del Worker y despliega (`worker/README.md`). Registra la **URL del Worker** (pública). El agente conecta `poc/` al Worker y prueba la extracción de `factura-ficticia.pdf`.
 4. **PV-07 (humano):** escanear el QR de `/poc/` con un celular en datos móviles y verificar factura original vs. alterada.
 5. ✅ Etapa 2 (base) completada en paralelo.
-6. **Siguiente tarea del agente: etapa 3** — investigar y registrar en `SOURCES.md` las fuentes oficiales (clasificación, aranceles TLC, requisitos KR/DE, LMR, Novel Food, estadísticas de importación por HS) y construir M2 (mercados con recomendación en 3 dimensiones), M4 (clasificación), M6 (requisitos y TLC) y M3 (benchmarking), conectándolos al expediente. Requiere decidir D-013 (datos curados) y la librería de gráficos (D-017).
+6. ✅ Etapa 3 completada (ver arriba).
+7. **Siguiente tarea del agente: etapa 4 — auditoría documental.** Generar los PDF ficticios del escenario A (con errores sembrados: clasificación 0810, peso, lote, origen ausente, LMR insuficiente) y B (subsanado) con `tools/`; carga de PDF en el expediente (hash + pdf.js); extracción con el intermediario de IA (o modo demostrativo rotulado si PV-04 no está listo); motor de reglas de consistencia en `js/domain/` con pruebas; vista de hallazgos con evidencia, gravedad, consecuencia y acción; comparación A vs. B.
+8. **Etapa 3b (pendiente):** benchmarking de empresas reales con información pública verificable (registrar cada una en `SOURCES.md`).
 
 ## Rama y commits relevantes
 - `main` @ `3249c24` — fusión del PR #2 (segunda iteración de la etapa 0). Antes: `17295df`, fusión del PR #1.
@@ -93,6 +103,12 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Hecho: diagnóstico; archivos de continuidad iniciales; propuestas D-005…D-019.
 - Commits: `b9b753c`, `19ab349`; PR https://github.com/angelapalma2303/nexathon/pull/1 fusionado (`17295df`); `5cd538d`.
 - Verificación: Actions `success`; Pages HTTP 200 (login y páginas de documentación).
+
+### Sesión 2026-12-15 (5) — Claude Code
+- Etapa: 3 (inteligencia comercial y regulación).
+- Hecho: D-013 y D-017 aprobadas; fuentes verificadas en documentos primarios (SUNAT, ALC Perú–Corea, MINCETUR, TARIC, Novel Food, UN Comtrade); datos curados; M2, M3 (países), M4, M6; aranceles verificados en el pasaporte; entorno del agente con acceso a esas fuentes oficiales.
+- Pruebas: `TESTING.md` (etapa 3).
+- Commits: `37967d9` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
 
 ### Sesión 2026-12-15 (4) — Claude Code
 - Etapa: 2 (interfaz y expediente).

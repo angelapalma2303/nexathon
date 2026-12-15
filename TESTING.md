@@ -12,7 +12,7 @@
 | E0-03 | Pages publicado | `curl` a https://angelapalma2303.github.io/nexathon/ | ✅ HTTP 200 | Título "Nexathon \| Login de prueba"; `AGENTS.html`, `PROGRESS.html`, `DECISIONS.html`, `ROADMAP.html`, `PROJECT_BRIEF.html` → 200 |
 | E0-04 | Sintaxis Liquid en `.md` | `grep` de dobles llaves / llave-porcentaje | ✅ Ninguna | — |
 | E0-05 | Búsqueda de secretos | `grep` de patrones de claves | ✅ Ninguno | — |
-| E0-06 | CI de Jekyll para el PR de la segunda etapa 0 | Actions sobre la rama | Ver `PROGRESS.md` | Se registra al publicar |
+| E0-06 | CI del PR #2 y publicación tras fusionarlo | API de runs + `curl` | ✅ success / HTTP 200 | PR: "Jekyll site CI" success en `4dc8de8`; `main` @ `3249c24`: "Jekyll site CI" y "pages build and deployment" success; `ARCHITECTURE.html`, `DECISIONS.html` (contiene DH-15), `SOURCES.html`, `TESTING.html`, `DEMO.html` → 200 |
 
 ## 2. Pruebas de viabilidad (etapa 1) — No ejecutadas
 

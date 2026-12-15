@@ -1,0 +1,4 @@
+{
+  "iaWorkerUrl": null,
+  "nota": "URL pública del intermediario de IA (Cloudflare Worker), p. ej. https://pasaporte-exportador-ia.<cuenta>.workers.dev. No es un secreto. Mientras sea null, la app usa el modo demostrativo (extracción local por reglas, rotulada)."
+}

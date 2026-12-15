@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **3 completada** (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
+| Etapa actual | **4 completada** (auditoría documental con modo demostrativo). Siguiente: etapa 5 (blockchain y QR; depende de PV-05) (M2, M3 por países, M4, M6 con fuentes oficiales); pendiente 3b (empresas reales). Siguiente: etapa 4 (auditoría documental) (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — **aplicación sin login** publicada (PR #4, `6a05bb0`). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
@@ -29,6 +29,12 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 - **PDF ficticios** reproducibles y manifiesto de hashes (`demo/pdf/poc/`, `data/poc-manifest.json`).
 - **CI de pruebas** (`.github/workflows/pruebas.yml`) y publicación sin Jekyll (`.nojekyll`).
 - El login provisional fue retirado en la etapa 2 (sigue en el historial, commit `085b1c4`).
+
+## Funcionalidades implementadas (etapa 4)
+- **Auditoría documental** (`#/auditoria`): carga de PDF por tipo o escenarios ficticios A/B; huella SHA-256; texto con pdf.js; extracción con IA real (si `data/config.json` → `iaWorkerUrl`) o **modo demostrativo** rotulado (extracción local por reglas con evidencia).
+- **Motor de reglas** (`js/domain/auditoria.js`): lote, pesos (normalización de unidades), subpartida y su compatibilidad con el producto, producto fresco vs. congelado, partes, países, vigencia vs. embarque, referencias, documentos requeridos, evidencia de LMR, ilegibles.
+- **Registro en el expediente:** versiones de documentos sin sobrescritura (`prevSha256`, vigente/reemplazada), hallazgos, estados de requisitos (documental vs. regulatorio), eventos de trazabilidad 5–8 e historial.
+- **Antes/después** entre auditorías (escenario A → B).
 
 ## Funcionalidades implementadas (etapa 3)
 - **Datos curados con fuentes** (`data/mercado/`, `data/regulatorio/`, `SOURCES.md` S-001…S-006).
@@ -83,7 +89,9 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 4. **PV-07 (humano):** escanear el QR de `/poc/` con un celular en datos móviles y verificar factura original vs. alterada.
 5. ✅ Etapa 2 (base) completada en paralelo.
 6. ✅ Etapa 3 completada (ver arriba).
-7. **Siguiente tarea del agente: etapa 4 — auditoría documental.** Generar los PDF ficticios del escenario A (con errores sembrados: clasificación 0810, peso, lote, origen ausente, LMR insuficiente) y B (subsanado) con `tools/`; carga de PDF en el expediente (hash + pdf.js); extracción con el intermediario de IA (o modo demostrativo rotulado si PV-04 no está listo); motor de reglas de consistencia en `js/domain/` con pruebas; vista de hallazgos con evidencia, gravedad, consecuencia y acción; comparación A vs. B.
+7. ✅ Etapa 4 completada.
+9. **Siguiente tarea del agente: etapa 5 — blockchain y QR.** Requiere PV-05 (despliegue del contrato por un integrante, `contracts/README.md`). Mientras tanto se puede preparar: módulo `js/core/chain.js` (lectura con ethers vía RPC público, escritura con MetaMask), registro local (evidencia local + cadena de hashes local, rotulados), vista de registro/verificación con los 4 resultados, `verificar.html` (vista pública QR sin `localStorage`) y snapshot rotulado como respaldo.
+10. **PV-04 (humano):** al desplegar el Worker, poner su URL en `data/config.json` → `iaWorkerUrl`; la auditoría pasará a usar IA real automáticamente.
 8. **Etapa 3b (pendiente):** benchmarking de empresas reales con información pública verificable (registrar cada una en `SOURCES.md`).
 
 ## Rama y commits relevantes
@@ -104,11 +112,17 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Commits: `b9b753c`, `19ab349`; PR https://github.com/angelapalma2303/nexathon/pull/1 fusionado (`17295df`); `5cd538d`.
 - Verificación: Actions `success`; Pages HTTP 200 (login y páginas de documentación).
 
+### Sesión 2026-12-15 (6) — Claude Code
+- Etapa: 4 (auditoría documental).
+- Hecho: PDF ficticios A/B reproducibles; extracción local por reglas; motor de auditoría; cliente de IA con modo demostrativo; vista de auditoría con registro, versiones y antes/después; DEF-05 corregido.
+- Pruebas: `TESTING.md` (etapa 4).
+- Commits: `1eab144`, `2cd7c3e` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
+
 ### Sesión 2026-12-15 (5) — Claude Code
 - Etapa: 3 (inteligencia comercial y regulación).
 - Hecho: D-013 y D-017 aprobadas; fuentes verificadas en documentos primarios (SUNAT, ALC Perú–Corea, MINCETUR, TARIC, Novel Food, UN Comtrade); datos curados; M2, M3 (países), M4, M6; aranceles verificados en el pasaporte; entorno del agente con acceso a esas fuentes oficiales.
 - Pruebas: `TESTING.md` (etapa 3).
-- Commits: `37967d9` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
+- Commits: `fdc1534`, `37967d9`, `cab4374`; PR https://github.com/angelapalma2303/nexathon/pull/5 **fusionado** (`2aef75b`). Verificado en Pages: Actions en `success`; E2E de etapa 3 y regresión de etapa 2 contra https://angelapalma2303.github.io/nexathon/ sin errores ni desborde a 375 px.
 
 ### Sesión 2026-12-15 (4) — Claude Code
 - Etapa: 2 (interfaz y expediente).

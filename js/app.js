@@ -9,6 +9,7 @@ import * as mercados from './views/mercados.js';
 import * as benchmarking from './views/benchmarking.js';
 import * as clasificacion from './views/clasificacion.js';
 import * as requisitos from './views/requisitos.js';
+import * as auditoria from './views/auditoria.js';
 
 const NAV = [
   { href: '#/', etiqueta: 'Panel ejecutivo', icono: 'panel', activo: (r) => r === '' },
@@ -17,11 +18,15 @@ const NAV = [
   { href: '#/benchmarking', etiqueta: 'Benchmarking', icono: 'panel', activo: (r) => r === 'benchmarking' },
   { href: '#/clasificacion', etiqueta: 'Clasificación', icono: 'doc', activo: (r) => r === 'clasificacion' },
   { href: '#/requisitos', etiqueta: 'Requisitos y TLC', icono: 'check', activo: (r) => r === 'requisitos' },
+  { href: '#/auditoria', etiqueta: 'Auditoría documental', icono: 'alerta', activo: (r) => r === 'auditoria' },
   { href: '#/empresa', etiqueta: 'Empresa', icono: 'empresa', activo: (r) => r === 'empresa' },
   { href: '#/datos', etiqueta: 'Datos y privacidad', icono: 'datos', activo: (r) => r === 'datos' },
 ];
 
 const main = document.getElementById('contenido');
+// Las vistas reciben un contenedor cuyo append ignora secciones opcionales nulas
+// (el append nativo del DOM las convertiría en el texto "null").
+const raiz = { append: (...nodos) => main.append(...nodos.flat().filter((n) => n !== null && n !== undefined && n !== false)) };
 const nav = document.getElementById('nav');
 const modo = document.getElementById('modo');
 
@@ -48,15 +53,16 @@ async function render(opciones = {}) {
   main.replaceChildren();
   const [seccion, param] = r.split('/');
   try {
-    if (seccion === 'expediente' && param) await expediente.render(main, param);
-    else if (seccion === 'expedientes') expediente.renderLista(main);
-    else if (seccion === 'empresa') empresa.render(main, { rerender: render, mensaje: opciones.mensaje });
-    else if (seccion === 'datos') datos.render(main, { rerender: () => render() });
-    else if (seccion === 'mercados') await mercados.render(main);
-    else if (seccion === 'benchmarking') await benchmarking.render(main);
-    else if (seccion === 'clasificacion') await clasificacion.render(main);
-    else if (seccion === 'requisitos') await requisitos.render(main);
-    else dashboard.render(main);
+    if (seccion === 'expediente' && param) await expediente.render(raiz, param);
+    else if (seccion === 'expedientes') expediente.renderLista(raiz);
+    else if (seccion === 'empresa') empresa.render(raiz, { rerender: render, mensaje: opciones.mensaje });
+    else if (seccion === 'datos') datos.render(raiz, { rerender: () => render() });
+    else if (seccion === 'mercados') await mercados.render(raiz);
+    else if (seccion === 'benchmarking') await benchmarking.render(raiz);
+    else if (seccion === 'clasificacion') await clasificacion.render(raiz);
+    else if (seccion === 'requisitos') await requisitos.render(raiz);
+    else if (seccion === 'auditoria') await auditoria.render(raiz, { rerender: render, mensaje: opciones.mensaje });
+    else dashboard.render(raiz);
   } catch (e) {
     console.error(e);
     main.append(h('div', { class: 'vacio' }, h('p', { class: 'vacio__texto' }, 'Ocurrió un error al mostrar esta sección.'), h('p', { class: 'vacio__detalle' }, 'Puedes restablecer el caso de demostración en "Datos y privacidad".')));

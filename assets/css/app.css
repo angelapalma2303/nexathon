@@ -199,6 +199,21 @@ input:not([type=checkbox]), select { font: inherit; font-weight: 400; padding: 9
 .foda__q--fortalezas { background: #e9f5ef; } .foda__q--debilidades { background: #fdf0ee; }
 .foda__q--oportunidades { background: #eef4fb; } .foda__q--amenazas { background: #fbf3e4; }
 
+/* Etapa 4: auditoría documental */
+.btn--chico { padding: 6px 10px; font-size: 13px; }
+.btn--chico input[type=file] { display: none; }
+.btn-link { background: none; border: 0; color: var(--critico); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.resumen-aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.hallazgos { display: grid; gap: 12px; }
+.hallazgo { border: 1px solid var(--borde); border-left: 4px solid var(--medio); border-radius: 12px; padding: 12px 14px; }
+.hallazgo--critico { border-left-color: var(--critico); }
+.hallazgo__cab { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.evidencia { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f4f6f5; padding: 2px 6px; border-radius: 6px; quotes: "«" "»"; }
+.ok-msg { display: flex; gap: 8px; align-items: flex-start; color: var(--ok); font-weight: 700; }
+.extraccion { border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.extraccion summary { cursor: pointer; }
+.comparacion { border-left: 4px solid var(--esmeralda); }
+
 /* Responsive */
 @media (max-width: 960px) {
   .grid-2, .grid-2--ancho, .dimensiones, .foda { grid-template-columns: 1fr; }

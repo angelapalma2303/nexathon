@@ -62,6 +62,19 @@ Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 | E2E M4 Clasificación | ✅ | Precarga el error del caso (0810.90.90.00) → alerta crítica; candidata 0811.90.92.00 → destino 0811909000; registrar en expediente → versión 2 y nueva entrada de historial |
 | E2E M6 Requisitos y TLC | ✅ | Corea: 6 requisitos, 0 % rotulado como estimación; Alemania: 14,4 % general, 0 % preferencial, Novel Food |
 | Responsive 375 px y consola | ✅ | 4 rutas nuevas sin desborde; sin errores de consola; regresión de etapa 2 OK |
+| Verificación en GitHub Pages (PR #5, `main` @ `2aef75b`) | ✅ | "Pruebas" y "pages build and deployment" en `success`; mismos resultados E2E de la etapa 3 y de la regresión de la etapa 2 contra el sitio publicado |
+
+### Etapa 4 (2026-12-15, Claude Code) — auditoría documental
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Pruebas unitarias (`tests/unit/auditoria.test.js`) | ✅ 8/8 (46/46 en total) | Normalización de pesos (`1 200,00 kg`, `1,200.00 kg`, `1,2 t`, lb), lotes, fechas y países; extracción con evidencia y sin inventar campos; escenario A detecta los 8 tipos de error sembrados; escenario B sin hallazgos; estados de requisitos distinguen documental vs. regulatorio; versiones con `prevSha256`; documento ilegible → advertencia |
+| Generación reproducible de los PDF A/B | ✅ | Dos ejecuciones de `npm run gen:docs` producen huellas idénticas |
+| E2E (Chromium, extracción real con pdf.js) escenario A | ✅ | Críticos 6 · Altos 2 · Medios 1 · Requisitos pendientes 2; hallazgos: prueba de origen ausente, lote, peso neto, peso bruto, producto fresco vs. congelado, subpartida incompatible (factura y packing), vigencia, análisis de plaguicidas |
+| E2E escenario B y comparación | ✅ | 0 hallazgos; antes/después 6→0 críticos; 9 inconsistencias subsanadas; 3 requisitos regulatorios aún por verificar; versiones v1 "Reemplazada" y v2 "Vigente" |
+| Pasaporte tras registrar A y B | ✅ | De "Bloqueado" a "Pendiente de verificaciones"; versión 3; 6 eventos de trazabilidad (incluye registro documental, auditoría, detección, versiones corregidas) |
+| Modo demostrativo rotulado | ✅ | Aviso "IA no configurada…"; cada extracción rotulada "Modo demostrativo — extracción local por reglas (sin IA)" |
+| Revisión de textos en 10 rutas | ✅ | Sin "null", "undefined" ni "NaN" (DEF-05 corregido) |
+| Regresión etapas 2–3, 375 px y consola | ✅ | Sin cambios de comportamiento; sin desborde; sin errores |
 
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
@@ -102,6 +115,7 @@ Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
 | DEF-02 | RPC `rpc.sepolia.org` no responde | Resuelto: retirado |
 | DEF-03 | Al guardar otra empresa la vista no se redibujaba (misma URL) y el expediente se creaba para la empresa anterior | Resuelto: la vista Empresa se redibuja tras guardar |
 | DEF-04 | Desborde horizontal de la barra superior a 375 px | Resuelto: la marca se abrevia en pantallas pequeñas |
+| DEF-05 | Secciones opcionales nulas se mostraban como el texto "null" (append nativo del DOM) | Resuelto: el contenedor de vistas filtra nulos (`js/app.js`) |
 
 ## 5. Limitaciones del entorno de los agentes
 - La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".

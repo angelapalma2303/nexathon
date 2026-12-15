@@ -9,7 +9,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Producto | **Pasaporte Exportador IA** |
 | Etapa actual | **1 — Validación técnica temprana (en curso)**. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
-| Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — sirve el **login provisional** (sin cambios; se reemplaza en la etapa 2). Página de pruebas: `/poc/` (visible tras fusionar en `main`) |
+| Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — sirve el **login provisional** (sin cambios; se reemplaza en la etapa 2). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
 
 ## Tareas en curso
@@ -60,7 +60,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 
 ## Próxima tarea concreta
 **Completar la etapa 1** (requiere acciones humanas; ningún secreto pasa por el chat ni el repositorio):
-1. **Fusionar el PR de la etapa 1** en `main` y verificar `/poc/` en Pages (PV-01 en Pages; PV-09 desde Pages).
+1. ✅ PR de la etapa 1 fusionado y `/poc/` verificado en Pages (PV-01, 02, 03, 09).
 2. **PV-05/PV-06 (humano + agente):** un integrante sigue `contracts/README.md` (MetaMask, *faucet*, Remix, verificación) y registra en `PROGRESS.md` la **dirección del contrato** y el **hash de la transacción** (datos públicos). El agente los pone en `js/core/networks.js`, agrega lectura del contrato con ethers en `poc/` y registra la evidencia de prueba.
 3. **PV-04 (humano + agente):** el equipo decide D-024; un integrante crea cuentas de Anthropic (con tope de gasto) y Cloudflare, configura `ANTHROPIC_API_KEY` como secreto del Worker y despliega (`worker/README.md`). Registra la **URL del Worker** (pública). El agente conecta `poc/` al Worker y prueba la extracción de `factura-ficticia.pdf`.
 4. **PV-07 (humano):** escanear el QR de `/poc/` con un celular en datos móviles y verificar factura original vs. alterada.
@@ -69,7 +69,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 ## Rama y commits relevantes
 - `main` @ `3249c24` — fusión del PR #2 (segunda iteración de la etapa 0). Antes: `17295df`, fusión del PR #1.
 - Rama de trabajo: `claude/sweet-hypatia-urrd2w`.
-- **Etapa 1:** PR https://github.com/angelapalma2303/nexathon/pull/3 hacia `main` (CI "Pruebas" en `success`; pendiente de fusión por el equipo). Commits `f27f9cf`, `853c0b7`, `6e362e5`, `6b4af5d`, `59a1b5d`, `3aeb22c`.
+- **Etapa 1:** PR https://github.com/angelapalma2303/nexathon/pull/3 **fusionado** a pedido del equipo (merge commit `9fe549e`); Actions y Pages verificados, `/poc/` funcionando en Pages (ver `TESTING.md`). Commits `f27f9cf`, `853c0b7`, `6e362e5`, `6b4af5d`, `59a1b5d`, `3aeb22c`.
   - `5cd538d` — registro de la fusión del PR #1.
   - `5ac7bd2`, `ba10a9d`, `15c9f83` — segunda iteración de la etapa 0.
 - PR https://github.com/angelapalma2303/nexathon/pull/2 — **fusionado** a pedido del equipo (merge commit `3249c24`). Verificado: "Jekyll site CI" y "pages build and deployment" en `success`; Pages HTTP 200 (raíz, `ARCHITECTURE.html`, `DECISIONS.html`, `SOURCES.html`, `TESTING.html`, `DEMO.html`).

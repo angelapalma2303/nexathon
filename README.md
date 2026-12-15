@@ -31,7 +31,7 @@ Actualmente la URL publicada muestra un **login provisional** que solo sirve par
 ## Instrucciones de ejecución
 
 - **Usuarios y jurado:** abrir https://angelapalma2303.github.io/nexathon/ en cualquier navegador. No requiere instalación ni cuenta.
-- **Validación técnica (etapa 1):** https://angelapalma2303.github.io/nexathon/poc/ (tras fusionar en `main`).
+- **Validación técnica (etapa 1):** https://angelapalma2303.github.io/nexathon/poc/.
 - **Desarrollo:** servir la carpeta con cualquier servidor estático (p. ej., `python3 -m http.server`). Pruebas: `npm ci && npm test && npm run test:contracts` (Node 22). Instrucciones para agentes en [`AGENTS.md`](AGENTS.md); despliegue del contrato en [`contracts/README.md`](contracts/README.md); intermediario de IA en [`worker/README.md`](worker/README.md).
 
 ## Tecnologías

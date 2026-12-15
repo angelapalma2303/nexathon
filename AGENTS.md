@@ -2,7 +2,7 @@
 
 > **Fuente única de instrucciones** para cualquier agente de IA (Claude Code, ChatGPT/Codex u otro) que trabaje en este repositorio. `CLAUDE.md` lo importa con `@AGENTS.md`; no dupliques estas reglas en otros archivos.
 
-**Producto:** **Pasaporte Exportador IA** — NEXATON ADEX 2026, Reto 3: Aduanas y Mercados, *"Pasaporte técnico: dominando el acceso a mercados"*.
+**Producto:** **Sello Perú** (antes Pasaporte Exportador IA; descriptor: pasaporte digital inteligente para exportadores; lema: Calidad de nuestra tierra) — NEXATON ADEX 2026, Reto 3: Aduanas y Mercados, *"Pasaporte técnico: dominando el acceso a mercados"*.
 **Caso de demostración (ficticio):** Selva Viva Agroexport S.R.L. (Tarapoto, San Martín, Perú).
 
 ---

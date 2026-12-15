@@ -1,0 +1,12 @@
+# Configuración del Worker. Sin secretos: la clave se agrega con `wrangler secret put ANTHROPIC_API_KEY`
+# o en el panel de Cloudflare (Settings → Variables and Secrets → tipo "Secret").
+name = "pasaporte-exportador-ia"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://angelapalma2303.github.io"
+AI_MODEL = "claude-opus-5-5"
+AI_EFFORT = "medium"
+RATE_LIMIT_PER_MIN = "10"

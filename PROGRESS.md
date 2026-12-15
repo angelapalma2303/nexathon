@@ -108,7 +108,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Etapa: 3 (inteligencia comercial y regulación).
 - Hecho: D-013 y D-017 aprobadas; fuentes verificadas en documentos primarios (SUNAT, ALC Perú–Corea, MINCETUR, TARIC, Novel Food, UN Comtrade); datos curados; M2, M3 (países), M4, M6; aranceles verificados en el pasaporte; entorno del agente con acceso a esas fuentes oficiales.
 - Pruebas: `TESTING.md` (etapa 3).
-- Commits: `37967d9` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
+- Commits: `fdc1534`, `37967d9`, `cab4374`; PR https://github.com/angelapalma2303/nexathon/pull/5 **fusionado** (`2aef75b`). Verificado en Pages: Actions en `success`; E2E de etapa 3 y regresión de etapa 2 contra https://angelapalma2303.github.io/nexathon/ sin errores ni desborde a 375 px.
 
 ### Sesión 2026-12-15 (4) — Claude Code
 - Etapa: 2 (interfaz y expediente).

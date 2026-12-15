@@ -62,6 +62,7 @@ Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 | E2E M4 Clasificación | ✅ | Precarga el error del caso (0810.90.90.00) → alerta crítica; candidata 0811.90.92.00 → destino 0811909000; registrar en expediente → versión 2 y nueva entrada de historial |
 | E2E M6 Requisitos y TLC | ✅ | Corea: 6 requisitos, 0 % rotulado como estimación; Alemania: 14,4 % general, 0 % preferencial, Novel Food |
 | Responsive 375 px y consola | ✅ | 4 rutas nuevas sin desborde; sin errores de consola; regresión de etapa 2 OK |
+| Verificación en GitHub Pages (PR #5, `main` @ `2aef75b`) | ✅ | "Pruebas" y "pages build and deployment" en `success`; mismos resultados E2E de la etapa 3 y de la regresión de la etapa 2 contra el sitio publicado |
 
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 

@@ -7,7 +7,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Campo | Valor |
 |---|---|
 | Producto | **Pasaporte Exportador IA** |
-| Etapa actual | **1 — Validación técnica temprana (en curso)**. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
+| Etapa actual | **2 — Interfaz y expediente (en curso)**; etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
 | Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — sirve el **login provisional** (sin cambios; se reemplaza en la etapa 2). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
@@ -16,7 +16,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 
 | Tarea | Agente | Rama | Archivos bloqueados |
 |---|---|---|---|
-| — | — | — | Ninguno. Archivos liberados al cerrar la sesión |
+| Etapa 2: interfaz, identidad visual, expediente, dashboard (M1), pasaporte (M5), perfil de empresa; reemplazo del login (DH-13) | Claude Code | `claude/sweet-hypatia-urrd2w` | `index.html`, `assets/`, `js/app.js`, `js/ui/`, `js/domain/`, `js/state/`, `js/views/`, `data/demo/`, `tests/unit/`, `PROGRESS.md`, `TESTING.md`, `DECISIONS.md` |
 
 ## Funcionalidades implementadas (etapa 1 — base técnica, no módulos de producto)
 - **Hash SHA-256 real** en el navegador (`js/core/hash.js`).

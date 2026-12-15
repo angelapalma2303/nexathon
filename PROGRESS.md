@@ -9,7 +9,7 @@ _Última actualización: 2026-12-15 — Claude Code (sesión web)_
 | Producto | **Pasaporte Exportador IA** |
 | Etapa actual | **2 — base completada** (app sin login, M1, M5, empresa, datos). Etapa 1 pendiente solo de PV-04…PV-07 (credenciales). Siguiente: etapa 3. Arquitectura aprobada el 2026-12-15 (D-006…D-011, D-016). Pruebas sin credenciales hechas; faltan PV-04…PV-07 (requieren credenciales y acciones humanas) |
 | Agente responsable de los últimos cambios | Claude Code |
-| Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — en `main` aún el login hasta fusionar el PR de la etapa 2; en la rama ya es la **aplicación sin login**. Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
+| Aplicación publicada | https://angelapalma2303.github.io/nexathon/ — **aplicación sin login** publicada (PR #4, `6a05bb0`). Página de pruebas: https://angelapalma2303.github.io/nexathon/poc/ |
 | Código | Núcleo (`js/core/`), página de validación (`poc/`), contrato (`contracts/`), intermediario de IA (`worker/`), pruebas (`tests/`). Aún no hay módulos de producto (M1–M12) |
 
 ## Tareas en curso
@@ -98,7 +98,7 @@ Ver `TESTING.md` §1 (E0-01…E0-06). Resumen: repositorio sincronizado, Actions
 - Etapa: 2 (interfaz y expediente).
 - Hecho: app sin login; identidad visual; dominio del expediente con pruebas; estado local; vistas M1, M5, empresa y datos; caso Selva Viva con etiquetas de origen; DEF-03 y DEF-04 corregidos.
 - Pruebas: `TESTING.md` (etapa 2).
-- Commits: `f1ad017`, `e82e8e1` y el de documentación, en `claude/sweet-hypatia-urrd2w`.
+- Commits: `f1ad017`, `e82e8e1`, `5c9c13f`; PR https://github.com/angelapalma2303/nexathon/pull/4 **fusionado** (`6a05bb0`). Verificado en Pages: Actions en `success`, prueba E2E completa y 375 px sin desborde.
 
 ### Sesión 2026-12-15 (3) — Claude Code
 - Etapa: 1 (validación técnica temprana), tras la aprobación de la arquitectura.

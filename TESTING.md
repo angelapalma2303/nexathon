@@ -50,6 +50,8 @@ Nota: el PDF "escaneado" se genera con una captura de Chromium; en otra máquina
 
 Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 
+**Verificación en GitHub Pages (PR #4 fusionado, `main` @ `6a05bb0`):** "Pruebas" y "pages build and deployment" en `success`; título "Pasaporte Exportador IA" sin login; misma prueba E2E completa en Chromium contra https://angelapalma2303.github.io/nexathon/ con todos los resultados idénticos a los locales, 5 rutas sin desborde a 375 px y sin errores de consola; `/poc/` sigue en HTTP 200.
+
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
 | ID | Objetivo | Procedimiento | Criterio de éxito | Requiere humano |

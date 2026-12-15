@@ -4,19 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Nexathon | Login de prueba</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(145deg,#eef2ff,#f8fafc 60%,#e0f2fe);font:16px system-ui,sans-serif;color:#172033;padding:24px}.card{width:min(100%,420px);background:white;border:1px solid #e2e8f0;border-radius:24px;padding:36px;box-shadow:0 20px 60px #1e293b15}.brand{font-weight:800;letter-spacing:.12em;color:#4338ca;font-size:13px}h1{font-size:30px;letter-spacing:-.04em;margin:20px 0 8px}p{color:#526174;line-height:1.5}label{display:block;font-weight:600;margin:20px 0 8px}input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}input:focus,button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:#4338ca;color:white;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#3730a3}.hint{font-size:13px;background:#f1f5f9;border-radius:10px;padding:12px;margin-top:24px}.status{font-size:14px;margin-bottom:0}.ok{color:#166534}.error{color:#b91c1c}[hidden]{display:none!important}
-</style>
+<meta name="description" content="Pasaporte Exportador IA: inteligencia comercial, cumplimiento aduanero y trazabilidad blockchain para mipymes exportadoras peruanas. Prototipo NEXATON ADEX 2026.">
+<title>Pasaporte Exportador IA</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
 </head>
-<body><main class="card"><div class="brand">NEXATHON / DEMO</div>
-<section id="login"><h1>Iniciar sesión</h1><p>Accede al entorno de demostración.</p>
-<form id="form"><label for="email">Correo electrónico</label><input id="email" type="email" placeholder="demo@example.com" autocomplete="off" required><label for="password">Contraseña</label><input id="password" type="password" placeholder="Contraseña de prueba" autocomplete="off" required><button type="submit">Ingresar</button><p id="status" class="status" role="status" aria-live="polite"></p></form>
-<div class="hint"><strong>Credenciales ficticias</strong><br>Correo: demo@example.com<br>Contraseña: demo123<br>Solo para pruebas. No ingreses datos reales.</div></section>
-<section id="welcome" hidden><h1>¡Bienvenido!</h1><p class="ok">Inicio de sesión simulado correctamente.</p><button id="logout" type="button">Cerrar sesión</button></section>
-<noscript>Activa JavaScript para usar esta demostración.</noscript>
-</main><script>
-const form=document.getElementById('form'),email=document.getElementById('email'),password=document.getElementById('password'),status=document.getElementById('status'),login=document.getElementById('login'),welcome=document.getElementById('welcome');
-form.addEventListener('submit',e=>{e.preventDefault();if(email.value.trim().toLowerCase()==='demo@example.com'&&password.value==='demo123'){form.reset();status.textContent='';login.hidden=true;welcome.hidden=false;document.getElementById('logout').focus()}else{status.textContent='Credenciales de prueba incorrectas.';status.className='status error';password.value='';password.focus()}});
-document.getElementById('logout').addEventListener('click',()=>{welcome.hidden=true;login.hidden=false;email.focus()});
-</script></body></html>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra-sup">
+  <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir o cerrar el menú" aria-controls="nav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="marca" href="#/">
+    <img src="assets/img/logo.svg" alt="" width="34" height="34">
+    <span><strong>Pasaporte <span class="marca__ext">Exportador</span></strong> <span class="marca__ia">IA</span></span>
+  </a>
+  <div id="modo" class="modo" aria-live="polite"></div>
+</header>
+<div class="layout">
+  <nav id="nav" class="nav" aria-label="Navegación principal"></nav>
+  <main id="contenido" class="contenido" tabindex="-1">
+    <p class="cargando">Cargando…</p>
+  </main>
+</div>
+<footer class="pie">
+  Prototipo de NEXATON ADEX 2026 · Reto 3: Aduanas y Mercados. Selva Viva Agroexport S.R.L. es una empresa ficticia del caso.
+  No emite certificaciones oficiales ni autoriza exportaciones. ·
+  <a href="https://github.com/angelapalma2303/nexathon">Código fuente</a>
+</footer>
+<noscript><p class="vacio">Activa JavaScript para usar Pasaporte Exportador IA.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

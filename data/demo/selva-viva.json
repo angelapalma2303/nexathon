@@ -1,0 +1,295 @@
+{
+  "aviso": "Datos de DEMOSTRACIÓN. Selva Viva Agroexport S.R.L. es una empresa ficticia del caso oficial del Reto 3 de NEXATON ADEX 2026. Los datos marcados como \"Escenario ficticio\" fueron creados por el equipo para la demo.",
+  "version": 1,
+  "empresas": [
+    {
+      "id": "selva-viva",
+      "razonSocial": "Selva Viva Agroexport S.R.L.",
+      "ruc": null,
+      "region": "San Martín",
+      "ciudad": "Tarapoto",
+      "descripcion": "Mipyme agroexportadora de la Amazonía peruana (empresa ficticia del caso).",
+      "origenDatos": "Caso oficial ADEX",
+      "productos": [
+        {
+          "id": "camu-camu",
+          "nombreComercial": "Pulpa congelada de camu camu",
+          "nombreCientifico": "Myrciaria dubia",
+          "estadoFisico": "Congelado",
+          "conservacion": "Cadena de frío (congelado)",
+          "origenDatos": "Caso oficial ADEX"
+        },
+        {
+          "id": "aguaje",
+          "nombreComercial": "Pulpa congelada de aguaje",
+          "nombreCientifico": "Mauritia flexuosa",
+          "estadoFisico": "Congelado",
+          "conservacion": "Cadena de frío (congelado)",
+          "origenDatos": "Caso oficial ADEX"
+        }
+      ],
+      "mercados": [
+        "KR",
+        "DE"
+      ],
+      "caso": {
+        "fuente": "Reto 3 — Aduanas y Mercados, NEXATON ADEX 2026",
+        "contexto": "Tras una feria internacional recibió interés de compradores en Seúl y Hamburgo e intentó un primer envío aéreo de prueba.",
+        "hechos": [
+          {
+            "id": "clasificacion",
+            "texto": "Clasificó el producto bajo una subpartida de frutas frescas en lugar de preparaciones congeladas.",
+            "nivel": "critico"
+          },
+          {
+            "id": "lmr",
+            "texto": "Desconocía los límites máximos de residuos (LMR) de plaguicidas exigidos por la Unión Europea.",
+            "nivel": "medio"
+          },
+          {
+            "id": "origen",
+            "texto": "No tramitó a tiempo el Certificado de Origen bajo el TLC Perú–Corea.",
+            "nivel": "critico"
+          },
+          {
+            "id": "documentos",
+            "texto": "La carga quedó retenida en destino por inconsistencias entre factura comercial, packing list y certificado fitosanitario.",
+            "nivel": "critico"
+          },
+          {
+            "id": "costos",
+            "texto": "Los costos de almacenaje en frío superaron el valor de la mercancía.",
+            "nivel": "critico"
+          },
+          {
+            "id": "arancel",
+            "texto": "El importador coreano pagó un arancel completo que pudo ser del 0 % (escenario del caso; aplicabilidad por verificar).",
+            "nivel": "critico"
+          }
+        ]
+      }
+    }
+  ],
+  "expedientes": [
+    {
+      "id": "PEI-2026-SV-0001",
+      "publicId": "PEI-2026-SV-0001",
+      "version": 1,
+      "escenario": "A — operación con errores (reproduce el caso oficial)",
+      "origenDatos": "Escenario ficticio",
+      "creado": "2026-12-15T09:00:00.000Z",
+      "actualizado": "2026-12-15T09:00:00.000Z",
+      "empresaId": "selva-viva",
+      "producto": {
+        "id": "camu-camu",
+        "nombreComercial": "Pulpa congelada de camu camu",
+        "nombreCientifico": "Myrciaria dubia",
+        "estadoFisico": "Congelado",
+        "conservacion": "Cadena de frío (congelado)",
+        "origenDatos": "Caso oficial ADEX"
+      },
+      "mercado": {
+        "codigo": "KR",
+        "pais": "Corea del Sur",
+        "ciudad": "Seúl",
+        "importador": "Importador ficticio de demostración (Seúl)"
+      },
+      "transporte": "Aéreo (envío de prueba)",
+      "lote": {
+        "codigo": "SV-CC-2026-014",
+        "publicable": true
+      },
+      "cantidades": {
+        "bultos": 120,
+        "descripcion": "cajas de 10 kg"
+      },
+      "pesos": {
+        "neto": 1200,
+        "bruto": 1290,
+        "unidad": "kg"
+      },
+      "conservacion": "Congelado (-18 °C)",
+      "clasificacion": {
+        "declarada": "Subpartida de frutas frescas (capítulo 08, partida 08.10)",
+        "hs6": null,
+        "nacional10": null,
+        "destino": null,
+        "estado": "inconsistencia",
+        "nota": "El caso indica que se declaró como fruta fresca en lugar de preparación congelada. La clasificación candidata se sugiere en la etapa 3 (M4).",
+        "origenDatos": "Caso oficial ADEX"
+      },
+      "requisitos": [
+        {
+          "id": "clasificacion",
+          "categoria": "Arancelario",
+          "nombre": "Clasificación arancelaria validada (HS, subpartida nacional y destino)",
+          "estado": "inconsistencia",
+          "origen": "Caso oficial ADEX",
+          "nota": "Declarada como fruta fresca en lugar de preparación congelada.",
+          "accion": "Reclasificar como preparación congelada y validar con un agente de aduanas."
+        },
+        {
+          "id": "factura_comercial",
+          "categoria": "Documental",
+          "nombre": "Factura comercial consistente",
+          "estado": "inconsistencia",
+          "documento": "factura_comercial",
+          "origen": "Caso oficial ADEX",
+          "nota": "Inconsistente con packing list y certificado fitosanitario.",
+          "accion": "Conciliar factura, packing list y certificado (pesos, lote, producto, código)."
+        },
+        {
+          "id": "packing_list",
+          "categoria": "Documental",
+          "nombre": "Packing list consistente con la factura",
+          "estado": "inconsistencia",
+          "documento": "packing_list",
+          "origen": "Caso oficial ADEX",
+          "nota": "Inconsistente con la factura comercial y el certificado."
+        },
+        {
+          "id": "certificado_sanitario",
+          "categoria": "Sanitario",
+          "nombre": "Certificado fitosanitario o sanitario (tipo según producto y destino)",
+          "estado": "inconsistencia",
+          "documento": "certificado_sanitario",
+          "origen": "Caso oficial ADEX",
+          "nota": "El caso reporta un certificado fitosanitario inconsistente. El tipo de certificado exigible debe verificarse."
+        },
+        {
+          "id": "prueba_origen",
+          "categoria": "Origen y TLC",
+          "nombre": "Prueba de origen para TLC Perú–Corea",
+          "estado": "pendiente",
+          "documento": "prueba_origen",
+          "origen": "Caso oficial ADEX",
+          "nota": "No se tramitó a tiempo: el importador pagó el arancel completo.",
+          "accion": "Tramitar el certificado de origen del TLC Perú–Corea antes del embarque."
+        },
+        {
+          "id": "lmr",
+          "categoria": "Sanitario",
+          "nombre": "Evidencia de límites máximos de residuos (por sustancia activa)",
+          "estado": "verificacion_especializada",
+          "documento": "informe_laboratorio",
+          "origen": "Plantilla preliminar (etapa 2)",
+          "nota": "Requisitos de Corea por verificar en la etapa 3."
+        },
+        {
+          "id": "documento_transporte",
+          "categoria": "Logístico",
+          "nombre": "Documento de transporte",
+          "estado": "pendiente",
+          "documento": "documento_transporte",
+          "origen": "Plantilla preliminar (etapa 2)",
+          "nota": "El caso no aporta información."
+        }
+      ],
+      "beneficios": [
+        {
+          "acuerdo": "TLC Perú–Corea",
+          "arancelGeneral": null,
+          "arancelPreferencial": null,
+          "verificado": false,
+          "nota": "El caso plantea un arancel que pudo ser del 0 %; debe comprobarse con la clasificación, reglas de origen y fecha (etapa 3).",
+          "origenDatos": "Caso oficial ADEX"
+        }
+      ],
+      "documentos": [],
+      "hallazgos": [],
+      "trazabilidad": [
+        {
+          "evento": 1,
+          "nombre": "Creación del expediente",
+          "fecha": "2026-12-15T09:00:00.000Z",
+          "tipo": "declarado"
+        },
+        {
+          "evento": 2,
+          "nombre": "Identificación del lote",
+          "fecha": "2026-12-15T09:00:00.000Z",
+          "tipo": "declarado"
+        }
+      ],
+      "blockchain": [],
+      "historial": [
+        {
+          "fecha": "2026-12-15T09:00:00.000Z",
+          "accion": "Expediente creado (escenario A)",
+          "detalle": "Reproduce los hechos del caso oficial para la demostración."
+        }
+      ]
+    },
+    {
+      "id": "PEI-2026-SV-0002",
+      "publicId": "PEI-2026-SV-0002",
+      "version": 1,
+      "escenario": "Borrador — evaluación de Alemania",
+      "origenDatos": "Escenario ficticio",
+      "creado": "2026-12-15T09:00:00.000Z",
+      "actualizado": "2026-12-15T09:00:00.000Z",
+      "empresaId": "selva-viva",
+      "producto": {
+        "id": "camu-camu",
+        "nombreComercial": "Pulpa congelada de camu camu",
+        "nombreCientifico": "Myrciaria dubia",
+        "estadoFisico": "Congelado",
+        "conservacion": "Cadena de frío (congelado)",
+        "origenDatos": "Caso oficial ADEX"
+      },
+      "mercado": {
+        "codigo": "DE",
+        "pais": "Alemania",
+        "ciudad": "Hamburgo",
+        "importador": null
+      },
+      "transporte": null,
+      "lote": {
+        "codigo": null,
+        "publicable": false
+      },
+      "cantidades": null,
+      "pesos": {
+        "neto": null,
+        "bruto": null,
+        "unidad": "kg"
+      },
+      "conservacion": "Congelado",
+      "clasificacion": {
+        "hs6": null,
+        "nacional10": null,
+        "destino": null,
+        "estado": "pendiente",
+        "nota": "Se sugiere en la etapa 3 (M4)."
+      },
+      "requisitos": null,
+      "beneficios": [
+        {
+          "acuerdo": "Acuerdo Comercial Perú–Unión Europea",
+          "arancelGeneral": null,
+          "arancelPreferencial": null,
+          "verificado": false,
+          "nota": "Por verificar con fuentes oficiales (etapa 3)."
+        }
+      ],
+      "documentos": [],
+      "hallazgos": [],
+      "trazabilidad": [
+        {
+          "evento": 1,
+          "nombre": "Creación del expediente",
+          "fecha": "2026-12-15T09:00:00.000Z",
+          "tipo": "declarado"
+        }
+      ],
+      "blockchain": [],
+      "historial": [
+        {
+          "fecha": "2026-12-15T09:00:00.000Z",
+          "accion": "Expediente creado (borrador)",
+          "detalle": "El caso indica desconocimiento de los LMR exigidos por la UE."
+        }
+      ]
+    }
+  ]
+}

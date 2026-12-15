@@ -19,7 +19,7 @@ Entorno: servidor estático local + Chromium (Playwright) en el entorno del agen
 
 | ID | Prueba | Resultado | Evidencia |
 |---|---|---|---|
-| PV-01 | Módulos ES, `.mjs` (servido como `text/javascript`), librería QR local, Web Crypto y JSON | ✅ OK (local) | Lista PV-01 de `poc/` toda en ✅; sin errores de consola. **Pendiente: repetir en Pages tras fusionar** |
+| PV-01 | Módulos ES, `.mjs` (servido como `text/javascript`), librería QR local, Web Crypto y JSON | ✅ OK (local y **GitHub Pages**) | Lista PV-01 toda en ✅ en https://angelapalma2303.github.io/nexathon/poc/; sin errores de consola |
 | PV-02 | pdf.js: PDF digital y escaneado | ✅ OK | Factura: 1 página, 618 caracteres extraídos. Escaneado: 0 caracteres → advertencia "posible documento escaneado" |
 | PV-03 | SHA-256 navegador = Node = `sha256sum` | ✅ OK | Factura `be6eb02c…33dc`; alterada `7155c6e4…d5e4` (un dígito del peso neto); escaneado `a58e3517…1480`. Archivo cargado → identificado como copia alterada. Generación reproducible (2 corridas, mismos hashes) |
 | PV-08 | Funciones del núcleo sin servicios externos | 🟡 Parcial | Hash, lectura de PDF y QR no usan red. El modo demostrativo completo de la app se valida en la etapa 2 |
@@ -30,8 +30,25 @@ Entorno: servidor estático local + Chromium (Playwright) en el entorno del agen
 | — | Forma de la solicitud con SDK `@anthropic-ai/sdk` 1.21.0 | ✅ OK | `fetch` interceptado (sin red): `POST /v1/messages`, cabecera `anthropic-beta: server-side-fallback-2026-07-01`, clave en `Authorization: Bearer`, cuerpo con `fallbacks: "default"`, `output_config.format.type = json_schema`, `effort: medium` |
 | — | Responsive de `poc/` a 375 px | ✅ OK | Sin desborde horizontal |
 
+**Verificación en GitHub Pages (tras fusionar el PR #3, `main` @ `9fe549e`):** Actions "Pruebas" y "pages build and deployment" en `success`; `/poc/` HTTP 200; `pdf.min.mjs` servido como `text/javascript`; `factura-ficticia.pdf` descargado de Pages con SHA-256 `be6eb02c…33dc` (idéntico al manifiesto). En Chromium contra Pages: PV-01 ✅, PV-02 ✅, PV-03 ✅, PV-09 ✅ (5/5 RPC responden desde el origen `angelapalma2303.github.io`; Sepolia bloque 12 344 029), sin desborde a 375 px y sin errores de consola. La raíz sigue mostrando el login provisional.
+
 Comandos: `npm test` (18 pruebas unitarias) · `npm run test:contracts` (10 pruebas) · `npm run gen:poc` (regenera los PDF ficticios).
 Nota: el PDF "escaneado" se genera con una captura de Chromium; en otra máquina la imagen podría variar. El archivo versionado y su hash del manifiesto son la referencia.
+
+### Etapa 2 (2026-12-15, Claude Code) — interfaz y expediente
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Pruebas unitarias del dominio (`tests/unit/expediente.test.js`) | ✅ 10/10 (28/28 en total) | Plantillas por mercado, resumen y preparación, diagnóstico (inconsistencia bloquea; nunca "autorizado"), acciones prioritarias, documentos pendientes, ID público, expediente nuevo sin datos inventados, validación de empresa, demo escenario A bloqueado |
+| E2E Chromium (servidor local): carga sin login | ✅ | Título "Pasaporte Exportador IA"; sin campo de contraseña |
+| Panel ejecutivo | ✅ | 6 KPI; 2 expedientes (1 bloqueado); 4 inconsistencias; 12 documentos pendientes; exposición "No calculada"; 0 evidencias blockchain |
+| Pasaporte técnico `PEI-2026-SV-0001` | ✅ | Estado "Bloqueado por inconsistencias críticas"; 7 requisitos con etiqueta de origen; 13 eventos de trazabilidad |
+| Formulario de otra empresa | ✅ | Envío vacío muestra 3 errores; empresa nueva queda activa y el modo cambia a "Ingresado por el usuario" |
+| Crear expediente | ✅ | `PEI-2026-AF-0001`, "Pendiente de verificaciones", lote "No disponible" |
+| Persistencia, exportar, restablecer | ✅ | Expediente se conserva tras recargar; descarga JSON; restablecer vuelve a Selva Viva |
+| Responsive 375 px | ✅ | Sin desborde en las 5 rutas; menú lateral se abre con el botón |
+| Errores de consola | ✅ | Ninguno |
+
+Defecto encontrado y corregido durante la prueba: DEF-03 (abajo).
 
 ## 2. Pruebas de viabilidad (etapa 1) — plan
 
@@ -70,6 +87,8 @@ Se ejecutarán contra los 23 criterios de `ROADMAP.md` §3. Tipos previstos:
 |---|---|---|
 | DEF-01 | RPC `1rpc.io/sepolia` exige plan de pago por límite de uso | Resuelto: retirado de `js/core/networks.js` |
 | DEF-02 | RPC `rpc.sepolia.org` no responde | Resuelto: retirado |
+| DEF-03 | Al guardar otra empresa la vista no se redibujaba (misma URL) y el expediente se creaba para la empresa anterior | Resuelto: la vista Empresa se redibuja tras guardar |
+| DEF-04 | Desborde horizontal de la barra superior a 375 px | Resuelto: la marca se abrevia en pantallas pequeñas |
 
 ## 5. Limitaciones del entorno de los agentes
 - La API `repos/.../pages` no es accesible desde la sesión de Claude Code; el modo de despliegue se infiere del flujo "pages build and deployment".

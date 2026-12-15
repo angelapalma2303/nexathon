@@ -24,14 +24,15 @@ Responde siete preguntas: ¿dónde exportar?, ¿cómo competir?, ¿qué requisit
 |---|---|
 | 0 — Inicialización y continuidad | ✅ Completada (2026-12-15) |
 | 1 — Validación técnica temprana | ⏳ En curso: arquitectura aprobada; página de pruebas `poc/`, contrato y intermediario de IA listos; faltan las pruebas con credenciales |
-| 2–8 | Por iniciar |
+| 2 — Interfaz y expediente | ✅ Base completada: aplicación sin login, panel ejecutivo, pasaporte técnico, perfil de empresa y datos locales |
+| 3–8 | Por iniciar |
 
-Actualmente la URL publicada muestra un **login provisional** que solo sirve para verificar la publicación; no es parte del producto. Por decisión del equipo la demo **no tendrá inicio de sesión** y el login se reemplazará al aprobarse la arquitectura.
+La URL publicada abre directamente la aplicación, **sin inicio de sesión** (DH-13), con el caso Selva Viva Agroexport precargado. Los módulos de mercados, auditoría, blockchain y finanzas se incorporan en las etapas 3–7.
 
 ## Instrucciones de ejecución
 
 - **Usuarios y jurado:** abrir https://angelapalma2303.github.io/nexathon/ en cualquier navegador. No requiere instalación ni cuenta.
-- **Validación técnica (etapa 1):** https://angelapalma2303.github.io/nexathon/poc/ (tras fusionar en `main`).
+- **Validación técnica (etapa 1):** https://angelapalma2303.github.io/nexathon/poc/.
 - **Desarrollo:** servir la carpeta con cualquier servidor estático (p. ej., `python3 -m http.server`). Pruebas: `npm ci && npm test && npm run test:contracts` (Node 22). Instrucciones para agentes en [`AGENTS.md`](AGENTS.md); despliegue del contrato en [`contracts/README.md`](contracts/README.md); intermediario de IA en [`worker/README.md`](worker/README.md).
 
 ## Tecnologías

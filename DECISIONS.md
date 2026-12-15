@@ -45,7 +45,7 @@ Estados: **propuesta** · **aprobada** · **rechazada** · **reemplazada**.
 | D-012 | Etiquetas de origen de datos y niveles de evidencia | propuesta |
 | D-013 | Datos de mercado curados y estáticos con fuentes | propuesta |
 | D-014 | Alcance del MVP | reemplazada por DH-01…DH-15 y `PROJECT_BRIEF.md` §B.3 |
-| D-015 | Tratamiento del login de prueba | reemplazada por DH-13 (ejecución sujeta a D-006) |
+| D-015 | Tratamiento del login de prueba | reemplazada por DH-13 (ejecutada en la etapa 2: login retirado) |
 | D-016 | `.nojekyll` y nuevo flujo de CI de pruebas | aprobada |
 | D-017 | Librerías: pdf.js, ethers v6, Chart.js/ECharts, generador QR | propuesta |
 | D-018 | Producto foco del guion de demo: camu camu | propuesta |
@@ -157,7 +157,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Estado:** reemplazada (2026-12-15) por DH-01…DH-15 y `PROJECT_BRIEF.md` §B.3. Priorización en `ROADMAP.md`.
 
 ### D-015 — Login de prueba
-- **Estado:** reemplazada (2026-12-15) por DH-13 (sin login). El reemplazo efectivo del archivo se hará al aprobarse D-006.
+- **Estado:** reemplazada (2026-12-15) por DH-13 (sin login). Ejecutada en la etapa 2: `index.html` es la aplicación; el login queda en el historial (commit `085b1c4`).
 
 ### D-016 — Publicación y CI
 - **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
@@ -183,6 +183,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** expedientes en IndexedDB + exportar/importar JSON; datos de demo en el repositorio; la blockchain como registro compartido de hashes/versiones/eventos para verificación entre dispositivos.
 - **Alternativas:** Cloudflare KV/D1 o Supabase (sincronización completa; más superficie de seguridad y datos sensibles fuera del equipo).
+- **Nota (2026-12-15):** la etapa 2 usa `localStorage` (más simple que IndexedDB para el volumen actual) con exportar/importar JSON (`js/state/store.js`). Sigue sujeta a aprobación; migrar a IndexedDB si se guardan PDF.
 
 ### D-021 — Procesamiento PDF
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
@@ -211,6 +212,7 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-026 — Modelo de datos del expediente
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** esquema JSON de `ARCHITECTURE.md` §4; campos marcados como no publicables nunca salen a la vista pública ni a la cadena.
+- **Nota (2026-12-15):** implementado en `js/domain/expediente.js` y `data/demo/selva-viva.json` para la etapa 2; sujeto a revisión.
 
 ### D-027 — Recomendación de mercado
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
@@ -223,3 +225,4 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-029 — Identidad visual
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** paleta basada en verdes amazónicos, esmeralda, tierra y dorado moderado, validada con contraste WCAG AA; tipografía legible autoalojada (sin dependencia de CDN); se define en la etapa 2.
+- **Nota (2026-12-15):** primera versión aplicada en `assets/css/app.css` (verde selva `#0f5132`, esmeralda `#0b7a5a`, hoja `#2fa37a`, tierra `#8a5a2b`, dorado `#c9a24a` solo en acentos; texto `#16231d`/`#53645b`) y logo `assets/img/logo.svg`. Tipografía del sistema (sin descargas). Pendiente de revisión del equipo.

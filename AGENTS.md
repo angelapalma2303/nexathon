@@ -140,9 +140,15 @@ Después del push a `main`:
 - Uso desde el navegador, sin instalar programas en las computadoras del equipo ni del jurado.
 - Pitch + demo: **máximo 3 minutos**.
 
-## 11. Login provisional
+## 11. Acceso sin login (DH-13)
 
-`index.html` contiene un login estático (commit `085b1c4`) creado solo para verificar la publicación. Credenciales ficticias visibles en la página; validación en el cliente; **no es autenticación real** ni parte del producto. Por DH-13 la demo **no tendrá inicio de sesión**: se reemplazará por la aplicación real **cuando el equipo apruebe la arquitectura** (D-006), conservando el historial de Git.
+Desde la etapa 2, `index.html` es la aplicación y abre directamente la demo, **sin inicio de sesión**. El login provisional (commit `085b1c4`) se retiró y queda solo en el historial de Git; no debe volver a agregarse.
+
+## 11-bis. Estructura del código (etapa 2)
+- `index.html` + `assets/` (CSS, logo) — aplicación (SPA por hash).
+- `js/app.js` (arranque y rutas) · `js/ui/` (DOM seguro con `textContent`, etiquetas de origen) · `js/views/` (una vista por sección) · `js/domain/` (lógica determinista con pruebas) · `js/state/` (estado local) · `js/core/` (hash, PDF, RPC, QR).
+- `data/demo/` datos del caso; `poc/` página de validación técnica; `contracts/`, `worker/` servicios externos.
+- Regla: la lógica que decide estados o cálculos va en `js/domain/` con pruebas en `tests/unit/`; las vistas solo muestran.
 
 ## 12. Plantilla de traspaso (añadir en `PROGRESS.md`)
 

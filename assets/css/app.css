@@ -1,4 +1,4 @@
-/* Pasaporte Exportador IA — identidad "empresarial moderno con identidad amazónica" (DH-15, D-029 propuesta).
+/* Sello Perú — identidad "empresarial moderno con identidad amazónica" (DH-15, D-029 propuesta).
    Paleta: verde selva, esmeralda, tierra y dorado moderado. Contraste de texto >= 4.5:1 (WCAG AA). */
 :root {
   --selva: #0f5132;        /* verde oscuro principal */
@@ -271,3 +271,6 @@ input:not([type=checkbox]), select { font: inherit; font-weight: 400; padding: 9
   .layout { display: block; }
   .card, .kpi { box-shadow: none; break-inside: avoid; }
 }
+
+/* Identidad Sello Perú: emblema facilitado por el equipo. */
+.marca__identidad{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}.marca__lema{font-size:10px;font-weight:500;letter-spacing:.015em;margin-top:3px}.marca img{object-fit:contain;flex-shrink:0}@media(max-width:375px){.marca__lema{font-size:9px}}

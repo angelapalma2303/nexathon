@@ -1,0 +1,694 @@
+{
+  "contractName": "EvidenceRegistry",
+  "sourceName": "EvidenceRegistry.sol",
+  "compiler": "solc 0.8.28+commit.7893614a.Emscripten.clang",
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun"
+  },
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "docHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "AlreadyRegistered",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "expected",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "given",
+          "type": "uint32"
+        }
+      ],
+      "name": "BadVersion",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyHash",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotRegistrar",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "prevHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "PreviousAlreadySuperseded",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "prevHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "PreviousFromOtherExpediente",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TextTooLong",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "prevHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "UnknownPrevious",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "eventType",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "evidenceHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "registrar",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "EventLogged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "docHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "prevHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "version",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "docType",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "eventType",
+          "type": "uint8"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "registrar",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "EvidenceRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "name": "PublicLabelSet",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "name": "RegistrarUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_TEXT",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "i",
+          "type": "uint256"
+        }
+      ],
+      "name": "eventAt",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "expedienteId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "eventType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "evidenceHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "timestamp",
+              "type": "uint64"
+            },
+            {
+              "internalType": "address",
+              "name": "registrar",
+              "type": "address"
+            },
+            {
+              "internalType": "string",
+              "name": "note",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct EvidenceRegistry.LogEvent",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "eventCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "i",
+          "type": "uint256"
+        }
+      ],
+      "name": "evidenceAt",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "expedienteId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "docHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "prevHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "version",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "docType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "eventType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "timestamp",
+              "type": "uint64"
+            },
+            {
+              "internalType": "address",
+              "name": "registrar",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct EvidenceRegistry.Evidence",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "evidenceCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "docHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "findByHash",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "found",
+          "type": "bool"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "expedienteId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "docHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "prevHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "version",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "docType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "eventType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "timestamp",
+              "type": "uint64"
+            },
+            {
+              "internalType": "address",
+              "name": "registrar",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct EvidenceRegistry.Evidence",
+          "name": "evidence",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bool",
+          "name": "isCurrent",
+          "type": "bool"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "supersededBy",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "publicLabel",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "eventType",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "evidenceHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "note",
+          "type": "string"
+        }
+      ],
+      "name": "registerEvent",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "docHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "prevHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "version",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "docType",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint8",
+          "name": "eventType",
+          "type": "uint8"
+        }
+      ],
+      "name": "registerEvidence",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "registrars",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "expedienteId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "name": "setPublicLabel",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "name": "setRegistrar",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalEvidences",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b505f80546001600160a01b031916339081178255808252600160208190526040808420805460ff1916909217909155519091907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0908290a36040516001815233907faa29e9c7319872059973646686bcb05675a1351529119ca980b4ad90e73d72649060200160405180910390a2611537806100a95f395ff3fe608060405234801561000f575f5ffd5b50600436106100f0575f3560e01c8063abf8958911610093578063d671da2111610063578063d671da211461023d578063f2fde38b1461025c578063f8aef58d1461026f578063fd1ec4c814610282575f5ffd5b8063abf89589146101d5578063b4f686d9146101f5578063bc3e693114610215578063c1bf1dcf14610228575f5ffd5b806389aeca76116100ce57806389aeca76146101525780638da5cb5b14610184578063a4019835146101ae578063a81e230b146101b6575f5ffd5b80631fc43017146100f45780632c3650bb1461011d57806351c989911461012f575b5f5ffd5b610107610102366004610ef4565b610295565b6040516101149190610f90565b60405180910390f35b6002545b604051908152602001610114565b61014261013d366004610f9f565b6103ae565b6040516101149493929190610fb6565b610174610160366004610ffc565b60016020525f908152604090205460ff1681565b6040519015158152602001610114565b5f54610196906001600160a01b031681565b6040516001600160a01b039091168152602001610114565b610121608c81565b6101216101c4366004610f9f565b5f9081526004602052604090205490565b6101e86101e3366004610f9f565b6104e1565b604051610114919061104a565b610208610203366004610ef4565b610578565b604051610114919061105c565b6101216102233660046110d4565b6106ff565b61023b610236366004611139565b610b12565b005b61012161024b366004610f9f565b5f9081526005602052604090205490565b61023b61026a366004610ffc565b610bc1565b61023b61027d3660046111b6565b610c6b565b6101216102903660046111fd565b610d14565b60408051610100810182525f80825260208201819052918101829052606081018290526080810182905260a0810182905260c0810182905260e08101919091525f838152600460205260409020805460029190849081106102f8576102f861125f565b905f5260205f200154815481106103115761031161125f565b5f9182526020918290206040805161010081018252600590930290910180548352600181015493830193909352600283015490820152600382015463ffffffff8116606083015260ff6401000000008204811660808401526501000000000082041660a08301526001600160401b0366010000000000009091041660c08201526004909101546001600160a01b031660e082015290505b92915050565b60408051610100810182525f80825260208201819052918101829052606081018290526080810182905260a0810182905260c0810182905260e081018290525f83815260066020526040812054819080820361041357505f93508391508190506104da565b6002610420600183611287565b815481106104305761043061125f565b5f9182526020808320604080516101008101825260059094029091018054845260018082015485850152600282015485840152600382015463ffffffff8116606087015260ff6401000000008204811660808801526501000000000082041660a08701526001600160401b0366010000000000009091041660c08601526004909101546001600160a01b031660e08501528a85526007909252909220549196509450801593509150505b9193509193565b60086020525f9081526040902080546104f99061129a565b80601f01602080910402602001604051908101604052809291908181526020018280546105259061129a565b80156105705780601f1061054757610100808354040283529160200191610570565b820191905f5260205f20905b81548152906001019060200180831161055357829003601f168201915b505050505081565b6105c16040518060c001604052805f81526020015f60ff1681526020015f81526020015f6001600160401b031681526020015f6001600160a01b03168152602001606081525090565b5f838152600560205260409020805460039190849081106105e4576105e461125f565b905f5260205f200154815481106105fd576105fd61125f565b5f9182526020918290206040805160c081018252600590930290910180548352600181015460ff169383019390935260028301549082015260038201546001600160401b03811660608301526001600160a01b03600160401b90910416608082015260048201805491929160a0840191906106779061129a565b80601f01602080910402602001604051908101604052809291908181526020018280546106a39061129a565b80156106ee5780601f106106c5576101008083540402835291602001916106ee565b820191905f5260205f20905b8154815290600101906020018083116106d157829003601f168201915b505050505081525050905092915050565b335f9081526001602052604081205460ff1661072e57604051632ad9535160e01b815260040160405180910390fd5b8561074c57604051631c37cddf60e21b815260040160405180910390fd5b5f868152600660205260409020541561078057604051633be57b3960e11b8152600481018790526024015b60405180910390fd5b846107c0578363ffffffff166001146107bb57604051631aa7f5eb60e31b81526001600482015263ffffffff85166024820152604401610777565b6108ee565b5f85815260066020526040812054908190036107f25760405163f792cb9360e01b815260048101879052602401610777565b5f6002610800600184611287565b815481106108105761081061125f565b905f5260205f209060050201905088815f01541461084457604051631da6668f60e21b815260048101889052602401610777565b5f878152600760205260409020541561087357604051637b879c8760e01b815260048101889052602401610777565b60038101546108899063ffffffff1660016112d2565b63ffffffff168663ffffffff16146108db5760038101546108b19063ffffffff1660016112d2565b604051631aa7f5eb60e31b815263ffffffff91821660048201529087166024820152604401610777565b50505f8581526007602052604090208690555b600280549050905060026040518061010001604052808981526020018881526020018781526020018663ffffffff1681526020018560ff1681526020018460ff168152602001426001600160401b03168152602001336001600160a01b0316815250908060018154018082558091505060019003905f5260205f2090600502015f909190919091505f820151815f015560208201518160010155604082015181600201556060820151816003015f6101000a81548163ffffffff021916908363ffffffff16021790555060808201518160030160046101000a81548160ff021916908360ff16021790555060a08201518160030160056101000a81548160ff021916908360ff16021790555060c08201518160030160066101000a8154816001600160401b0302191690836001600160401b0316021790555060e0820151816004015f6101000a8154816001600160a01b0302191690836001600160a01b03160217905550505060045f8881526020019081526020015f2081908060018154018082558091505060019003905f5260205f20015f9091909190915055806001610a9791906112ee565b5f8781526006602090815260409182902092909255805187815263ffffffff87169281019290925260ff85811683830152841660608301526080820183905251339188918a917f4811b8b66c8fc944759a9560e8b2794503bf4be56d1a84c758d45e73b5c58322919081900360a00190a49695505050505050565b5f546001600160a01b03163314610b3c576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b038216610b635760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b0382165f81815260016020908152604091829020805460ff191685151590811790915591519182527faa29e9c7319872059973646686bcb05675a1351529119ca980b4ad90e73d7264910160405180910390a25050565b5f546001600160a01b03163314610beb576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b038116610c125760405163d92e233d60e01b815260040160405180910390fd5b5f80546040516001600160a01b03808516939216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a35f80546001600160a01b0319166001600160a01b0392909216919091179055565b335f9081526001602052604090205460ff16610c9a57604051632ad9535160e01b815260040160405180910390fd5b608c811115610cbc5760405163d88051b560e01b815260040160405180910390fd5b5f838152600860205260409020610cd4828483611360565b50827fb07fff1ffc33fba012c1c6baa1b8077f41f54913708e067fbccaa41e5842d6138383604051610d07929190611419565b60405180910390a2505050565b335f9081526001602052604081205460ff16610d4357604051632ad9535160e01b815260040160405180910390fd5b608c821115610d655760405163d88051b560e01b815260040160405180910390fd5b600380549050905060036040518060c001604052808881526020018760ff168152602001868152602001426001600160401b03168152602001336001600160a01b0316815260200185858080601f0160208091040260200160405190810160405280939291908181526020018383808284375f920182905250939094525050835460018181018655948252602091829020845160059092020190815590830151938101805460ff90951660ff19909516949094179093555060408101516002830155606081015160038301805460808401516001600160a01b0316600160401b026001600160e01b03199091166001600160401b039093169290921791909117905560a08101519091906004820190610e7e9082611447565b5050505f868152600560209081526040808320805460018101825590845292829020909201839055815160ff88168152908101869052908101829052339087907fd9b523118c7318f3209a840a3ef7f85d9ebe1d6b828d4cf428fe12d2b06358819060600160405180910390a395945050505050565b5f5f60408385031215610f05575f5ffd5b50508035926020909101359150565b80518252602081015160208301526040810151604083015263ffffffff606082015116606083015260ff608082015116608083015260ff60a08201511660a083015260c0810151610f7060c08401826001600160401b03169052565b5060e0810151610f8b60e08401826001600160a01b03169052565b505050565b61010081016103a88284610f14565b5f60208284031215610faf575f5ffd5b5035919050565b84151581526101608101610fcd6020830186610f14565b921515610120820152610140015292915050565b80356001600160a01b0381168114610ff7575f5ffd5b919050565b5f6020828403121561100c575f5ffd5b61101582610fe1565b9392505050565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b602081525f611015602083018461101c565b602081528151602082015260ff6020830151166040820152604082015160608201526001600160401b03606083015116608082015260018060a01b0360808301511660a08201525f60a083015160c0808401526110bc60e084018261101c565b949350505050565b803560ff81168114610ff7575f5ffd5b5f5f5f5f5f5f60c087890312156110e9575f5ffd5b863595506020870135945060408701359350606087013563ffffffff81168114611111575f5ffd5b925061111f608088016110c4565b915061112d60a088016110c4565b90509295509295509295565b5f5f6040838503121561114a575f5ffd5b61115383610fe1565b915060208301358015158114611167575f5ffd5b809150509250929050565b5f5f83601f840112611182575f5ffd5b5081356001600160401b03811115611198575f5ffd5b6020830191508360208285010111156111af575f5ffd5b9250929050565b5f5f5f604084860312156111c8575f5ffd5b8335925060208401356001600160401b038111156111e4575f5ffd5b6111f086828701611172565b9497909650939450505050565b5f5f5f5f5f60808688031215611211575f5ffd5b85359450611221602087016110c4565b93506040860135925060608601356001600160401b03811115611242575f5ffd5b61124e88828901611172565b969995985093965092949392505050565b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b818103818111156103a8576103a8611273565b600181811c908216806112ae57607f821691505b6020821081036112cc57634e487b7160e01b5f52602260045260245ffd5b50919050565b63ffffffff81811683821601908111156103a8576103a8611273565b808201808211156103a8576103a8611273565b634e487b7160e01b5f52604160045260245ffd5b601f821115610f8b57805f5260205f20601f840160051c8101602085101561133a5750805b601f840160051c820191505b81811015611359575f8155600101611346565b5050505050565b6001600160401b0383111561137757611377611301565b61138b83611385835461129a565b83611315565b5f601f8411600181146113bc575f85156113a55750838201355b5f19600387901b1c1916600186901b178355611359565b5f83815260208120601f198716915b828110156113eb57868501358255602094850194600190920191016113cb565b5086821015611407575f1960f88860031b161c19848701351681555b505060018560011b0183555050505050565b60208152816020820152818360408301375f818301604090810191909152601f909201601f19160101919050565b81516001600160401b0381111561146057611460611301565b6114748161146e845461129a565b84611315565b6020601f8211600181146114a6575f831561148f5750848201515b5f19600385901b1c1916600184901b178455611359565b5f84815260208120601f198516915b828110156114d557878501518255602094850194600190920191016114b5565b50848210156114f257868401515f19600387901b60f8161c191681555b50505050600190811b0190555056fea2646970667358221220766bdd914e5a98c1436da59b581afeadb83487b0b6576bb706f75c9f90167d8e64736f6c634300081c0033"
+}

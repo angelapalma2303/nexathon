@@ -36,17 +36,17 @@ Estados: **propuesta** · **aprobada** · **rechazada** · **reemplazada**.
 | D-003 | Restricciones Web3: testnet, sin dinero real, sin token, solo hashes en cadena | aprobada |
 | D-004 | Ningún secreto en cliente ni repositorio | aprobada |
 | D-005 | Etapa 0 en rama de trabajo + PR | aprobada |
-| D-006 | Arquitectura frontend: estático sin compilación | propuesta |
-| D-007 | Intermediario serverless (Cloudflare Worker) para IA | propuesta |
-| D-008 | Proveedor y modelo de IA | propuesta (integración por API real aprobada por DH-08) |
-| D-009 | Mecanismo Web3: contrato propio `EvidenceRegistry` | propuesta (blockchain real en testnet aprobada por DH-09) |
-| D-010 | Testnet: Sepolia principal, Base Sepolia respaldo | propuesta |
-| D-011 | Control de escritura: MetaMask con lista de registradores; relayer opcional | propuesta |
+| D-006 | Arquitectura frontend: estático sin compilación | aprobada |
+| D-007 | Intermediario serverless (Cloudflare Worker) para IA | aprobada |
+| D-008 | Proveedor y modelo de IA | aprobada |
+| D-009 | Mecanismo Web3: contrato propio `EvidenceRegistry` | aprobada |
+| D-010 | Testnet: Sepolia principal, Base Sepolia respaldo | aprobada |
+| D-011 | Control de escritura: MetaMask con lista de registradores; relayer opcional | aprobada |
 | D-012 | Etiquetas de origen de datos y niveles de evidencia | propuesta |
 | D-013 | Datos de mercado curados y estáticos con fuentes | propuesta |
 | D-014 | Alcance del MVP | reemplazada por DH-01…DH-15 y `PROJECT_BRIEF.md` §B.3 |
 | D-015 | Tratamiento del login de prueba | reemplazada por DH-13 (ejecución sujeta a D-006) |
-| D-016 | `.nojekyll` y nuevo flujo de CI de pruebas | propuesta |
+| D-016 | `.nojekyll` y nuevo flujo de CI de pruebas | aprobada |
 | D-017 | Librerías: pdf.js, ethers v6, Chart.js/ECharts, generador QR | propuesta |
 | D-018 | Producto foco del guion de demo: camu camu | propuesta |
 | D-019 | Convención de idioma | propuesta |
@@ -111,36 +111,36 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Descripción:** la sesión de Claude Code publica en `claude/sweet-hypatia-urrd2w` y abre PR hacia `main`. El PR #1 se fusionó a pedido del equipo (merge commit `17295df`).
 
 ### D-006 — Arquitectura frontend
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente (equipo humano) · **Estado:** propuesta.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** sitio estático **sin compilación** (HTML/CSS/JS con módulos ES nativos), SPA por hash, librerías en `vendor/`. Detalle en `ARCHITECTURE.md` §3.
 - **Justificación:** compatible con el despliegue actual de Pages, sin configuración adicional, editable por cualquier agente o integrante, fácil de sustentar.
 - **Alternativas:** Vite + React/TS con despliegue por Actions; Vite + Preact/Lit; Streamlit (descartado: requiere servidor).
 - **Al aprobarse:** se reemplaza el login provisional por la aplicación (DH-13), conservando el historial.
 
 ### D-007 — Intermediario serverless para IA
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** **Cloudflare Worker** con endpoints fijos (`/api/ai/extract`, `/api/ai/analyze`), clave de IA como secreto, CORS restringido a `angelapalma2303.github.io`, límites de tamaño y frecuencia, y tope de gasto en el proveedor de IA.
 - **Justificación:** capa gratuita, despliegue sin instalar nada (panel web), latencia baja, secretos cifrados.
 - **Alternativas:** Vercel Functions, Netlify Functions, Supabase Edge Functions, Deno Deploy (equivalentes); Google Apps Script (lento); "trae tu propia clave" (expone la clave; descartado para la demo).
 
 ### D-008 — Proveedor y modelo de IA
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta. *(La integración por API real está aprobada por DH-08.)*
-- **Descripción:** **Claude API (Anthropic)** como proveedor principal; modelo por defecto propuesto `claude-opus-5-5`; el equipo decide si usa un modelo más económico (`claude-sonnet-5-5`, `claude-haiku-5-5`) para extracción y fija el presupuesto. Comparativa y costos en `ARCHITECTURE.md` §6.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada. *(La integración por API real está aprobada por DH-08.)*
+- **Descripción:** **Claude API (Anthropic)** como proveedor principal (aprobado). El presupuesto exacto lo fija el integrante que configura la cuenta (tope sugerido USD 10–20); modelo por defecto propuesto `claude-opus-5-5`; el equipo decide si usa un modelo más económico (`claude-sonnet-5-5`, `claude-haiku-5-5`) para extracción y fija el presupuesto. Comparativa y costos en `ARCHITECTURE.md` §6.
 - **Justificación:** entrada PDF nativa (incluida lectura visual de escaneados), salidas estructuradas con esquema JSON, calidad en clasificación y requisitos.
 - **Alternativas:** Google Gemini (capa gratuita), OpenAI, modelos abiertos vía Groq, IA en el navegador (WebLLM/Transformers.js).
 
 ### D-009 — Mecanismo Web3
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta. *(Blockchain real en testnet aprobada por DH-09/DH-11.)*
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada. *(Blockchain real en testnet aprobada por DH-09/DH-11.)*
 - **Descripción:** contrato propio **`EvidenceRegistry`** (Solidity, solo agregar, lista de registradores, vistas públicas) desplegado con Remix; respaldo local (hash + cadena de hashes local rotulada). Diseño en `ARCHITECTURE.md` §7.1.
 - **Alternativas:** Ethereum Attestation Service (respaldo), OpenTimestamps (confirmación lenta), Hedera HCS, IPFS para documentos (descartado por privacidad), solo simulación (descartado por DH-09).
 
 ### D-010 — Testnet
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
-- **Descripción:** **Ethereum Sepolia** principal; **Base Sepolia** respaldo y ruta de producción de bajo costo. Decisión final tras la prueba de *faucets* (etapa 1). Comparativa en `ARCHITECTURE.md` §7.2.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
+- **Descripción:** **Ethereum Sepolia** principal; **Base Sepolia** respaldo y ruta de producción de bajo costo. Aprobado el esquema; si el *faucet* de Sepolia falla en PV-05 se usa Base Sepolia sin nueva aprobación. Comparativa en `ARCHITECTURE.md` §7.2.
 - **Alternativas:** Polygon Amoy, Arbitrum Sepolia, Hedera testnet.
 
 ### D-011 — Control de escritura blockchain
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** escrituras firmadas con **MetaMask** por integrantes cuyas direcciones están en `registrars`; vista pública sin escritura. *Relayer* en el Worker solo como opción, protegido por código de operador y límites.
 - **Alternativas:** solo relayer (firmas indistinguibles, clave en servidor); escritura abierta (descartada: incumple el control requerido).
 
@@ -160,13 +160,15 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 - **Estado:** reemplazada (2026-12-15) por DH-13 (sin login). El reemplazo efectivo del archivo se hará al aprobarse D-006.
 
 ### D-016 — Publicación y CI
-- **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
+- **Fecha:** 2026-12-15 · **Responsable:** equipo humano (aprobada 2026-12-15) · **Estado:** aprobada.
 - **Descripción:** mantener Pages desde `main`; agregar `.nojekyll`; reemplazar `jekyll-docker.yml` por un flujo de pruebas en Node (reglas, finanzas, hashing, compilación del contrato).
+- **Ejecución (2026-12-15):** `.nojekyll` agregado; `jekyll-docker.yml` eliminado; `.github/workflows/pruebas.yml` creado.
 - **Alternativas:** mantener Jekyll (riesgo con Liquid y carpetas `_`); despliegue por Actions (solo si se aprueba una arquitectura con compilación).
 
 ### D-017 — Librerías
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** pdf.js, ethers.js v6, Chart.js (o ECharts), generador de QR en cliente, Web Crypto API; copiadas en `vendor/` con licencias.
+- **Nota (2026-12-15):** para las pruebas de viabilidad de la etapa 1 se copiaron en `vendor/` pdf.js 4.10.38, ethers 6.17.0 y qrcode-generator 1.5.2 (ver `vendor/README.md`). Siguen sujetas a esta decisión; la librería de gráficos no se ha elegido.
 - **Alternativas:** viem; ApexCharts; jsPDF para informes.
 
 ### D-018 — Producto foco del guion
@@ -185,11 +187,13 @@ Todas: **Fecha** 2026-12-15 · **Responsable de aprobación:** equipo humano (in
 ### D-021 — Procesamiento PDF
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** texto con pdf.js en el navegador; si no hay texto (escaneado) → advertencia y opción de lectura visual por la IA o revisión manual.
+- **Nota (2026-12-15):** validado en PV-02 (`js/core/pdf.js`).
 - **Alternativas:** OCR en el navegador (Tesseract.js: pesado y lento); procesar todo en el servidor (envía siempre el archivo a terceros).
 
 ### D-022 — Documentos ficticios de prueba
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.
 - **Descripción:** generados por script reproducible (`tools/`), con marca de agua "DOCUMENTO FICTICIO — DEMOSTRACIÓN", sin logotipos, sellos ni formatos de entidades reales. Conjuntos: escenario A (con errores), escenario B (subsanado), copia alterada para la prueba de integridad.
+- **Nota (2026-12-15):** aplicado a los PDF de las pruebas de viabilidad (`tools/generate-poc-pdfs.mjs`).
 
 ### D-023 — Vista pública QR
 - **Fecha:** 2026-12-15 · **Responsable:** pendiente · **Estado:** propuesta.

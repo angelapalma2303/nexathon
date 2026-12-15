@@ -18,7 +18,7 @@ Leyenda de estado: ✅ completada · ⏳ en curso · ⬜ pendiente · ⛔ bloque
 | Etapa | Nombre | Estado | Depende de |
 |---|---|---|---|
 | 0 | Inicialización y continuidad | ✅ (2026-12-15) | — |
-| 1 | Validación técnica temprana (pruebas de viabilidad) | ⬜ | Aprobación de arquitectura; credenciales externas |
+| 1 | Validación técnica temprana (pruebas de viabilidad) | ⏳ (PV-01/02/03/09 ✅ locales; PV-04…07 esperan credenciales) | Arquitectura aprobada ✅; credenciales externas |
 | 2 | Interfaz y expediente exportador | ⬜ | D-006, D-026, D-029 |
 | 3 | Inteligencia comercial y regulación | ⬜ | D-013, investigación de fuentes |
 | 4 | Auditoría documental | ⬜ | Etapa 1 (IA, PDF), D-022 |

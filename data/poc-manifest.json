@@ -1,0 +1,22 @@
+{
+  "aviso": "Documentos FICTICIOS para pruebas de viabilidad. Hashes SHA-256 calculados con Node.js al generarlos.",
+  "generado": "2026-12-15",
+  "ruta": "demo/pdf/poc/",
+  "archivos": {
+    "factura-ficticia.pdf": {
+      "sha256": "be6eb02cd08296a3c2a633f2bc52ad3012c08c3ce855bae5fe6e2ba99d5533dc",
+      "descripcion": "Factura ficticia digital (original)",
+      "tieneTexto": true
+    },
+    "factura-ficticia-alterada.pdf": {
+      "sha256": "7155c6e408bb21aaf7b1c75985f3cc77166f60f20672b2e5fee97c0d01abd5e4",
+      "descripcion": "Copia alterada: peso neto 1 200,00 → 1 260,00 kg",
+      "tieneTexto": true
+    },
+    "escaneado-ficticio.pdf": {
+      "sha256": "a58e3517db9ce5a784759dc08a32a6ce3522a09aa7b934c9022a2b5a5c181480",
+      "descripcion": "Packing list ficticio solo con imagen (simula escaneo)",
+      "tieneTexto": false
+    }
+  }
+}

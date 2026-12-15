@@ -1,0 +1,21 @@
+{
+  "name": "pasaporte-exportador-ia",
+  "private": true,
+  "description": "Pasaporte Exportador IA — NEXATON ADEX 2026, Reto 3. Herramientas de desarrollo y pruebas (la app publicada no requiere compilación).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "compile:contracts": "node tools/compile-contracts.mjs",
+    "test:contracts": "node tools/compile-contracts.mjs && hardhat test",
+    "gen:poc": "node tools/generate-poc-pdfs.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "chai": "^4.5.0",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0",
+    "pdf-lib": "^1.17.1",
+    "solc": "0.8.28"
+  }
+}
